@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   authoredSlideBullets,
   authoredSlideTextParts,
@@ -58,13 +59,22 @@ import { expandLineMarks } from "../code-block/lines";
 import {
   DIAGRAM_LABEL_TARGET_PX,
   DIAGRAM_MAX_HEIGHT_OF_SLIDE,
+  DIAGRAM_OPEN_GAP_Y_PAD,
   balanceBoxWidths,
   diagramFitScale,
   diagramMinFontPx,
   fontPxThatFits,
   isLectureIconSvg,
+  openGapWidth,
+  stackedLabelGap,
   tableColumnWidth,
 } from "./diagram-fit";
+import {
+  OneCurrentUserDiagram,
+  SessionCreateDiagram,
+  SessionReadDiagram,
+  SessionUpdateDiagram,
+} from "../../app/slides/_components/diagrams/SessionDiagrams";
 import { slidePaneOverflows, slidePaneScrollStep } from "./slide-pane";
 import {
   LECTURE_PRESENT_STATE,
@@ -1266,20 +1276,20 @@ describe("lecture decks", () => {
     assert.ok((counts["installing-nodejs"] ?? 0) >= 16);
     assert.equal(counts["creating-a-nextjs-react-application"], 19);
     assert.equal(counts["commit-to-github"], 7);
-    assert.equal(counts["deploying-to-vercel"], 13);
+    assert.equal(counts["deploying-to-vercel"], 11);
     assert.equal(counts["html-and-dom"], 20);
     assert.equal(counts["headings-and-paragraphs"], 21);
     assert.equal(counts["lists-and-tables"], 24);
     assert.equal(counts["web-forms"], 58);
     assert.equal(counts["anchors"], 9);
-    assert.equal(counts["single-page-navigation"], 21);
+    assert.equal(counts["single-page-navigation"], 20);
     assert.equal(counts["kambaz-overview"], 9);
     assert.equal(counts["kambaz-account"], 20);
     assert.equal(counts["kambaz-dashboard"], 10);
     assert.equal(counts["kambaz-navigation"], 11);
     assert.equal(counts["kambaz-courses"], 13);
     assert.equal(counts["kambaz-modules"], 17);
-    assert.equal(counts["kambaz-assignments"], 22);
+    assert.equal(counts["kambaz-assignments"], 18);
     assert.equal(counts["css-intro"], 28);
     assert.equal(counts["css-colors"], 14);
     assert.equal(counts["css-box-model"], 25);
@@ -1318,7 +1328,7 @@ describe("lecture decks", () => {
     assert.equal(counts["dynamic-styling"], 10);
     assert.equal(counts["client-and-server"], 57);
     assert.equal(counts["parameterizing-components"], 25);
-    assert.equal(counts["path-params-and-todos"], 17);
+    assert.equal(counts["path-params-and-todos"], 16);
     assert.equal(counts["kambaz-database"], 14);
     assert.equal(counts["kambaz-dashboard-data"], 8);
     assert.equal(counts["kambaz-courses-data"], 11);
@@ -1334,7 +1344,7 @@ describe("lecture decks", () => {
     assert.equal(counts["zustand-counter"], 8);
     assert.equal(counts["zustand-todos"], 17);
     assert.equal(counts["use-effect"], 8);
-    assert.equal(counts["custom-hooks"], 24);
+    assert.equal(counts["custom-hooks"], 23);
     assert.equal(counts["kambaz-courses-store"], 10);
     assert.equal(counts["kambaz-dashboard-crud"], 15);
     assert.equal(counts["kambaz-modules-store"], 25);
@@ -1354,7 +1364,7 @@ describe("lecture decks", () => {
     assert.equal(counts["kambaz-account-rest"], 24);
     assert.equal(counts["kambaz-sessions"], 21);
     assert.equal(counts["kambaz-courses-api"], 56);
-    assert.equal(counts["deploy-api"], 8);
+    assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
     assert.equal(counts["mongo-apis"], 35);
@@ -1362,10 +1372,10 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
     assert.equal(counts["atlas-node"], 10);
-    assert.equal(counts["atlas-sessions"], 12);
+    assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 43);
     assert.equal(counts["kambaz-modules-db"], 35);
-    assert.equal(counts["kambaz-enrollments-db"], 50);
+    assert.equal(counts["kambaz-enrollments-db"], 69);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);
@@ -1703,7 +1713,6 @@ describe("lecture decks", () => {
         "await-params-live": "kambaz-assignments-step",
         "finished-live": "kambaz-assignments-finished",
         "editor-finished-live": "kambaz-assignment-editor",
-        "labs-name-github-live": "labs-name-github",
       },
       "css-intro": {
         "style-attr": "css-style-attr",
@@ -2030,6 +2039,16 @@ describe("lecture decks", () => {
       assert.doesNotMatch(text, /Kanbas/);
       assert.doesNotMatch(text, /HashRouter/);
       assert.doesNotMatch(text, /src\/Kanbas/);
+      assert.doesNotMatch(text, /Jose Annunziato/, deck.slug);
+      assert.doesNotMatch(text, /OFFICE HOURS/, deck.slug);
+      assert.doesNotMatch(text, /\bgraders?\b/i, deck.slug);
+      assert.doesNotMatch(text, /\bTAs\b/, deck.slug);
+      assert.doesNotMatch(text, /\b12\/7\b/, deck.slug);
+      assert.doesNotMatch(text, /this week/i, deck.slug);
+      assert.doesNotMatch(text, /this semester/i, deck.slug);
+      assert.doesNotMatch(text, /before you submit/i, deck.slug);
+      assert.doesNotMatch(text, /not graded/i, deck.slug);
+      assert.doesNotMatch(text, /help us test your work/i, deck.slug);
     }
   });
 
@@ -2040,15 +2059,16 @@ describe("lecture decks", () => {
     assert.match(text, /Vercel Authentication/);
     assert.match(text, /webdev-client/);
     assert.doesNotMatch(text, /kambaz-next-js/);
-    assert.match(text, /OFFICE HOURS/);
-    assert.match(text, /BREAK/);
-    assert.match(text, /Jose Annunziato/);
     assert.doesNotMatch(text, /netlify\.com/i);
     assert.doesNotMatch(text, /Netlify/);
     assert.doesNotMatch(text, /Deploy to Netlify/);
     assert.doesNotMatch(text, /kanbas/);
     assert.doesNotMatch(text, /Push to update/);
     assert.doesNotMatch(text, /Install Vercel on GitHub/);
+    assert.doesNotMatch(text, /OFFICE HOURS/);
+    assert.doesNotMatch(text, /\bBREAK\b/);
+    assert.doesNotMatch(text, /Jose Annunziato/);
+    assert.doesNotMatch(text, /TAs and instructors/);
   });
 
   it("names the GitHub repo webdev-client", () => {
@@ -2407,7 +2427,9 @@ describe("lecture decks", () => {
     assert.match(rotation, /transform: rotate/);
     assert.match(rotation, /linear-gradient/);
     assert.match(rotation, /radial-gradient/);
-    assert.match(rotation, /Not required for Lab 2/);
+    assert.match(rotation, /Optional extras after flex and media queries/);
+    assert.doesNotMatch(rotation, /Not required for Lab 2/);
+    assert.doesNotMatch(rotation, /graded path/);
   });
 
   it("teaches Chapter 2 Tailwind and Kambaz styling after Lecture 4", () => {
@@ -3323,7 +3345,8 @@ describe("lecture decks", () => {
     assert.match(sessions, /CLIENT_URL/);
     assert.match(sessions, /SESSION_SECRET/);
     assert.match(sessions, /NEXT_PUBLIC_/);
-    assert.match(sessions, /12\/7/);
+    assert.doesNotMatch(sessions, /12\/7/);
+    assert.doesNotMatch(sessions, /Graders/);
     assert.doesNotMatch(sessions, /netlify\.com/i);
 
     const courses = slideText("kambaz-courses-db");
@@ -4264,7 +4287,7 @@ describe("explanation text never buries the code", () => {
         assert.ok(code.title.length <= LECTURE_TITLE_MAX_CHARS, `${deck.slug}#${base} title`);
       });
     }
-    assert.equal(intros, 251);
+    assert.equal(intros, 250);
   });
 
   it("splits path-params-and-todos TOC into explanation, then code", () => {
@@ -4520,6 +4543,65 @@ describe("diagram fit", () => {
     assert.ok(188 * slide2 <= cap + 0.02);
   });
 
+  it("caps open-space stacks by line gap and ignores pills above the label", () => {
+    assert.equal(stackedLabelGap(100, 40, [{ x: 100, y: 40 }]), 0);
+    assert.equal(
+      stackedLabelGap(100, 80, [
+        { x: 100, y: 40 },
+        { x: 100, y: 80 },
+        { x: 400, y: 50 },
+      ]),
+      40,
+    );
+    assert.equal(stackedLabelGap(100, 80, [{ x: 130, y: 40 }]), 0);
+
+    const enrollments = [
+      { x: 8, y: 16, width: 196, height: 170 },
+      { x: 296, y: 16, width: 196, height: 170 },
+    ];
+    assert.equal(openGapWidth(250, 222, enrollments), 92);
+
+    const modules = [
+      { x: 12, y: 32, width: 220, height: 138 },
+      { x: 364, y: 16, width: 220, height: 170 },
+    ];
+    assert.equal(openGapWidth(298, 222, modules), 132);
+    assert.ok(222 <= 170 + DIAGRAM_OPEN_GAP_Y_PAD);
+
+    const actors = [
+      { x: 28, y: 18, width: 400, height: 64 },
+      { x: 520, y: 18, width: 400, height: 64 },
+    ];
+    assert.equal(openGapWidth(474, 150, actors), 0);
+    assert.equal(fontPxThatFits("Session Store", 400, 16) >= DIAGRAM_LABEL_TARGET_PX, true);
+  });
+
+  it("draws session sequences as boxes that fill the leftover slot", () => {
+    for (const draw of [
+      OneCurrentUserDiagram,
+      SessionCreateDiagram,
+      SessionUpdateDiagram,
+      SessionReadDiagram,
+    ]) {
+      const html = renderToStaticMarkup(draw());
+      assert.match(html, /data-diagram-natural/, draw.name);
+      assert.match(html, /<rect[^>]*width="400"/, draw.name);
+      const labels = [...html.matchAll(/<text[^>]*y="([\d.]+)"[^>]*>([^<]*)<\/text>/g)].map((match) => ({
+        y: Number(match[1]),
+        text: match[2] ?? "",
+      }));
+      const actorBottom = 18 + 64;
+      const message = labels.filter((label) => label.y > actorBottom + DIAGRAM_OPEN_GAP_Y_PAD);
+      assert.ok(message.length >= 2, draw.name);
+      const ys = [...new Set(message.map((label) => label.y))].sort((a, b) => a - b);
+      const gaps = ys.slice(1).map((y, index) => y - ys[index]!);
+      const stacked = gaps.filter((gap) => gap < 70);
+      assert.ok(stacked.length > 0, `${draw.name} ${gaps.join(",")}`);
+      for (const gap of stacked) assert.ok(gap >= 40, `${draw.name} line gap ${gap}`);
+      assert.ok(Math.min(...message.map((label) => label.y)) >= actorBottom + 64, draw.name);
+    }
+  });
+
   it("measures a SQL cell by its column, not the whole table", () => {
     const rect = { x: 36, y: 96, width: 580, height: 134 };
     const lines = [
@@ -4745,6 +4827,52 @@ describe("chapter 6 courses and enrollments follow the book", () => {
     assert.match(findSlide("kambaz-enrollments-db", "enroll-ui").code ?? "", /enrollIntoCourse/);
     assert.match(findSlide("kambaz-enrollments-db", "unenroll-ui").code ?? "", /unenrollFromCourse/);
     assert.match(findSlide("kambaz-enrollments-db", "enroll-refresh").code ?? "", /findMyCourses/);
+    assert.match(findSlide("kambaz-enrollments-db", "dash-state").code ?? "", /const \[enrolledIds, setEnrolledIds\]/);
+    assert.ok(at("dash-state") < at("enroll-refresh"));
+    assert.ok(at("fetch-all") < at("enroll-refresh"));
+    assert.ok(at("dash-imports") < at("dash-state"));
+    assert.ok(at("unenroll-ui") < at("card-enroll"));
+    const book = "app/book/ch6/sections/KambazDb.tsx";
+    const dashboardIds = [
+      "dash-imports",
+      "dash-state",
+      "enroll-refresh",
+      "dash-handlers",
+      "dash-add",
+      "dash-update",
+      "dash-fields",
+      "dash-list",
+      "dash-cards",
+    ];
+    const cardIds = [
+      "card-imports",
+      "card-props",
+      "enroll-enrolled",
+      "enroll-ui",
+      "unenroll-ui",
+      "card-frame",
+      "card-text",
+      "card-go",
+      "card-edit",
+      "card-delete",
+      "card-enroll",
+      "card-click",
+      "card-close",
+    ];
+    assert.equal(
+      dashboardIds.map((id) => findSlide("kambaz-enrollments-db", id).code ?? "").join("\n"),
+      bookCodeBlock(book, "Dashboard enrollments", "app/(kambaz)/dashboard/page.tsx"),
+    );
+    assert.equal(
+      cardIds.map((id) => findSlide("kambaz-enrollments-db", id).code ?? "").join("\n"),
+      bookCodeBlock(book, "CourseCard enrollments", "app/(kambaz)/dashboard/CourseCard.tsx"),
+    );
+    assert.equal(
+      findSlide("kambaz-enrollments-db", "fetch-all").code,
+      bookCodeBlock(book, "courses mongo client", "app/(kambaz)/courses/client.ts").split(
+        "export const findCourseById",
+      )[0].replace(/\n$/, ""),
+    );
     const coursesIds = getLectureDeck("kambaz-courses-db")!.slides.map((slide) => slide.id);
     assert.equal(coursesIds.includes("enrolled-dao"), false);
     assert.ok(coursesIds.indexOf("routes-wire") < coursesIds.indexOf("async-routes"));
