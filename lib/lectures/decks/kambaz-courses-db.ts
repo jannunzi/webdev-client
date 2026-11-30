@@ -76,7 +76,6 @@ const courseSchema = new mongoose.Schema({
 export default courseSchema;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/schema.ts",
-    codeHighlightLines: [[8, 11], 13],
   },
   {
     id: "model",
@@ -88,7 +87,6 @@ const model = mongoose.model("CourseModel", schema);
 export default model;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/model.ts",
-    codeHighlightLines: [3],
   },
   {
     id: "dao-skeleton",
@@ -96,7 +94,7 @@ export default model;`,
     kind: "demo",
     bullets: [
       "Chapter 5 wrote `CoursesDao(db)` and read `db.courses`",
-      "Import the model and `uuidv4`. Drop the `db` argument",
+      "The DAO calls `model` instead of that array",
     ],
     code: `import model from "./model";
 import { v4 as uuidv4 } from "uuid";
@@ -106,7 +104,7 @@ export default function CoursesDao() {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [1, [4, 5]],
   },
   sectionSlide("section-listing", "Listing Courses"),
   {
@@ -124,9 +122,7 @@ export default function CoursesDao() {
     title: "Courses DAO finds every course",
     kind: "demo",
     bullets: [
-      "Comment out the array return so there is one source of truth",
       "`model.find()` with no filter returns every course document",
-      "Export `findAllCourses` on the object the DAO returns",
     ],
     code: `import model from "./model";
 
@@ -137,7 +133,7 @@ function findAllCourses() {
 return { findAllCourses };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 7]],
+    codeAddedLines: [[3, 5], 7],
     diagram: "courses-read-all",
     diagramFocus: "dao",
   },
@@ -146,8 +142,7 @@ return { findAllCourses };`,
     title: "Routes call CoursesDao",
     kind: "demo",
     bullets: [
-      "Drop the `db` argument. Mongo is the only source",
-      "Routes call this `dao` instead of reading an in-memory array",
+      "Routes call this `dao`, which reads Mongo through the model",
     ],
     code: `import CoursesDao from "./dao";
 
@@ -156,7 +151,7 @@ export default function CourseRoutes(app) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeAddedLines: [[1, 5]],
+    codeAddedLines: [[3, 4]],
     diagram: "courses-read-all",
     diagramFocus: "routes",
   },
@@ -174,7 +169,6 @@ export default function CourseRoutes(app) {
 app.get("/api/courses", findAllCourses);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeHighlightLines: [1, 2, 4],
     diagram: "courses-read-all",
     diagramFocus: "routes",
   },
@@ -188,7 +182,6 @@ app.get("/api/courses", findAllCourses);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
     diagram: "courses-read-all",
     diagramFocus: "client",
   },
@@ -206,7 +199,7 @@ useEffect(() => {
 }, []);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 8]],
+    codeAddedLines: [5, 8],
     diagram: "courses-read-all",
     diagramFocus: "ui",
   },
@@ -232,7 +225,7 @@ useEffect(() => {
     id: "read-one-server",
     title: "Courses DAO finds one course",
     kind: "demo",
-    bullets: ["Export it next to `findAllCourses`"],
+    bullets: ["`model.findById` loads the course whose `_id` is `courseId`"],
     code: `function findCourseById(courseId) {
   return model.findById(courseId);
 }
@@ -241,7 +234,6 @@ return {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 3], 6],
     diagram: "courses-read-one",
     diagramFocus: "dao",
   },
@@ -256,7 +248,6 @@ return {
 app.get("/api/courses/:courseId", findCourseById);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeAddedLines: [[1, 5]],
     diagram: "courses-read-one",
     diagramFocus: "routes",
   },
@@ -270,7 +261,7 @@ app.get("/api/courses/:courseId", findCourseById);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
+    codeAddedLines: [[1, 2]],
     diagram: "courses-read-one",
     diagramFocus: "client",
   },
@@ -278,16 +269,19 @@ app.get("/api/courses/:courseId", findCourseById);`,
     id: "read-one-ui",
     title: "Layout loads that course",
     kind: "demo",
-    code: `useEffect(() => {
+    code: `const loadCourse = async () => {
   if (!courseId) return;
-  client
-    .findCourseById(courseId)
-    .then(setCourse)
-    .catch(() => setCourse(undefined));
+  try {
+    setCourse(await client.findCourseById(courseId));
+  } catch {
+    setCourse(undefined);
+  }
+};
+useEffect(() => {
+  void loadCourse();
 }, [courseId]);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/layout.tsx",
-    codeHighlightLines: [[3, 6]],
     diagram: "courses-read-one",
     diagramFocus: "ui",
   },
@@ -317,7 +311,6 @@ app.get("/api/courses/:courseId", findCourseById);`,
     kind: "demo",
     bullets: [
       "Spread the course, set `_id: uuidv4()`, then `model.create`",
-      "Export `createCourse` on the DAO",
     ],
     code: `import { v4 as uuidv4 } from "uuid";
 
@@ -330,7 +323,7 @@ return {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 6], 8],
+    codeAddedLines: [5, 8],
     diagram: "courses-create",
     diagramFocus: "dao",
   },
@@ -345,7 +338,7 @@ return {
 app.post("/api/courses", createCourse);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeAddedLines: [[1, 5]],
+    codeAddedLines: [[1, 2], 5],
     diagram: "courses-create",
     diagramFocus: "routes",
   },
@@ -362,7 +355,7 @@ app.post("/api/courses", createCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 7]],
+    codeAddedLines: [3],
     diagram: "courses-create",
     diagramFocus: "client",
   },
@@ -378,7 +371,6 @@ const onAddCourse = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
     diagram: "courses-create",
     diagramFocus: "ui",
   },
@@ -406,7 +398,7 @@ const onAddCourse = async () => {
     id: "delete-server",
     title: "Courses DAO deletes a course",
     kind: "demo",
-    bullets: ["Export `deleteCourse` on the DAO"],
+    bullets: ["`model.deleteOne` removes the course whose `_id` is `courseId`"],
     code: `function deleteCourse(courseId) {
   return model.deleteOne({ _id: courseId });
 }
@@ -416,7 +408,7 @@ return {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 3], 6],
+    codeAddedLines: [2, 6],
     diagram: "courses-delete",
     diagramFocus: "dao",
   },
@@ -432,7 +424,7 @@ return {
 app.delete("/api/courses/:courseId", deleteCourse);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [1, [3, 4]],
     diagram: "courses-delete",
     diagramFocus: "routes",
   },
@@ -446,7 +438,6 @@ app.delete("/api/courses/:courseId", deleteCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
     diagram: "courses-delete",
     diagramFocus: "client",
   },
@@ -462,7 +453,6 @@ const onDeleteCourse = async (courseId: string) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
     diagram: "courses-delete",
     diagramFocus: "ui",
   },
@@ -490,7 +480,7 @@ const onDeleteCourse = async (courseId: string) => {
     id: "update-server",
     title: "Courses DAO updates a course",
     kind: "demo",
-    bullets: ["Fields you omit stay as they were. Export `updateCourse`"],
+    bullets: ["`$set` writes the fields you pass and leaves the rest"],
     code: `function updateCourse(courseId, courseUpdates) {
   return model.updateOne({ _id: courseId }, { $set: courseUpdates });
 }
@@ -500,7 +490,7 @@ return {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeAddedLines: [[1, 3], 6],
+    codeAddedLines: [2, 6],
     diagram: "courses-update",
     diagramFocus: "dao",
   },
@@ -517,7 +507,7 @@ return {
 app.put("/api/courses/:courseId", updateCourse);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeAddedLines: [[1, 7]],
+    codeAddedLines: [1, [3, 4]],
     diagram: "courses-update",
     diagramFocus: "routes",
   },
@@ -534,7 +524,7 @@ app.put("/api/courses/:courseId", updateCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [3],
     diagram: "courses-update",
     diagramFocus: "client",
   },
@@ -550,7 +540,6 @@ const onUpdateCourse = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
     diagram: "courses-update",
     diagramFocus: "ui",
   },

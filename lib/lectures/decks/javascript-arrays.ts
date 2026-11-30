@@ -44,7 +44,6 @@ export const JAVASCRIPT_ARRAYS_SLIDES: LectureSlide[] = [
   ];`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/SimpleArrays.tsx",
-    codeHighlightLines: [5, 6, 7, 8, 9, 10],
   },
   {
     id: "simple-part-2",
@@ -65,7 +64,6 @@ export const JAVASCRIPT_ARRAYS_SLIDES: LectureSlide[] = [
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/SimpleArrays.tsx",
     codeStartLine: 18,
-    codeHighlightLines: [6],
   },
   {
     id: "simple-live",
@@ -97,7 +95,6 @@ export const JAVASCRIPT_ARRAYS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ArrayIndexAndLength.tsx",
-    codeHighlightLines: [3, 4],
   },
   {
     id: "index-live",
@@ -139,7 +136,6 @@ export const JAVASCRIPT_ARRAYS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/AddingAndRemovingToFromArrays.tsx",
-    codeAddedLines: [8, 9, 10, 11, 12],
   },
   {
     id: "mutate-live",

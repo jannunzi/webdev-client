@@ -78,7 +78,6 @@ git commit -m "first commit"
 git remote add origin https://github.com/<your-username>/webdev-client.git
 git push -u origin main`,
     codeLanguage: "bash",
-    codeAddedLines: [1, 2, 3],
     interactiveHint:
       "HTTPS push asks for a password: GitHub wants a **Personal Access Token**, not your account password.",
   },

@@ -53,7 +53,6 @@ export default function WorkingWithRemoteArrays(app) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/WorkingWithRemoteArrays.ts",
-    codeHighlightLines: [[8, 11]],
   },
   {
     id: "client",
@@ -68,7 +67,6 @@ export default function WorkingWithRemoteArrays(app) {
 <a id="wd-retrieve-todos" href={API}>Get Todos</a>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/WorkingWithRemoteArrays.tsx",
-    codeHighlightLines: [2],
     imageSrc: "/lectures/remote-arrays/remote-arrays-slide2-diagram.png",
     imageAlt:
       "GET /lab5/todos reads the in-memory todos array of Task 1 through Task 4 and res.json returns that array.",
@@ -105,7 +103,6 @@ export default function WorkingWithRemoteArrays(app) {
 app.get("/lab5/todos/:id", getTodoById);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/WorkingWithRemoteArrays.ts",
-    codeAddedLines: [[1, 6]],
   },
   {
     id: "client-by-id",

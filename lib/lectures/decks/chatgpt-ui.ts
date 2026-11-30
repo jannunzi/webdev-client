@@ -38,7 +38,6 @@ export const CHATGPT_UI_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/Navigation.tsx",
-    codeAddedLines: [[1, 5]],
   },
   {
     id: "chatbot",
@@ -64,7 +63,6 @@ export default function ChatRoutes(app) {
 }`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/chat/routes.js",
-    codeAddedLines: [7],
   },
   {
     id: "post-chat",
@@ -86,7 +84,6 @@ export default function ChatRoutes(app) {
 app.post("/api/openai/conversation", postMessage);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/chat/routes.js",
-    codeAddedLines: [[4, 9], 11],
   },
   {
     id: "client",
@@ -111,7 +108,6 @@ export const postMessage = async (message: { role: string; content: string }) =>
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/openai/chat/client.ts",
-    codeAddedLines: [[4, 7], [9, 14]],
   },
   {
     id: "page",
@@ -137,7 +133,6 @@ export default function Chat() {
   };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/openai/chat/page.tsx",
-    codeAddedLines: [[10, 15]],
     embed: "openai-chat",
   },
   {
@@ -153,7 +148,6 @@ export default function Chat() {
 ))}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/openai/chat/page.tsx",
-    codeHighlightLines: [3],
   },
   {
     id: "images",
@@ -191,7 +185,6 @@ const requestImage = async (req, res) => {
 app.post("/api/openai/conversation/images", requestImage);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/chat/routes.js",
-    codeAddedLines: [[6, 9], 18],
     embed: "openai-images",
   },
   {
@@ -224,7 +217,6 @@ app.post("/api/openai/conversation/images", requestImage);`,
 app.post("/api/openai/vision", describe);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/vision/routes.js",
-    codeHighlightLines: [9],
     embed: "openai-vision",
   },
   {
@@ -256,7 +248,6 @@ app.post("/api/openai/vision", describe);`,
 app.post("/api/openai/tts", convertText2Speech);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/tts/routes.js",
-    codeAddedLines: [[3, 5], 11],
   },
   {
     id: "stt-title",
@@ -282,7 +273,6 @@ app.post("/api/openai/tts", convertText2Speech);`,
 app.get("/api/openai/audio/transcribe/:audioFile", transcribe);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/stt/routes.js",
-    codeAddedLines: [[3, 6], 9],
   },
   {
     id: "course-ai",
@@ -312,7 +302,6 @@ app.get("/api/openai/audio/transcribe/:audioFile", transcribe);`,
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/Kambaz/Courses/routes.js",
-    codeAddedLines: [1, [3, 9]],
   },
   {
     id: "suggest-button",
@@ -334,7 +323,6 @@ app.get("/api/openai/audio/transcribe/:audioFile", transcribe);`,
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [[1, 6], [8, 11]],
   },
   {
     id: "module-ai",
@@ -356,6 +344,5 @@ app.get("/api/openai/audio/transcribe/:audioFile", transcribe);`,
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/Kambaz/Modules/routes.js",
-    codeAddedLines: [1],
   },
 ];

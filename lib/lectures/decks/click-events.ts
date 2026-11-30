@@ -36,7 +36,6 @@ export default function Lab4() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/page.tsx",
-    codeHighlightLines: [1, [5, 7]],
   },
   {
     id: "lab4-stub-live",
@@ -88,7 +87,6 @@ export default function ClickEvent() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ClickEvent.tsx",
-    codeHighlightLines: [[3, 5], 13],
   },
   {
     id: "click-live",

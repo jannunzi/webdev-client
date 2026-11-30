@@ -61,7 +61,6 @@ export default function PassingDataOnEvent() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/PassingDataOnEvent.tsx",
-    codeAddedLines: [7, 8, 9, 25],
   },
   {
     id: "passing-data-live",
@@ -112,7 +111,6 @@ export default function PassingDataOnEvent() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/PassingFunctions.tsx",
-    codeHighlightLines: [[1, 7], 13],
   },
   {
     id: "passing-functions-live",
@@ -140,7 +138,6 @@ export default function PassingDataOnEvent() {
 <PassingFunctions message="Hello from Lab 4" theFunction={sayHello} />`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/page.tsx",
-    codeAddedLines: [[1, 3], 5],
   },
   {
     id: "recap",

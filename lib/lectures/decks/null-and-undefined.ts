@@ -43,7 +43,6 @@ export const NULL_AND_UNDEFINED_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/NullUndefined.tsx",
-    codeHighlightLines: [2, 3, 7, 8, 9, 10, 11, 12],
   },
   {
     id: "sample-live",

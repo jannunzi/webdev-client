@@ -41,7 +41,6 @@ export const ARRAY_SEARCH_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/FindFunction.tsx",
-    codeHighlightLines: [4, 5],
   },
   {
     id: "find-live",
@@ -74,7 +73,6 @@ export const ARRAY_SEARCH_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/FindIndex.tsx",
-    codeHighlightLines: [4, 5],
   },
   {
     id: "find-index-live",
@@ -108,7 +106,6 @@ export const ARRAY_SEARCH_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/FilterFunction.tsx",
-    codeHighlightLines: [3, 4, 5],
   },
   {
     id: "filter-live",
@@ -144,7 +141,6 @@ export const ARRAY_SEARCH_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/IncludesSomeEvery.tsx",
-    codeHighlightLines: [3, 4, 5, 6],
   },
   {
     id: "booleans-live",

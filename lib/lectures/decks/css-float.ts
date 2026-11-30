@@ -60,7 +60,7 @@ img.wd-float-right {
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeHighlightLines: [[9, 19]],
+    codeAddedLines: [[1, 2], [5, 6], [9, 12], [14, 15], [17, 18], [20, 21]],
   },
   {
     id: "float-tsx-intro",
@@ -114,7 +114,6 @@ export default function Float() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Float.tsx",
-    codeHighlightLines: [[3, 6], [14, 22], [24, 35]],
   },
   {
     id: "float-demo",
@@ -194,7 +193,6 @@ export default function Float() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/GridLayout.tsx",
-    codeHighlightLines: [[13, 23]],
   },
   {
     id: "grid-demo",

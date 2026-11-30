@@ -230,7 +230,6 @@ export const TAILWIND_RESPONSIVE_SLIDES: LectureSlide[] = [
         <div className="md:flex">`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/TailwindResponsiveDesign.tsx",
-    codeHighlightLines: [5, 6],
   },
   {
     id: "card-image",
@@ -272,7 +271,6 @@ export const TAILWIND_RESPONSIVE_SLIDES: LectureSlide[] = [
           </div>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/TailwindResponsiveDesign.tsx",
-    codeHighlightLines: [1, 3],
   },
   {
     id: "card-text",
@@ -299,7 +297,6 @@ export const TAILWIND_RESPONSIVE_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/TailwindResponsiveDesign.tsx",
-    codeHighlightLines: [7],
   },
   {
     id: "demo",
@@ -359,7 +356,7 @@ export default function TailwindLab() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/page.tsx",
-    codeAddedLines: [[5, 10], [21, 32]],
+    codeAddedLines: [[5, 10], 22, 24, 26, 28, 30, 32],
   },
   {
     id: "vs-media",

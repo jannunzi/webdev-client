@@ -72,10 +72,7 @@ app.get("/", (req, res) => {
 app.listen(4000);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [
-      [3, 4],
-      [6, 8],
-    ],
+    codeAddedLines: [4, [6, 7]],
   },
   {
     id: "hello-fn-intro",
@@ -106,7 +103,6 @@ export default function Hello(app: Express) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Hello.ts",
-    codeAddedLines: [4, 5, 10],
   },
   {
     id: "wire-hello",

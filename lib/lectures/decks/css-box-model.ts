@@ -287,7 +287,6 @@ export const CSS_BOX_MODEL_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeHighlightLines: [[43, 51], [52, 57]],
   },
   {
     id: "box-model-tsx-intro",
@@ -332,7 +331,6 @@ export const CSS_BOX_MODEL_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/BoxModel.tsx",
-    codeHighlightLines: [[5, 13], 18, 21],
   },
   {
     id: "box-model-demo",
@@ -369,7 +367,6 @@ export const CSS_BOX_MODEL_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [[5, 8]],
   },
   {
     id: "corners-tsx-intro",

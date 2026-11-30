@@ -82,7 +82,7 @@ export default function TOC() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/TOC.tsx",
-    codeHighlightLines: [[6, 12], [14, 20], 27, [33, 34]],
+    codeAddedLines: [1, 4, [6, 12], [14, 20], 23, [26, 40]],
   },
   {
     id: "path-page-intro",
@@ -113,7 +113,6 @@ export default function AddPathParameters() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/add/[a]/[b]/page.tsx",
-    codeHighlightLines: [6, 10],
   },
   {
     id: "path-links",
@@ -132,7 +131,6 @@ export default function PathParameters() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/PathParameters.tsx",
-    codeHighlightLines: [7, 8],
   },
   {
     id: "path-links-live",
@@ -178,7 +176,6 @@ const TodoItem = ({
 export default TodoItem;`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/todos/TodoItem.tsx",
-    codeHighlightLines: [1, [3, 7], 10],
   },
   {
     id: "todos-json",
@@ -196,7 +193,6 @@ export default TodoItem;`,
 ]`,
     codeLanguage: "json",
     codeFile: "app/labs/lab3/todos/todos.json",
-    codeHighlightLines: [[2, 4]],
   },
   {
     id: "todo-list",
@@ -226,7 +222,6 @@ export default function TodoList() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/todos/TodoList.tsx",
-    codeHighlightLines: [2, 4, 11, 12, 13],
   },
   {
     id: "todo-list-live",
@@ -345,7 +340,7 @@ export default function Lab3() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/page.tsx",
-    codeAddedLines: [38, 86],
+    codeAddedLines: [[25, 38], [69, 86]],
   },
   {
     id: "recap",

@@ -77,7 +77,6 @@ export default function Effect() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/Effect.tsx",
-    codeHighlightLines: [9, 10, 11],
   },
   {
     id: "demo-live",

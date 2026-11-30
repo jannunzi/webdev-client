@@ -44,7 +44,6 @@ export default function LegacyFunctions() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/LegacyFunctions.tsx",
-    codeHighlightLines: [1, 2, 3, 6, 13],
   },
   {
     id: "legacy-live",
@@ -79,7 +78,6 @@ export default function ArrowFunctions() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ArrowFunctions.tsx",
-    codeAddedLines: [1, 2, 3],
   },
   {
     id: "arrow-live",
@@ -111,7 +109,6 @@ export default function ArrowFunctions() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ImpliedReturn.tsx",
-    codeHighlightLines: [2],
   },
   {
     id: "implied-live",
@@ -149,7 +146,6 @@ export default function ArrowFunctions() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/TemplateLiterals.tsx",
-    codeHighlightLines: [4, 6, 8],
   },
   {
     id: "templates-live",

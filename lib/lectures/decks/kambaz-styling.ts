@@ -101,7 +101,7 @@ export default function KambazLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/layout.tsx",
-    codeAddedLines: [2, 9, [11, 12]],
+    codeAddedLines: [2, [9, 12]],
   },
   {
     id: "tables-out",

@@ -128,7 +128,7 @@ export const CSS_INTRO_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/page.tsx",
-    codeAddedLines: [[5, 11]],
+    codeAddedLines: [[5, 10]],
   },
   {
     id: "style-attr",
@@ -199,7 +199,7 @@ export default function Lab2() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/page.tsx",
-    codeAddedLines: [1],
+    codeAddedLines: [1, 8],
   },
   {
     id: "import-live",
@@ -240,7 +240,7 @@ p#wd-id-selector-2 {
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [[1, 13]],
+    codeAddedLines: [1, 4, [6, 7], [10, 12]],
     codeBlocks: [
       {
         file: "app/labs/lab2/page.tsx",

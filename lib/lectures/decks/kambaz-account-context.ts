@@ -53,7 +53,6 @@ const AccountContext = createContext<AccountContextValue | null>(null);
 `,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/AccountContext.tsx",
-    codeHighlightLines: [[8, 11]],
   },
   {
     id: "context-part-2",
@@ -78,7 +77,6 @@ export function useAccountContext() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/AccountContext.tsx",
     codeStartLine: 15,
-    codeHighlightLines: [[1, 7], [10, 15]],
   },
   {
     id: "layout-intro",
@@ -110,7 +108,7 @@ export default function KambazLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/layout.tsx",
-    codeAddedLines: [1, 7, 12],
+    codeAddedLines: [1, [7, 12]],
   },
   {
     id: "signin-intro",
@@ -234,7 +232,7 @@ export default function Dashboard() {
 `,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [[10, 11], [18, 26]],
+    codeAddedLines: [11, [18, 23]],
   },
   {
     id: "dashboard-part-2",
@@ -282,7 +280,7 @@ export default function Dashboard() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
     codeStartLine: 42,
-    codeHighlightLines: [8, 11],
+    codeAddedLines: [[2, 4], 6, [8, 11]],
   },
   {
     id: "recap",

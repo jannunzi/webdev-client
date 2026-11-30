@@ -38,7 +38,6 @@ export const BOOLEANS_AND_CONDITIONALS_SLIDES: LectureSlide[] = [
   const false3 = numberVariable < 100;`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/BooleanVariables.tsx",
-    codeHighlightLines: [6, 7, 8, 9, 10, 11],
   },
   {
     id: "boolean-sample-part-2",
@@ -92,7 +91,6 @@ export const BOOLEANS_AND_CONDITIONALS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/IfElse.tsx",
-    codeHighlightLines: [7, 8],
   },
   {
     id: "if-else-live",
@@ -121,7 +119,6 @@ export const BOOLEANS_AND_CONDITIONALS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/TernaryOperator.tsx",
-    codeHighlightLines: [6],
   },
   {
     id: "ternary-live",
@@ -152,7 +149,6 @@ export const BOOLEANS_AND_CONDITIONALS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ConditionalOutputIfElse.tsx",
-    codeHighlightLines: [3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: "output-if-else-live",
@@ -180,7 +176,6 @@ export const BOOLEANS_AND_CONDITIONALS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ConditionalOutputInline.tsx",
-    codeAddedLines: [5, 6],
   },
   {
     id: "output-inline-live",

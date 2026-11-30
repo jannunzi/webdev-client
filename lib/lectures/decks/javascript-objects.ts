@@ -53,7 +53,6 @@ export const JAVASCRIPT_OBJECTS_SLIDES: LectureSlide[] = [
   console.log(house);`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/House.tsx",
-    codeHighlightLines: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   },
   {
     id: "house-part-2",
@@ -77,7 +76,6 @@ export const JAVASCRIPT_OBJECTS_SLIDES: LectureSlide[] = [
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/House.tsx",
     codeStartLine: 16,
-    codeHighlightLines: [10],
   },
   {
     id: "house-live",
@@ -159,7 +157,7 @@ export default function Lab3() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/page.tsx",
-    codeHighlightLines: [27],
+    codeAddedLines: [[2, 24], 27, [32, 54]],
   },
   {
     id: "recap",

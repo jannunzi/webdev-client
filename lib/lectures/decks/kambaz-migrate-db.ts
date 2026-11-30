@@ -75,8 +75,6 @@ import enrollments from "./enrollments.json";
 export default { courses, modules, assignments, users, enrollments };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Database/index.ts",
-    codeHighlightLines: [[1, 5]],
-    codeAddedLines: [6],
   },
   {
     id: "recap",

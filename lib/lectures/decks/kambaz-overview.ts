@@ -90,7 +90,7 @@ export default function TOC() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/TOC.tsx",
-    codeAddedLines: [[12, 16]],
+    codeAddedLines: [[6, 16]],
   },
   {
     id: "redirect",

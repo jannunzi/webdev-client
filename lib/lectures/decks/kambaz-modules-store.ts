@@ -83,7 +83,6 @@ type ModulesStore = {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/store/modulesStore.ts",
     codeStartLine: 30,
-    codeHighlightLines: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   },
   {
     id: "store-part-3",
@@ -107,7 +106,7 @@ type ModulesStore = {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/store/modulesStore.ts",
     codeStartLine: 45,
-    codeHighlightLines: [9, 10, 11, 12, 13, 14],
+    codeAddedLines: [1, 3, 5, 7, 9, [11, 13], 15],
   },
   {
     id: "store-live",
@@ -159,7 +158,6 @@ export default function ModuleEditor() {
       </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/ModuleEditor.tsx",
-    codeHighlightLines: [[6, 10], 17],
   },
   {
     id: "editor-part-2",
@@ -185,7 +183,6 @@ export default function ModuleEditor() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/ModuleEditor.tsx",
     codeStartLine: 21,
-    codeHighlightLines: [1, 11, 22],
   },
   {
     id: "editor-part-3",
@@ -214,7 +211,7 @@ export default function ModuleEditor() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/ModuleEditor.tsx",
     codeStartLine: 47,
-    codeHighlightLines: [[12, 16]],
+    codeAddedLines: [[1, 2], 4, [6, 12], [15, 20]],
   },
   {
     id: "controls-intro",
@@ -245,7 +242,6 @@ export default function ModulesControls() {
       </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/ModulesControls.tsx",
-    codeHighlightLines: [1, 3],
   },
   {
     id: "controls-part-2",
@@ -262,7 +258,6 @@ export default function ModulesControls() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/ModulesControls.tsx",
     codeStartLine: 18,
-    codeHighlightLines: [8],
   },
   {
     id: "buttons-intro",
@@ -324,7 +319,7 @@ export default function Module({ module }: { module: CourseModule }) {
       <div className="wd-title flex items-center justify-between bg-neutral-200 p-3 ps-2">`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/Module.tsx",
-    codeHighlightLines: [5, 6],
+    codeAddedLines: [[1, 3], [5, 6]],
   },
   {
     id: "module-part-2",
@@ -349,7 +344,6 @@ export default function Module({ module }: { module: CourseModule }) {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/Module.tsx",
     codeStartLine: 10,
-    codeHighlightLines: [2, 7, 11],
   },
   {
     id: "module-part-3",
@@ -374,7 +368,6 @@ export default function Module({ module }: { module: CourseModule }) {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/Module.tsx",
     codeStartLine: 28,
-    codeHighlightLines: [2, [6, 8]],
   },
   {
     id: "page-intro",

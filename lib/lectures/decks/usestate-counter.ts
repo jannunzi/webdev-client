@@ -74,7 +74,6 @@ export default function CounterBroken() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/CounterBroken.tsx",
-    codeHighlightLines: [4, 11, 12, 21, 22],
   },
   {
     id: "broken-live",
@@ -133,7 +132,6 @@ export default function Counter() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/Counter.tsx",
-    codeAddedLines: [3, 6, 12, 20],
   },
   {
     id: "working-live",

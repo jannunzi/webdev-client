@@ -64,7 +64,6 @@ export function useCounterContext() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/context/CounterContext.tsx",
-    codeHighlightLines: [8, [10, 16], [19, 25]],
   },
   {
     id: "reader",
@@ -87,7 +86,6 @@ export default function ContextCounterRead() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/context/ContextCounterRead.tsx",
-    codeHighlightLines: [1, 4, 6],
   },
   {
     id: "writer-intro",
@@ -132,7 +130,6 @@ export default function ContextCounterWrite() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/context/ContextCounterWrite.tsx",
-    codeHighlightLines: [1, 4, 10, 18],
   },
   {
     id: "siblings",
@@ -162,7 +159,6 @@ export default function ContextExamples() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/context/ContextExamples.tsx",
-    codeAddedLines: [15, 16, 17, 18],
   },
   {
     id: "siblings-live",

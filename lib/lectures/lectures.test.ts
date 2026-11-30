@@ -2563,7 +2563,8 @@ describe("lecture decks", () => {
     const cardParts = ["card-frame", "card-image", "card-text"].map((id) => {
       const slide = findSlide("tailwind-responsive", id);
       assert.equal(slide.codeFile, "app/labs/lab2/tailwind/TailwindResponsiveDesign.tsx");
-      assert.ok(slide.codeHighlightLines?.length);
+      assert.equal(slide.codeHighlightLines, undefined);
+      assert.equal(slide.codeAddedLines, undefined);
       assert.ok(slide.title.length <= 42);
       return slide.code ?? "";
     });
@@ -2574,13 +2575,18 @@ describe("lecture decks", () => {
     assert.equal(cardParts.join("\n").trim(), cardSource.trim());
     assert.deepEqual(findSlide("tailwind-responsive", "page").codeAddedLines, [
       [5, 10],
-      [21, 32],
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
     ]);
     assert.deepEqual(findSlide("tailwind-spacing", "page").codeAddedLines, [1, 4]);
-    assert.deepEqual(findSlide("tailwind-typography", "page").codeAddedLines, [1, 4, 5]);
-    assert.deepEqual(findSlide("tailwind-colors", "page").codeAddedLines, [1, 4, 5]);
-    assert.deepEqual(findSlide("tailwind-filters-and-grid", "filters-page").codeAddedLines, [1, 4, 5]);
-    assert.deepEqual(findSlide("tailwind-filters-and-grid", "grids-page").codeAddedLines, [1, 4, 5]);
+    assert.deepEqual(findSlide("tailwind-typography", "page").codeAddedLines, [1, [4, 5]]);
+    assert.deepEqual(findSlide("tailwind-colors", "page").codeAddedLines, [1, 5]);
+    assert.deepEqual(findSlide("tailwind-filters-and-grid", "filters-page").codeAddedLines, [1, 5]);
+    assert.deepEqual(findSlide("tailwind-filters-and-grid", "grids-page").codeAddedLines, [1, 5]);
     assert.doesNotMatch(responsive, /TailwindFilters|TailwindGrids/);
     assert.doesNotMatch(responsive, /gutter/i);
     assert.doesNotMatch(responsive, /Bootstrap/);
@@ -2641,11 +2647,8 @@ describe("lecture decks", () => {
       findSlide("kambaz-courses-styling", "modules-list").code ?? "",
       /^ {6}<ul id="wd-modules" className="m-0 list-none p-0">/,
     );
-    assert.deepEqual(findSlide("kambaz-courses-styling", "modules-list").codeAddedLines, [1]);
-    assert.deepEqual(
-      findSlide("kambaz-courses-styling", "toolbar").codeHighlightLines,
-      [1, 4, 10, 16, 22],
-    );
+    assert.deepEqual(findSlide("kambaz-courses-styling", "modules-list").codeAddedLines, [1, 12, 14]);
+    assert.equal(findSlide("kambaz-courses-styling", "toolbar").codeHighlightLines, undefined);
     assert.equal(findSlide("kambaz-courses-styling", "toolbar").codeAddedLines, undefined);
     const coursesIds = idsWithoutIntros("kambaz-courses-styling");
     const toolbarAt = coursesIds.indexOf("toolbar");
@@ -3072,7 +3075,8 @@ describe("lecture decks", () => {
     assert.match(http, /app\.get\("\/hello"/);
     assert.match(http, /const helloWorld = \(req, res\) =>/);
     assert.match(http, /helloWorld\(req, res\)/);
-    assert.deepEqual(findSlide("http-server", "express").codeAddedLines, [[6, 8], 10]);
+    assert.equal(findSlide("http-server", "express").codeAddedLines, undefined);
+    assert.equal(findSlide("http-server", "express").codeHighlightLines, undefined);
     assert.match(http, /localhost:4000\/hello/);
     assert.doesNotMatch(http, /Kanbas/);
 
@@ -3084,7 +3088,7 @@ describe("lecture decks", () => {
     assert.match(nodemon, /const helloWorld = \(req: Request, res: Response\)/);
     assert.match(nodemon, /res\.send\("Hello World!"\)/);
     assert.doesNotMatch(nodemon, /sayHello/);
-    assert.deepEqual(findSlide("nodemon-es6-routes", "hello-fn").codeAddedLines, [4, 5, 10]);
+    assert.equal(findSlide("nodemon-es6-routes", "hello-fn").codeAddedLines, undefined);
     assert.equal(findSlide("nodemon-es6-routes", "hello-fn").codeHighlightLines, undefined);
     assert.equal(findSlide("lab5-env", "title").cover?.headline, "ENVIRONMENT VARIABLES");
     assert.equal(findSlide("lab5-env", "title").cover?.stackWords, true);
@@ -3978,7 +3982,8 @@ describe("lecture decks", () => {
     const calc = findSlide("next-routes", "calculator");
     const calc2 = findSlide("next-routes", "calculator-part-2");
     assert.equal(calc.code?.split("\n").length, 9);
-    assert.deepEqual(calc.codeHighlightLines, [[2, 5]]);
+    assert.equal(calc.codeHighlightLines, undefined);
+    assert.equal(calc.codeAddedLines, undefined);
     assert.deepEqual(calc.links, [
       "http://localhost:3000/api/lab5/calculator?a=34&b=23&operation=add",
       "http://localhost:3000/api/lab5/calculator?a=34&b=23&operation=subtract",
@@ -4055,17 +4060,17 @@ describe("lecture decks", () => {
 
     assert.deepEqual(link.codeAddedLines, [1, [6, 7]]);
     assert.deepEqual(pancakes.codeAddedLines, [[7, 16]]);
-    assert.deepEqual(signup.codeAddedLines, [[21, 24]]);
-    assert.deepEqual(cssImport.codeAddedLines, [1]);
+    assert.equal(signup.codeAddedLines, undefined);
+    assert.deepEqual(cssImport.codeAddedLines, [1, 8]);
     const twPage = findSlide("tailwind-intro", "page");
     const navOffset = findSlide("kambaz-nav-styling", "offset");
-    assert.deepEqual(twPage.codeAddedLines, [1, [5, 6]]);
-    assert.deepEqual(navOffset.codeAddedLines, [[1, 5]]);
+    assert.equal(twPage.codeAddedLines, undefined);
+    assert.equal(navOffset.codeAddedLines, undefined);
     const server = lectureSlideCodeBlocks(express).find((block) =>
       block.file === "server.js",
     );
     assert.ok(server);
-    assert.deepEqual(server.addedLines, [[3, 6]]);
+    assert.equal(server.addedLines, undefined);
   });
 
   it("marks assignments toolbar lines that differ from the previous listing", () => {
@@ -4783,7 +4788,7 @@ describe("diagram fit", () => {
         slides.findIndex((slide) => slide.id === "objects-async") - 1,
     );
     assert.equal(assignmentClient.codeFile, "app/labs/lab5/client.ts");
-    assert.deepEqual(assignmentClient.codeAddedLines, [[1, 8]]);
+    assert.deepEqual(assignmentClient.codeAddedLines, [[1, 3], [6, 7]]);
     assert.equal(
       assignmentClient.code,
       `const ASSIGNMENT_API = \`\${HTTP_SERVER}/lab5/assignment\`;

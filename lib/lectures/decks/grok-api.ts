@@ -125,7 +125,6 @@ export const GROK_API_SLIDES: LectureSlide[] = [
     "temperature": 0
   }'`,
     codeLanguage: "bash",
-    codeHighlightLines: [1, 3, 9],
   },
   {
     id: "response",
@@ -146,7 +145,6 @@ export const GROK_API_SLIDES: LectureSlide[] = [
   }]
 }`,
     codeLanguage: "json",
-    codeHighlightLines: [[7, 10]],
   },
   {
     id: "api",
@@ -180,7 +178,6 @@ npm install zod`,
 XAI_API_KEY=YOUR_XAI_API_KEY`,
     codeLanguage: "bash",
     codeFile: "webdev-server/.env",
-    codeAddedLines: [[1, 2]],
     interactiveHint:
       "Do not copy any real API key into the repo.",
   },
@@ -204,7 +201,6 @@ const result = await generateText({
 console.log(result.text);`,
     codeLanguage: "typescript",
     codeFile: "webdev-server/xai/meaning.ts",
-    codeAddedLines: [2, 3, [5, 9], 11],
   },
   {
     id: "meaning-out",

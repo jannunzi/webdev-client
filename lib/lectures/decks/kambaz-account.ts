@@ -240,7 +240,6 @@ export default function Signup() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/signup/page.tsx",
-    codeAddedLines: [[21, 24]],
   },
   {
     id: "signup-live",
@@ -315,7 +314,6 @@ export default function AccountLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/layout.tsx",
-    codeAddedLines: [2, 13, 16],
   },
   {
     id: "account-layout-live",

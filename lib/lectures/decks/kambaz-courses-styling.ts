@@ -204,7 +204,7 @@ export default function Module({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/Module.tsx",
-    codeAddedLines: [[1, 10]],
+    codeAddedLines: [2, [12, 17]],
   },
   {
     id: "lesson-intro",
@@ -242,7 +242,7 @@ export default function Lesson({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/Lesson.tsx",
-    codeAddedLines: [[1, 10]],
+    codeAddedLines: [2, [12, 17]],
   },
   {
     id: "toolbar-intro",
@@ -286,7 +286,6 @@ export default function Lesson({
 {/* ...Module / Lesson tree... */}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, 4, 10, 16, 22],
   },
   {
     id: "modules-page-intro",
@@ -370,7 +369,7 @@ export default function Modules() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeAddedLines: [1],
+    codeAddedLines: [1, 12, 14],
   },
   {
     id: "modules-demo",
@@ -430,7 +429,7 @@ export default function CourseStatus() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/home/Status.tsx",
-    codeAddedLines: [[1, 2], 17, [22, 29]],
+    codeAddedLines: [[1, 2], [7, 29]],
   },
   {
     id: "flex-layouts-intro",

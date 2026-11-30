@@ -93,7 +93,6 @@ export const CSS_FLEX_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [[1, 3]],
   },
   {
     id: "grow-tsx-intro",
@@ -125,7 +124,7 @@ export const CSS_FLEX_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Flex.tsx",
-    codeHighlightLines: [8],
+    codeAddedLines: [[8, 10]],
   },
   {
     id: "grow-live",
@@ -159,7 +158,6 @@ export const CSS_FLEX_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeHighlightLines: [3],
   },
   {
     id: "pin-tsx-intro",
@@ -191,7 +189,7 @@ export const CSS_FLEX_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Flex.tsx",
-    codeHighlightLines: [8],
+    codeAddedLines: [6],
   },
   {
     id: "pin-live",

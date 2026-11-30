@@ -47,7 +47,6 @@ export const LAB5_ENV_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/index.ts",
-    codeHighlightLines: [[2, 4]],
   },
   {
     id: "register",
@@ -93,7 +92,6 @@ app.listen(4000);`,
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/page.tsx",
-    codeHighlightLines: [5],
   },
   {
     id: "env-file",
@@ -134,7 +132,6 @@ app.listen(4000);`,
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/Environment.tsx",
-    codeAddedLines: [2, [9, 12]],
     embed: "lab5-env",
   },
   {

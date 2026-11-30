@@ -18,12 +18,17 @@ export default function CoursesLayout({
   const [course, setCourse] = useState<Course | undefined>();
   const [showCourseNav, setShowCourseNav] = useState(true);
 
-  useEffect(() => {
+  const loadCourse = async () => {
     if (!courseId) return;
-    client
-      .findCourseById(courseId)
-      .then(setCourse)
-      .catch(() => setCourse(undefined));
+    try {
+      setCourse(await client.findCourseById(courseId));
+    } catch {
+      setCourse(undefined);
+    }
+  };
+
+  useEffect(() => {
+    void loadCourse();
   }, [courseId]);
 
   return (

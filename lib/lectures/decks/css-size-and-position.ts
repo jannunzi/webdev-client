@@ -124,7 +124,6 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeHighlightLines: [5, 11, 17],
   },
   {
     id: "display-tsx-intro",
@@ -216,7 +215,7 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [2, 8, [11, 13]],
+    codeAddedLines: [1, [3, 4], 6, [8, 9], 11],
   },
   {
     id: "relative-tsx-intro",
@@ -253,7 +252,6 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Positions.tsx",
-    codeHighlightLines: [3, 4, 17],
   },
   {
     id: "relative-live",
@@ -296,7 +294,7 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [2, 7, [11, 15]],
+    codeAddedLines: [1, [3, 4], 6, [8, 9], 11, 14],
   },
   {
     id: "absolute-tsx-intro",
@@ -329,7 +327,6 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 </div>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Positions.tsx",
-    codeHighlightLines: [[3, 13]],
   },
   {
     id: "absolute-live",
@@ -448,7 +445,7 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Positions.tsx",
-    codeHighlightLines: [4, 5, 19, 35],
+    codeAddedLines: [[18, 22], 24, [27, 28], 31, [34, 40]],
   },
   {
     id: "zindex",
@@ -499,7 +496,6 @@ export const CSS_SIZE_AND_POSITION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/Zindex.tsx",
-    codeHighlightLines: [9],
   },
   {
     id: "zindex-live",

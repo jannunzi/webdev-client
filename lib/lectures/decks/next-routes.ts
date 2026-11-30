@@ -43,7 +43,6 @@ export const NEXT_ROUTES_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "ts",
     codeFile: "app/api/lab5/hello/route.ts",
-    codeHighlightLines: [[1, 3]],
   },
   {
     id: "hello-ui-intro",
@@ -67,7 +66,6 @@ export const NEXT_ROUTES_SLIDES: LectureSlide[] = [
     code: `const response = await fetch("/api/lab5/hello");
 const data = await response.json();`,
     codeLanguage: "ts",
-    codeHighlightLines: [[1, 2]],
   },
   {
     id: "fetch-styles",
@@ -87,7 +85,6 @@ const data = await response.json();`,
     code: "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\nexport default function HelloRoute() {\n  const [hello, setHello] = useState<{ message?: string }>({});\n  useEffect(() => {\n    fetch(\"/api/lab5/hello\")\n      .then((response) => response.json())\n      .then(setHello);\n  }, []);",
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/HelloRoute.tsx",
-    codeHighlightLines: [[7, 11]],
   },
   {
     id: "hello-named",
@@ -107,7 +104,6 @@ useEffect(() => {
 }, []);`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/HelloRoute.tsx",
-    codeHighlightLines: [[2, 8]],
   },
   {
     id: "hello-async",
@@ -127,7 +123,7 @@ useEffect(() => {
 }, []);`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/HelloRoute.tsx",
-    codeHighlightLines: [[2, 5]],
+    codeAddedLines: [[2, 5]],
   },
   {
     id: "hello-client",
@@ -148,7 +144,6 @@ useEffect(() => {
   }
   return response.json();
 };`,
-        addedLines: [[1, 7]],
       },
       {
         file: "app/labs/lab5/HelloRoute.tsx",
@@ -158,7 +153,7 @@ const [hello, setHello] = useState<{ message?: string }>({});
 useEffect(() => {
   client.fetchHello().then(setHello);
 }, []);`,
-        highlightLines: [1, 4],
+        addedLines: [1, 4],
       },
     ],
   },
@@ -224,7 +219,6 @@ useEffect(() => {
   let result: number;`,
     codeLanguage: "ts",
     codeFile: "app/api/lab5/calculator/route.ts",
-    codeHighlightLines: [[2, 5]],
   },
   {
     id: "calculator-part-2",
@@ -254,7 +248,6 @@ useEffect(() => {
     codeLanguage: "ts",
     codeFile: "app/api/lab5/calculator/route.ts",
     codeStartLine: 10,
-    codeHighlightLines: [[1, 13], 20],
   },
   {
     id: "client-intro",

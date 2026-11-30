@@ -51,7 +51,6 @@ export default function OptionalChaining() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/OptionalChaining.tsx",
-    codeHighlightLines: [1, 2, 3, 4, 5, 8, 19, 20],
   },
   {
     id: "sample-live",

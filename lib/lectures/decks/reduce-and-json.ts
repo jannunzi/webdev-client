@@ -38,7 +38,6 @@ export const REDUCE_AND_JSON_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ReduceFunction.tsx",
-    codeHighlightLines: [3],
   },
   {
     id: "reduce-live",
@@ -67,7 +66,6 @@ export const REDUCE_AND_JSON_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/JsonStringify.tsx",
-    codeHighlightLines: [6],
   },
   {
     id: "json-live",

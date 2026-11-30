@@ -46,7 +46,7 @@ await mongoose.connect(CONNECTION_STRING);
 const app = express();`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [2, [3, 4]],
+    codeAddedLines: [[2, 4]],
   },
   {
     id: "env",
@@ -83,7 +83,7 @@ const CONNECTION_STRING =
 await mongoose.connect(CONNECTION_STRING);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [1, [4, 6]],
+    codeAddedLines: [[4, 6]],
   },
   {
     id: "schema-where",
@@ -132,7 +132,6 @@ const userSchema = new mongoose.Schema({
 export default userSchema;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/schema.ts",
-    codeHighlightLines: [3, [4, 5], [10, 15], 20],
   },
   {
     id: "model",
@@ -149,7 +148,6 @@ const model = mongoose.model("UserModel", schema);
 export default model;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/model.ts",
-    codeHighlightLines: [3],
   },
   {
     id: "dao",
@@ -172,7 +170,7 @@ export default function UsersDao() {
   ...`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    codeHighlightLines: [[4, 9]],
+    codeAddedLines: [1, [3, 7], [9, 10]],
   },
   {
     id: "dao-writes",
@@ -197,7 +195,6 @@ export default function UsersDao() {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    codeHighlightLines: [[2, 3], 4, [5, 8]],
   },
   {
     id: "recap",

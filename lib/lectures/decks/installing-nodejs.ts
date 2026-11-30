@@ -245,7 +245,6 @@ npm init -y`,
         id: "express-server",
         language: "js",
         file: "server.js",
-        addedLines: [[3, 6]],
         code: `import express from "express";
 const app = express();
 app.get("/hello", (req, res) => {

@@ -52,7 +52,6 @@ export const ATLAS_NODE_SLIDES: LectureSlide[] = [
     ],
     code: `mongodb+srv://giuseppi:<password>@kambaz.jxui0bc.mongodb.net/kambaz?retryWrites=true&w=majority&appName=Kambaz`,
     codeLanguage: "text",
-    codeHighlightLines: [1],
     interactiveHint:
       "Compass can omit the path. Node cannot — omit it and Mongoose writes to `test`.",
   },
@@ -81,7 +80,6 @@ export const ATLAS_NODE_SLIDES: LectureSlide[] = [
 await mongoose.connect(CONNECTION_STRING);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeHighlightLines: [[1, 3]],
   },
   {
     id: "render",
@@ -94,7 +92,6 @@ await mongoose.connect(CONNECTION_STRING);`,
     code: `DATABASE_CONNECTION_STRING=mongodb+srv://USER:PASSWORD@cluster/kambaz?retryWrites=true&w=majority`,
     codeLanguage: "bash",
     codeFile: "Render Environment",
-    codeAddedLines: [1],
   },
   {
     id: "vercel",

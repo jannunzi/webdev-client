@@ -157,7 +157,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 // ... leave the rest of this file alone`,
     codeLanguage: "tsx",
     codeFile: "app/layout.tsx",
-    codeAddedLines: [3],
     interactiveHint:
       "Do not delete `globals.css`. You will turn Tailwind back on in Chapter 2.",
   },

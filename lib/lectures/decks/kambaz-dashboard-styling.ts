@@ -79,7 +79,7 @@ export default function CourseCard({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [[1, 2]],
+    codeAddedLines: [5, [13, 37]],
   },
   {
     id: "grid-intro",

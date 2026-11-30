@@ -43,7 +43,7 @@ import assignments from "./assignments.json";
 export { courses, modules, assignments };`,
         language: "ts",
         file: "app/(kambaz)/database/index.ts",
-        addedLines: [3, 4],
+        addedLines: [[3, 4]],
       },
     ],
   },
@@ -130,7 +130,7 @@ export default async function Assignments({
       </div>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
-    codeHighlightLines: [10, 11, 12, 13],
+    codeAddedLines: [3, [11, 12]],
   },
   {
     id: "list-part-2",
@@ -165,7 +165,7 @@ export default async function Assignments({
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
     codeStartLine: 42,
-    codeHighlightLines: [14, 15, 16, 17, 18, 19, 20, 21, 22],
+    codeAddedLines: [[6, 9], [14, 20], 22],
   },
   {
     id: "list-live",
@@ -264,7 +264,7 @@ export default async function AssignmentEditor({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/[aid]/page.tsx",
-    codeHighlightLines: [2, 9, 10, 14],
+    codeAddedLines: [2, [4, 10], 14, [17, 19], 28, 33, [36, 40], 45, [48, 52], [57, 63]],
   },
   {
     id: "people-json",
@@ -328,7 +328,7 @@ export default async function PeopleTable({
         </thead>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeHighlightLines: [11, 12, 13, 14, 15],
+    codeAddedLines: [2, [4, 14]],
   },
   {
     id: "people-part-2",
@@ -357,7 +357,7 @@ export default async function PeopleTable({
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
     codeStartLine: 29,
-    codeHighlightLines: [3],
+    codeAddedLines: [[2, 15]],
   },
   {
     id: "people-live",

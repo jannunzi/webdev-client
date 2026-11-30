@@ -197,7 +197,6 @@ export const fetchTodos = async () => {
 const app = express();
 app.use(cors());
 Lab5(app);`,
-        addedLines: [1, 3],
       },
     ],
   },
@@ -218,7 +217,7 @@ export const fetchWelcomeMessage = async () => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/labs/lab5/client.ts",
-    codeHighlightLines: [[3, 6]],
+    codeAddedLines: [[1, 4]],
   },
   {
     id: "http-client-lib",
@@ -259,7 +258,6 @@ return (
 );`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/HttpClient.tsx",
-    codeHighlightLines: [[11, 14]],
   },
   {
     id: "http-client-live",
@@ -290,7 +288,7 @@ export const updateTitle = async (title: string) => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/labs/lab5/client.ts",
-    codeAddedLines: [[1, 8]],
+    codeAddedLines: [[1, 3], [6, 7]],
   },
   {
     id: "objects-async",
@@ -330,7 +328,6 @@ export const fetchTodos = async () => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/labs/lab5/client.ts",
-    codeAddedLines: [[1, 5]],
   },
   {
     id: "arrays-async",

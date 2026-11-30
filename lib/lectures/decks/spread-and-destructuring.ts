@@ -47,7 +47,6 @@ export const SPREAD_AND_DESTRUCTURING_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Spreader.tsx",
-    codeHighlightLines: [3, 5, 6],
   },
   {
     id: "spread-live",
@@ -87,7 +86,6 @@ export const SPREAD_AND_DESTRUCTURING_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Destructing.tsx",
-    codeHighlightLines: [3, 5],
   },
   {
     id: "destruct-live",
@@ -124,7 +122,6 @@ export const SPREAD_AND_DESTRUCTURING_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/FunctionDestructing.tsx",
-    codeHighlightLines: [2, 4],
   },
   {
     id: "fn-destruct-live",
@@ -172,7 +169,6 @@ const Math = {
 export default Math;`,
     codeLanguage: "ts",
     codeFile: "app/labs/lab3/Math.ts",
-    codeHighlightLines: [1, 19],
   },
   {
     id: "destructing-imports",
@@ -195,7 +191,6 @@ export default function DestructingImports() {
         </thead>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/DestructingImports.tsx",
-    codeHighlightLines: [1, 2],
   },
   {
     id: "destructing-imports-part-2",
