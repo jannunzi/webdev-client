@@ -41,7 +41,6 @@ const response = await openai.images.generate({
 console.log(response.data[0].url);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/image-generate.js",
-    codeAddedLines: [[9, 12]],
   },
   {
     id: "course-image",
@@ -69,7 +68,6 @@ console.log(response.data[0].url);`,
 );`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/Kambaz/Courses/schema.js",
-    codeAddedLines: [4],
   },
   {
     id: "suggest-image",
@@ -87,7 +85,6 @@ console.log(response.data[0].url);`,
 };`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/client.js",
-    codeAddedLines: [[1, 7]],
   },
   {
     id: "vision-title",
@@ -123,7 +120,6 @@ console.log(response.data[0].url);`,
 console.log(completion.choices[0].message.content);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/image-understand-openai.js",
-    codeAddedLines: [6],
   },
   {
     id: "vision-xai",
@@ -143,7 +139,6 @@ console.log(completion.choices[0].message.content);`,
 console.log(result.text);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/image-understand-xai.js",
-    codeAddedLines: [6],
   },
   {
     id: "structured-title",
@@ -181,7 +176,6 @@ const completion = await client.chat.completions.parse({
 const invoice = completion.choices[0].message.parsed;`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/structured-output-invoice.js",
-    codeAddedLines: [1, 2, [4, 9], 11, 17],
   },
   {
     id: "course-struct",
@@ -216,7 +210,6 @@ const CourseSchema = z.object({
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/client.js",
-    codeAddedLines: [[1, 18]],
   },
   {
     id: "upsert",
@@ -236,7 +229,6 @@ const CourseSchema = z.object({
 }`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/Kambaz/Courses/dao.js",
-    codeAddedLines: [[1, 9]],
   },
   {
     id: "modules-route",
@@ -259,7 +251,6 @@ const CourseSchema = z.object({
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/routes.js",
-    codeAddedLines: [1, [7, 10]],
   },
   {
     id: "modules-ui",
@@ -287,7 +278,6 @@ const onSuggestCourseStructure = async () => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeAddedLines: [[4, 9], [15, 16]],
     embed: "grok-modules",
   },
 ];

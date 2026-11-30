@@ -57,7 +57,6 @@ export default function Breadcrumb({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/Breadcrumb.tsx",
-    codeHighlightLines: [11, 15],
   },
   {
     id: "layout-intro",
@@ -107,7 +106,7 @@ export default async function CoursesLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/layout.tsx",
-    codeHighlightLines: [14, 15, 20, 25],
+    codeAddedLines: [2, [4, 5], 15, [18, 28]],
   },
   {
     id: "course-nav",
@@ -132,7 +131,7 @@ const LINKS = [
 `,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/Navigation.tsx",
-    codeHighlightLines: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    codeAddedLines: [[7, 16]],
   },
   {
     id: "course-nav-part-2",
@@ -171,7 +170,7 @@ const LINKS = [
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/Navigation.tsx",
     codeStartLine: 18,
-    codeHighlightLines: [8],
+    codeAddedLines: [3, [7, 27]],
   },
   {
     id: "course-nav-live",

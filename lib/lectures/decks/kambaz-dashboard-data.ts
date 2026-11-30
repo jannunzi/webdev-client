@@ -50,7 +50,7 @@ export default function Dashboard() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [2, 5, 10, 16, 17, 18],
+    codeAddedLines: [2, 5, 10, [16, 18]],
   },
   {
     id: "page-live",
@@ -123,7 +123,7 @@ export default function CourseCard({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeHighlightLines: [[4, 13], 17],
+    codeAddedLines: [5, [7, 12], 17, 21, 24, [28, 29], [31, 32]],
   },
   {
     id: "recap",

@@ -42,7 +42,6 @@ export const ARRAY_ITERATION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ForLoops.tsx",
-    codeHighlightLines: [3, 4, 5, 6],
   },
   {
     id: "for-loop-live",
@@ -82,7 +81,6 @@ export const ARRAY_ITERATION_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/MapFunction.tsx",
-    codeHighlightLines: [5, 6, 14, 15, 16],
   },
   {
     id: "map-live",

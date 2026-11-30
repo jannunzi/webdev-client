@@ -88,7 +88,7 @@ export const TAILWIND_FLEX_AND_GRID_SLIDES: LectureSlide[] = [
       <TailwindFilters />`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/page.tsx",
-    codeAddedLines: [1, 4, 5],
+    codeAddedLines: [1, 5],
   },
   {
     id: "grid-four-intro",
@@ -300,7 +300,7 @@ export const TAILWIND_FLEX_AND_GRID_SLIDES: LectureSlide[] = [
       <TailwindGrids />`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/page.tsx",
-    codeAddedLines: [1, 4, 5],
+    codeAddedLines: [1, 5],
   },
   {
     id: "flex-map",
@@ -316,7 +316,6 @@ export const TAILWIND_FLEX_AND_GRID_SLIDES: LectureSlide[] = [
   <div className="grow bg-red-400 p-2.5 text-white">Column 3</div>
 </div>`,
     codeLanguage: "tsx",
-    codeHighlightLines: [1, 2, 4],
   },
   {
     id: "flex-demo",

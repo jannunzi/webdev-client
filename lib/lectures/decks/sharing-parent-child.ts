@@ -67,7 +67,6 @@ export const SHARING_PARENT_CHILD_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ChildStateComponent.tsx",
-    codeHighlightLines: [1, 2, 3, 4, 5, 6, 13],
   },
   {
     id: "parent",
@@ -90,7 +89,6 @@ export default function ParentStateComponent() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ParentStateComponent.tsx",
-    codeHighlightLines: [7],
   },
   {
     id: "parent-live",

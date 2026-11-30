@@ -163,7 +163,6 @@ export default function LabsLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/layout.tsx",
-    codeAddedLines: [2, 12, 13, 14],
   },
   {
     id: "layout-children-live",

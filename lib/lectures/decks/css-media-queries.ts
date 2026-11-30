@@ -107,12 +107,6 @@ export const CSS_MEDIA_QUERIES_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/MediaQueriesDemo.css",
-    codeHighlightLines: [
-      [7, 17],
-      [24, 34],
-      [37, 52],
-      [59, 68],
-    ],
   },
   {
     id: "ranges",

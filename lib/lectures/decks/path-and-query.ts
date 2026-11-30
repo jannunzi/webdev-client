@@ -76,7 +76,6 @@ export const PATH_AND_QUERY_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/PathParameters.ts",
-    codeHighlightLines: [3, 4, 5, 11],
   },
   {
     id: "path-import",
@@ -131,7 +130,6 @@ const [b, setB] = useState("23");
 </a>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/PathParameters.tsx",
-    codeHighlightLines: [4],
   },
   {
     id: "path-client-live",
@@ -196,7 +194,6 @@ const [b, setB] = useState("23");
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/QueryParameters.ts",
-    codeHighlightLines: [3, [5, 13], 17],
   },
   {
     id: "query-click",
@@ -227,7 +224,6 @@ const [b, setB] = useState("23");
 </a>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/QueryParameters.tsx",
-    codeHighlightLines: [2],
   },
   {
     id: "query-client-live",

@@ -111,7 +111,7 @@ export default function Lab2() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/page.tsx",
-    codeAddedLines: [2, 9],
+    codeAddedLines: [2, [8, 9]],
   },
   {
     id: "bg-css",
@@ -128,7 +128,6 @@ export default function Lab2() {
 .wd-bg-color-gray { background-color: lightgray; }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/index.css",
-    codeAddedLines: [[1, 5]],
   },
   {
     id: "bg-tsx-intro",

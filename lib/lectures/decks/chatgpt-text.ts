@@ -55,7 +55,6 @@ console.log(response.output_text);`,
   }]
 }]`,
     codeLanguage: "json",
-    codeHighlightLines: [4, 6],
   },
   {
     id: "instructions",
@@ -79,7 +78,6 @@ console.log(response.output_text);`,
 console.log(response.output_text);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/text/instructions.js",
-    codeAddedLines: [3],
   },
   {
     id: "roles-code",
@@ -97,7 +95,6 @@ console.log(response.output_text);`,
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/text/roles.js",
-    codeHighlightLines: [4],
     diagram: "openai-roles-flow",
   },
   {
@@ -150,7 +147,6 @@ console.log(response.output_text);`,
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/images/url.js",
-    codeAddedLines: [[6, 7]],
   },
   {
     id: "detail",
@@ -178,7 +174,6 @@ console.log(response.output_text);`,
 console.log(response.data[0].url);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/images/generate.js",
-    codeAddedLines: [[1, 6]],
   },
   {
     id: "tts",
@@ -200,7 +195,6 @@ const buffer = Buffer.from(await mp3.arrayBuffer());
 await fs.promises.writeFile(path.resolve("./speech.mp3"), buffer);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/audio/tts.js",
-    codeAddedLines: [1, [4, 9]],
   },
   {
     id: "stt",
@@ -219,7 +213,6 @@ const transcription = await client.audio.transcriptions.create({
 console.log(transcription.text);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/audio/stt.js",
-    codeAddedLines: [[3, 6]],
   },
   {
     id: "conversation",
@@ -237,7 +230,6 @@ history.push({ role: "assistant", content: completion.output_text });
 history.push({ role: "user", content: "tell me another" });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/conversation/push.js",
-    codeAddedLines: [6, 7],
   },
   {
     id: "structured",
@@ -281,7 +273,6 @@ const response = await client.responses.parse({
 console.log(response.output_parsed);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/json/event.js",
-    codeAddedLines: [1, 2, [4, 8], 16, 18],
   },
   {
     id: "cot",
@@ -303,7 +294,6 @@ const response = await client.responses.parse({
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/json/chain.js",
-    codeAddedLines: [1, [2, 5], 10],
   },
   {
     id: "extract",
@@ -351,6 +341,5 @@ if (moderation.results[0].flagged) {
 }`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/json/moderate.js",
-    codeAddedLines: [[1, 4], [5, 7]],
   },
 ];

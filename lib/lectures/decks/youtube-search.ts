@@ -39,7 +39,6 @@ export const YOUTUBE_SEARCH_SLIDES: LectureSlide[] = [
   "items": [ ... ]
 }`,
     codeLanguage: "json",
-    codeHighlightLines: [7],
   },
   {
     id: "items",
@@ -64,7 +63,6 @@ export const YOUTUBE_SEARCH_SLIDES: LectureSlide[] = [
   }
 }`,
     codeLanguage: "json",
-    codeHighlightLines: [3, [6, 10]],
   },
   {
     id: "nav",
@@ -81,7 +79,6 @@ export const YOUTUBE_SEARCH_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/Navigation.tsx",
-    codeAddedLines: [[1, 5]],
   },
   {
     id: "placeholder",
@@ -117,7 +114,6 @@ export const search = async (query: string) => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/client.ts",
-    codeAddedLines: [[5, 10]],
     diagram: "youtube-search-flow",
   },
   {
@@ -144,7 +140,7 @@ export default function YouTubeSearch() {
   };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeAddedLines: [[8, 14]],
+    codeAddedLines: [[1, 5], [8, 14]],
   },
   {
     id: "field",
@@ -190,7 +186,6 @@ export default function YouTubeSearch() {
         />`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeHighlightLines: [3, 5],
   },
   {
     id: "links",
@@ -210,6 +205,5 @@ export default function YouTubeSearch() {
 </Link>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeHighlightLines: [[3, 6], [7, 9]],
   },
 ];

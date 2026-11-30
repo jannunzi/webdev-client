@@ -25,7 +25,7 @@ export const YOUTUBE_DETAILS_SLIDES: LectureSlide[] = [
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/client.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [1, 3, 5],
   },
   {
     id: "load",
@@ -51,7 +51,6 @@ export default function YouTubeVideoDetails() {
   }, [vid]);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/details/[vid]/page.tsx",
-    codeAddedLines: [[13, 15]],
   },
   {
     id: "embed",
@@ -73,7 +72,6 @@ export default function YouTubeVideoDetails() {
 )}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/details/[vid]/page.tsx",
-    codeHighlightLines: [6],
     embed: "youtube-details",
   },
   {
@@ -116,7 +114,6 @@ const searchVideos = async (keyword: string) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeAddedLines: [[1, 7]],
   },
   {
     id: "use-effect",
@@ -131,7 +128,6 @@ const searchVideos = async (keyword: string) => {
 }, [search]);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeAddedLines: [[1, 6]],
   },
   {
     id: "router",
@@ -151,7 +147,6 @@ const searchVideos = async (keyword: string) => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeHighlightLines: [5],
   },
   {
     id: "back-details",
@@ -175,7 +170,7 @@ export default function YouTubeVideoDetails() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/details/[vid]/page.tsx",
-    codeAddedLines: [10],
+    codeAddedLines: [[1, 2], [5, 15]],
   },
   {
     id: "lessons",
@@ -210,7 +205,6 @@ export default function YouTubeVideoDetails() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/LessonControlButtons.tsx",
-    codeAddedLines: [[7, 12]],
     embed: "youtube-lesson",
   },
   {
@@ -227,7 +221,6 @@ export default function YouTubeVideoDetails() {
   ))}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [5],
     embed: "kambaz-styled-modules",
   },
   {
@@ -248,7 +241,6 @@ export default function YouTubeVideoDetails() {
 ],`,
     codeLanguage: "js",
     codeFile: "webdev-server/Kambaz/Modules/schema.js",
-    codeAddedLines: [6],
   },
   {
     id: "if-id",
@@ -266,7 +258,6 @@ export default function YouTubeVideoDetails() {
 )}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, 2],
   },
   {
     id: "store",
@@ -294,7 +285,7 @@ export default function YouTubeVideoDetails() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/LessonControlButtons.tsx",
-    codeHighlightLines: [4],
+    codeAddedLines: [1, [3, 8]],
   },
   {
     id: "read-search",
@@ -305,7 +296,6 @@ export default function YouTubeVideoDetails() {
 const lessonId = searchParams.get("lid");`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeAddedLines: [[1, 2]],
   },
   {
     id: "pass-details",
@@ -320,7 +310,7 @@ const lessonId = searchParams.get("lid");`,
 </Link>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/search/page.tsx",
-    codeHighlightLines: [3],
+    codeAddedLines: [[1, 3]],
   },
   {
     id: "post-client",
@@ -338,7 +328,6 @@ const lessonId = searchParams.get("lid");`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/client.ts",
-    codeAddedLines: [[1, 10]],
   },
   {
     id: "save-ui",
@@ -355,7 +344,6 @@ const saveYouTubeVideoToLesson = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/youtube/details/[vid]/page.tsx",
-    codeAddedLines: [[3, 6]],
   },
   {
     id: "dao",
@@ -373,7 +361,6 @@ const saveYouTubeVideoToLesson = async () => {
 }`,
     codeLanguage: "js",
     codeFile: "webdev-server/Kambaz/Modules/dao.js",
-    codeHighlightLines: [4],
     diagram: "youtube-save-flow",
   },
   {
@@ -392,6 +379,5 @@ app.post(
 );`,
     codeLanguage: "js",
     codeFile: "webdev-server/Kambaz/Modules/routes.js",
-    codeHighlightLines: [[6, 8]],
   },
 ];

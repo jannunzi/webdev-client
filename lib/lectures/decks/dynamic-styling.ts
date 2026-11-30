@@ -54,7 +54,6 @@ export const DYNAMIC_STYLING_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "css",
     codeFile: "app/labs/lab3/Classes.css",
-    codeHighlightLines: [[1, 3], [13, 18]],
   },
   {
     id: "classes",
@@ -91,7 +90,6 @@ export default function Classes() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Classes.tsx",
-    codeHighlightLines: [18, 21, 22, 23],
   },
   {
     id: "classes-live",
@@ -140,7 +138,6 @@ export default function Classes() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Styles.tsx",
-    codeHighlightLines: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21, 22, 26],
   },
   {
     id: "styles-live",

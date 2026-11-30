@@ -68,7 +68,7 @@ export const TAILWIND_COLORS_SLIDES: LectureSlide[] = [
       <TailwindBackgroundColors />`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/page.tsx",
-    codeAddedLines: [1, 4, 5],
+    codeAddedLines: [1, 5],
   },
   {
     id: "next-up",

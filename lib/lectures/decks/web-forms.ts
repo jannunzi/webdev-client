@@ -254,7 +254,7 @@ Lorem ipsum dolor sit amet...
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/forms/RadioButtons.tsx",
-    codeAddedLines: [[18, 28]],
+    codeAddedLines: [19, [21, 22], [24, 25], [27, 28]],
   },
   {
     id: "radio-groups-live",
@@ -411,7 +411,7 @@ Lorem ipsum dolor sit amet...
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/forms/Dropdowns.tsx",
-    codeAddedLines: [[14, 26]],
+    codeAddedLines: [[14, 15], [17, 21]],
   },
   {
     id: "select-many-live",
@@ -488,7 +488,7 @@ Lorem ipsum dolor sit amet...
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/forms/OtherFieldTypes.tsx",
-    codeAddedLines: [[12, 20]],
+    codeAddedLines: [12, [14, 18]],
   },
   {
     id: "range-intro",
@@ -523,7 +523,7 @@ Lorem ipsum dolor sit amet...
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/forms/OtherFieldTypes.tsx",
-    codeAddedLines: [[6, 14]],
+    codeAddedLines: [[5, 6], [8, 12]],
   },
   {
     id: "date-intro",
@@ -582,7 +582,7 @@ Lorem ipsum dolor sit amet...
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/forms/OtherFieldTypes.tsx",
-    codeAddedLines: [[21, 38]],
+    codeAddedLines: [30, [32, 36]],
   },
   {
     id: "date-live",

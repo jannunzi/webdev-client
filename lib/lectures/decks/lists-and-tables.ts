@@ -170,7 +170,6 @@ My favorite books (in no particular order)
 </ul>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/ListTags.tsx",
-    codeAddedLines: [[5, 13]],
   },
   {
     id: "list-tags-live",
@@ -307,7 +306,6 @@ My favorite books (in no particular order)
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/Tables.tsx",
-    codeAddedLines: [[34, 39]],
     embed: "tables",
   },
   {

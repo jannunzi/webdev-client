@@ -41,7 +41,7 @@ import modules from "./modules.json";
 export { courses, modules };`,
         language: "ts",
         file: "app/(kambaz)/database/index.ts",
-        addedLines: [2, 3],
+        addedLines: [[2, 3]],
       },
     ],
   },
@@ -90,7 +90,7 @@ export default function Modules() {
       </div>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [9, 10],
+    codeAddedLines: [1, 3, 6, [9, 10], 31],
   },
   {
     id: "page-part-2",
@@ -111,7 +111,7 @@ export default function Modules() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
     codeStartLine: 40,
-    codeHighlightLines: [2, 3, 4, 5, 6],
+    codeAddedLines: [[2, 8]],
   },
   {
     id: "page-live",

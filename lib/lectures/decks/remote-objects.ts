@@ -76,7 +76,6 @@ export default function WorkingWithRemoteObjects(app) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/WorkingWithRemoteObjects.ts",
-    codeHighlightLines: [[10, 13]],
   },
   {
     id: "client",
@@ -95,7 +94,6 @@ export default function WorkingWithRemoteObjects(app) {
 </a>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab5/WorkingWithRemoteObjects.tsx",
-    codeHighlightLines: [4],
   },
   {
     id: "title-get",
@@ -115,7 +113,6 @@ export default function WorkingWithRemoteObjects(app) {
 app.get("/lab5/assignment/title", getAssignmentTitle);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/WorkingWithRemoteObjects.ts",
-    codeAddedLines: [[1, 4]],
   },
   {
     id: "client-title",
@@ -150,7 +147,6 @@ app.get("/lab5/assignment/title", getAssignmentTitle);`,
 app.get("/lab5/assignment/title/:newTitle", setAssignmentTitle);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Lab5/WorkingWithRemoteObjects.ts",
-    codeAddedLines: [[1, 6]],
   },
   {
     id: "client-update",

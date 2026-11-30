@@ -132,7 +132,6 @@ npm install openai`,
 OPENAI_API_KEY=your-api-key-here`,
     codeLanguage: "bash",
     codeFile: "webdev-server/.env",
-    codeAddedLines: [[1, 2]],
     interactiveHint:
       "Do not copy any real API key into the repo.",
   },
@@ -152,7 +151,6 @@ const response = await client.responses.create({
 console.log(response.output_text);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/openai/hello.js",
-    codeAddedLines: [1, [4, 7], 9],
   },
   {
     id: "run",

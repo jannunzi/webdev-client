@@ -51,7 +51,6 @@ export const useCounterStore = create<CounterStore>((set) => ({
 }));`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/zustand/counterStore.ts",
-    codeHighlightLines: [[11, 15]],
   },
   {
     id: "component",
@@ -87,7 +86,6 @@ export default function ZustandCounter() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/zustand/ZustandCounter.tsx",
-    codeHighlightLines: [4, 5, 6],
   },
   {
     id: "component-live",

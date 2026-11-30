@@ -242,7 +242,7 @@ export default function Home() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/home/page.tsx",
-    codeAddedLines: [1, 2, 15, 18],
+    codeAddedLines: [[1, 2], [7, 18]],
   },
   {
     id: "home-live",

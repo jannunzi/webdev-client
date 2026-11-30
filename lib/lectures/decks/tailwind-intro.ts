@@ -55,7 +55,6 @@ export const TAILWIND_INTRO_SLIDES: LectureSlide[] = [
     code: `@import "tailwindcss";`,
     codeLanguage: "css",
     codeFile: "app/labs/lab2/tailwind/index.css",
-    codeHighlightLines: [1],
   },
   {
     id: "page-intro",
@@ -83,7 +82,6 @@ export default function TailwindLab() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/tailwind/page.tsx",
-    codeAddedLines: [1, [5, 6]],
   },
   {
     id: "link-it-intro",
@@ -106,7 +104,6 @@ export default function TailwindLab() {
 </p>`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab2/page.tsx",
-    codeAddedLines: [2],
   },
   {
     id: "tailwind-and-icons",

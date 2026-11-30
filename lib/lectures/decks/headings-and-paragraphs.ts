@@ -133,7 +133,7 @@ export default function Lab1() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab1/page.tsx",
-    codeAddedLines: [1, [7, 9]],
+    codeAddedLines: [1, [8, 9]],
   },
   {
     id: "devtools",

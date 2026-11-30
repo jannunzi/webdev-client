@@ -80,7 +80,6 @@ export default function PropDrilling() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/PropDrilling.tsx",
-    codeHighlightLines: [37, 38],
   },
   {
     id: "drilling-live",
@@ -259,7 +258,6 @@ export default function UrlEncoding() {
 `,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/UrlEncoding.tsx",
-    codeHighlightLines: [13, 14, 15, 16, 17, 18, 20],
   },
   {
     id: "url-form-part-2",
@@ -325,7 +323,6 @@ export default function UrlEncoding() {
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/UrlEncoding.tsx",
     codeStartLine: 26,
-    codeHighlightLines: [56],
   },
   {
     id: "url-form-live",

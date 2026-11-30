@@ -50,7 +50,6 @@ export default function BooleanStateVariables() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/BooleanStateVariables.tsx",
-    codeHighlightLines: [6, 12, 13, 14, 15, 16, 17],
   },
   {
     id: "boolean-live",
@@ -99,7 +98,6 @@ export default function StringStateVariables() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/StringStateVariables.tsx",
-    codeHighlightLines: [6, 11, 13, 14, 15],
   },
   {
     id: "string-live",
@@ -163,7 +161,6 @@ export default function DateStateVariable() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/DateStateVariable.tsx",
-    codeHighlightLines: [[5, 15], 18, 28],
   },
   {
     id: "date-live",
@@ -216,7 +213,6 @@ export default function ObjectStateVariable() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ObjectStateVariable.tsx",
-    codeHighlightLines: [6, 14, 21, 22],
   },
   {
     id: "object-live",
@@ -252,7 +248,6 @@ export default function ArrayStateVariable() {
   };`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ArrayStateVariable.tsx",
-    codeHighlightLines: [7, 8, 9, 10, 11, 12],
   },
   {
     id: "array-part-2",
@@ -294,7 +289,6 @@ export default function ArrayStateVariable() {
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/ArrayStateVariable.tsx",
     codeStartLine: 13,
-    codeHighlightLines: [13, 18, 25, 26, 27, 28],
   },
   {
     id: "array-live",

@@ -57,7 +57,7 @@ export default function Dashboard() {
 `,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [],
+    codeAddedLines: [1, 3, [5, 9], [12, 15]],
   },
   {
     id: "add-part-2",
@@ -81,7 +81,7 @@ export default function Dashboard() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
     codeStartLine: 17,
-    codeHighlightLines: [11],
+    codeAddedLines: [[5, 15]],
   },
   {
     id: "add-part-3",
@@ -101,7 +101,6 @@ export default function Dashboard() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
     codeStartLine: 40,
-    codeHighlightLines: [3, 4],
   },
   {
     id: "add-part-4",
@@ -126,7 +125,6 @@ export default function Dashboard() {
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
     codeStartLine: 56,
-    codeHighlightLines: [],
   },
   {
     id: "add-live",
@@ -171,7 +169,7 @@ export default function CourseCard({
   const deleteCourse = useCoursesStore((state) => state.deleteCourse);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeHighlightLines: [3, 6, 9, 12],
+    codeAddedLines: [3, 7, [9, 10], 12],
   },
   {
     id: "card-buttons",
@@ -226,7 +224,7 @@ export default function CourseCard({
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
     codeStartLine: 28,
-    codeHighlightLines: [4, 11],
+    codeAddedLines: [[1, 6], [8, 13]],
   },
   {
     id: "edit",

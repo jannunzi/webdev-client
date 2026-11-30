@@ -103,7 +103,7 @@ app.use(session(sessionOptions));
 app.use(express.json());`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeHighlightLines: [[4, 7], [20, 21]],
+    codeAddedLines: [[1, 2], [4, 11], [13, 20]],
   },
   {
     id: "cookie-flow",
@@ -181,7 +181,7 @@ const signup = (req, res) => {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    codeHighlightLines: [5, 19],
+    codeAddedLines: [[3, 8], [17, 18]],
   },
   {
     id: "session-profile",
@@ -205,7 +205,7 @@ const signout = (req, res) => {
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    codeHighlightLines: [2, 10],
+    codeAddedLines: [[1, 4], [9, 11]],
   },
   {
     id: "axios-cookies-intro",
@@ -260,7 +260,7 @@ export const signout = async () => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/account/client.ts",
-    codeHighlightLines: [[2, 4]],
+    codeAddedLines: [2, 6, 13, [20, 21], [26, 28], [32, 34]],
   },
   {
     id: "refresh-why",
@@ -315,7 +315,6 @@ export default function Session({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Session.tsx",
-    codeHighlightLines: [[15, 26], [28, 30]],
   },
   {
     id: "session-layout",
@@ -349,7 +348,7 @@ export default function KambazLayout({
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/layout.tsx",
-    codeHighlightLines: [[4, 5], [11, 19]],
+    codeAddedLines: [[4, 5], [12, 15], [17, 19]],
   },
   {
     id: "recap",

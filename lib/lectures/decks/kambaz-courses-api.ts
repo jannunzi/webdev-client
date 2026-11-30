@@ -68,7 +68,6 @@ export default function CoursesDao(db) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
-    codeHighlightLines: [[6, 13]],
   },
   {
     id: "url-to-route",
@@ -120,7 +119,6 @@ export default function CourseRoutes(app, db) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/routes.ts",
-    codeHighlightLines: [[9, 16], [19, 20]],
   },
   {
     id: "client",
@@ -148,7 +146,6 @@ export const findMyCourses = async () => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeHighlightLines: [[6, 8], [10, 15]],
   },
   {
     id: "client-dashboard",
@@ -176,7 +173,6 @@ useEffect(() => {
 ))}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, 2, [4, 6], [8, 13], 15, 17],
   },
   {
     id: "client-live",
@@ -205,7 +201,6 @@ useEffect(() => {
   db.courses = [...db.courses, newCourse];
   return newCourse;
 }`,
-        addedLines: [[1, 5]],
       },
       {
         file: "webdev-server/Kambaz/Enrollments/dao.ts",
@@ -214,7 +209,6 @@ useEffect(() => {
   const { enrollments } = db;
   enrollments.push({ _id: uuidv4(), user: userId, course: courseId });
 }`,
-        addedLines: [[1, 4]],
       },
     ],
   },
@@ -261,7 +255,7 @@ useEffect(() => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 7]],
+    codeAddedLines: [[1, 2], 4],
   },
   {
     id: "courses-store",
@@ -278,7 +272,6 @@ useEffect(() => {
 setCourses: (courses) => set({ courses }),`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/store/coursesStore.ts",
-    codeHighlightLines: [[1, 4], 6],
   },
   {
     id: "course-add-ui",
@@ -292,7 +285,6 @@ const onAddCourse = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "course-delete-server",
@@ -330,7 +322,7 @@ app.delete("/api/courses/:courseId", deleteCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
+    codeAddedLines: [[1, 2]],
   },
   {
     id: "course-delete-ui",
@@ -344,7 +336,6 @@ const onDeleteCourse = async (courseId: string) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "course-update-server",
@@ -381,7 +372,7 @@ app.put("/api/courses/:courseId", updateCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
+    codeAddedLines: [[1, 2]],
   },
   {
     id: "course-update-ui",
@@ -395,7 +386,6 @@ const onUpdateCourse = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "modules-architecture",
@@ -439,7 +429,6 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
   },
   {
     id: "modules-store",
@@ -456,7 +445,6 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`,
 setModules: (modules) => set({ modules }),`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/store/modulesStore.ts",
-    codeHighlightLines: [[1, 4], 6],
   },
   {
     id: "modules-load-ui",
@@ -474,7 +462,6 @@ useEffect(() => {
 }, [courseId]);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, 3, [5, 10]],
   },
   {
     id: "modules-create-server",
@@ -517,7 +504,7 @@ app.post("/api/courses/:courseId/modules", createModuleForCourse);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 9]],
+    codeAddedLines: [[1, 7]],
   },
   {
     id: "modules-add-ui",
@@ -533,7 +520,6 @@ const onAddModule = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, [3, 8]],
   },
   {
     id: "modules-delete-server",
@@ -569,7 +555,6 @@ app.delete("/api/modules/:moduleId", deleteModule);`,
     code: `const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [1],
   },
   {
     id: "modules-delete-client",
@@ -581,7 +566,7 @@ app.delete("/api/modules/:moduleId", deleteModule);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 4]],
+    codeAddedLines: [[1, 2]],
   },
   {
     id: "modules-delete-ui",
@@ -595,7 +580,6 @@ const onRemoveModule = async (moduleId: string) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "modules-update-server",
@@ -635,7 +619,7 @@ app.put("/api/modules/:moduleId", updateModule);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [[1, 3]],
   },
   {
     id: "modules-update-ui",
@@ -649,7 +633,6 @@ const onUpdateModule = async (module) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "assignments-architecture",
@@ -694,7 +677,7 @@ app.get(
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [[1, 3]],
   },
   {
     id: "assignments-store",
@@ -711,7 +694,6 @@ app.get(
 setAssignments: (assignments) => set({ assignments }),`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/store/assignmentsStore.ts",
-    codeHighlightLines: [[1, 4], 6],
   },
   {
     id: "assignments-load-ui",
@@ -727,7 +709,6 @@ useEffect(() => {
 }, [courseId]);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
-    codeHighlightLines: [1, [3, 8]],
   },
   {
     id: "assignments-create-dao",
@@ -775,7 +756,7 @@ app.post(
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 10]],
+    codeAddedLines: [1, 3, 5, 7],
   },
   {
     id: "assignments-add-ui",
@@ -789,7 +770,6 @@ const onAddAssignment = async () => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
-    codeHighlightLines: [1, [3, 6]],
   },
   {
     id: "assignments-update-dao",
@@ -831,7 +811,6 @@ app.put("/api/assignments/:assignmentId", updateAssignment);`,
     code: `const ASSIGNMENTS_API = \`\${HTTP_SERVER}/api/assignments\`;`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [1],
   },
   {
     id: "assignments-update-client",
@@ -848,7 +827,7 @@ app.put("/api/assignments/:assignmentId", updateAssignment);`,
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 9]],
+    codeAddedLines: [[1, 2], 5],
   },
   {
     id: "assignments-update-ui",
@@ -864,7 +843,6 @@ const onUpdateAssignment = async (assignment) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
-    codeHighlightLines: [[1, 3], [5, 8]],
   },
   {
     id: "assignments-delete-dao",
@@ -905,7 +883,7 @@ app.delete(
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[1, 6]],
+    codeAddedLines: [[1, 3]],
   },
   {
     id: "assignments-delete-ui",
@@ -921,7 +899,6 @@ const onDeleteAssignment = async (assignmentId: string) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/assignments/page.tsx",
-    codeHighlightLines: [[1, 3], [5, 8]],
   },
   {
     id: "recap",

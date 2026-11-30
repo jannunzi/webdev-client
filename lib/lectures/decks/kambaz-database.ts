@@ -38,7 +38,6 @@ export default function Kambaz() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/page.tsx",
-    codeHighlightLines: [4],
   },
   {
     id: "client",
@@ -73,7 +72,7 @@ const LINKS = [
 `,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/Navigation.tsx",
-    codeHighlightLines: [10, 11, 12, 13, 14, 15, 16],
+    codeAddedLines: [1, 8, [10, 16]],
   },
   {
     id: "nav-part-2",
@@ -152,7 +151,6 @@ const LINKS = [
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/Navigation.tsx",
     codeStartLine: 57,
-    codeHighlightLines: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
   },
   {
     id: "nav-live",
@@ -197,7 +195,6 @@ const LINKS = [
 export { courses };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/database/index.ts",
-    codeHighlightLines: [[1, 2]],
   },
   {
     id: "ids",

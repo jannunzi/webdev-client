@@ -211,7 +211,6 @@ export default function KambazNavigation() {
 }`,
     codeLanguage: "css",
     codeFile: "app/(kambaz)/kambaz.css",
-    codeAddedLines: [[1, 5]],
   },
   {
     id: "demo",

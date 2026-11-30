@@ -91,7 +91,6 @@ export const ATLAS_COMPASS_SLIDES: LectureSlide[] = [
         file: "Atlas / Compass",
         language: "text",
         code: `mongodb+srv://giuseppi:supersecretpassword@kambaz.jxui0bc.mongodb.net/`,
-        addedLines: [1],
       },
     ],
   },

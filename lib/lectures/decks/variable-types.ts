@@ -49,7 +49,6 @@ export const VARIABLE_TYPES_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/VariableTypes.tsx",
-    codeHighlightLines: [6, 7, 8, 15],
   },
   {
     id: "sample-live",

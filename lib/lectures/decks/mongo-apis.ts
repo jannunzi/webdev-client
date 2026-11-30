@@ -552,7 +552,7 @@ export default function PeopleDetails({
     title: "Table imports PeopleDetails",
     kind: "demo",
     bullets: [
-      "Add `useState` and `PeopleDetails` with the other imports",
+      "`useState` remembers whether the details panel is open",
     ],
     code: `"use client";
 
@@ -572,7 +572,7 @@ export default function PeopleTable({`,
     title: "Table keeps the open user",
     kind: "demo",
     bullets: [
-      "Put this state after the props, before `return`",
+      "`showDetails` and `showUserId` are the open panel and its user",
     ],
     code: `}) {
   const [showDetails, setShowDetails] = useState(false);
@@ -588,7 +588,7 @@ export default function PeopleTable({`,
     title: "Table renders PeopleDetails",
     kind: "demo",
     bullets: [
-      "Render `PeopleDetails` in the table div, before `<table`",
+      "The panel renders when `showDetails` is true",
     ],
     code: `    <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
@@ -695,7 +695,6 @@ app.put("/api/users/:userId", updateUser);`,
     title: "Details stores the edited name",
     kind: "demo",
     bullets: [
-      "Add `name` and `editing` after the `user` state",
       "`fetchUser` stores the full name in `name`",
     ],
     code: `  const [user, setUser] = useState<Partial<User>>({});
@@ -718,7 +717,7 @@ app.put("/api/users/:userId", updateUser);`,
     title: "Details saves the edited name",
     kind: "demo",
     bullets: [
-      "Put `saveUser` after the null check, before `return`",
+      "`saveUser` splits the name and sends it with `updateUser`",
     ],
     code: `  if (!uid) return null;
 
@@ -992,7 +991,7 @@ sectionSlide("section-filtering", "Filtering Users"),
     title: "Users page remembers role and name",
     kind: "demo",
     bullets: [
-      "Add `role` and `name` beside `users`",
+      "`role` and `name` hold the current filters",
     ],
     code: `  const [users, setUsers] = useState<User[]>([]);
   const [role, setRole] = useState("");
@@ -1086,7 +1085,7 @@ sectionSlide("section-creating", "Creating a User"),
     title: "Users page imports the plus icon",
     kind: "demo",
     bullets: [
-      "Add `FaPlus` next to the React import",
+      "`FaPlus` is the icon on the add button",
     ],
     code: `import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";

@@ -111,7 +111,6 @@ npm init`,
     "tsx": "^4.20.5"
   }
 }`,
-        highlightLines: [2, [3, 5], 8],
       },
     ],
   },
@@ -144,7 +143,6 @@ npm init`,
 }`,
     codeLanguage: "json",
     codeFile: "webdev-server/tsconfig.json",
-    codeHighlightLines: [5, 6, 10],
   },
   {
     id: "request-trip",
@@ -190,7 +188,6 @@ app.get("/hello", (req, res) => {
 app.listen(4000);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [[6, 8], 10],
   },
   {
     id: "visit",

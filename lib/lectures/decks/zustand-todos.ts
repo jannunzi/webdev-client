@@ -80,7 +80,6 @@ export const useTodoStore = create<TodoStore>((set) => ({
 }));`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/zustand/todoStore.ts",
-    codeHighlightLines: [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
   },
   {
     id: "form-intro",
@@ -132,7 +131,6 @@ export default function ZustandTodoForm() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/zustand/ZustandTodoForm.tsx",
-    codeHighlightLines: [4, 5, 6, 7, 10, 12, 13, 14, 15],
   },
   {
     id: "item-intro",
@@ -209,7 +207,6 @@ export default function ZustandTodoList() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab4/zustand/ZustandTodoList.tsx",
-    codeHighlightLines: [6, 12, 13, 14],
   },
   {
     id: "list-live",

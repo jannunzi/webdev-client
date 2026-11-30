@@ -42,7 +42,6 @@ export default function ClientComponentDemo() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ClientComponentDemo.tsx",
-    codeHighlightLines: [1, 6],
   },
   {
     id: "client-live",
@@ -91,7 +90,6 @@ export default function ServerComponentDemo() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/ServerComponentDemo.tsx",
-    codeHighlightLines: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 26],
   },
   {
     id: "server-live",

@@ -54,7 +54,6 @@ export const VARIABLES_AND_CONSTANTS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/VariablesAndConstants.tsx",
-    codeHighlightLines: [2, 3, 4, 5, 6, 10, 11, 12],
   },
   {
     id: "sample-live",

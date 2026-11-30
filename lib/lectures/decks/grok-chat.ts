@@ -37,7 +37,6 @@ const client = new OpenAI({
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/chat.ts",
-    codeAddedLines: [[4, 7]],
   },
   {
     id: "completion",
@@ -62,7 +61,6 @@ const client = new OpenAI({
 console.log(completion.choices[0].message);`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/chat.ts",
-    codeAddedLines: [[1, 14]],
   },
   {
     id: "stateless",
@@ -126,7 +124,6 @@ const client = new OpenAI({
 });`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/client.js",
-    codeAddedLines: [[4, 7]],
   },
   {
     id: "suggest-desc",
@@ -150,7 +147,6 @@ const client = new OpenAI({
 };`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/client.js",
-    codeAddedLines: [[1, 13]],
   },
   {
     id: "route",
@@ -169,7 +165,6 @@ export default function XaiRoutes(app) {
 }`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/routes.js",
-    codeAddedLines: [9],
   },
   {
     id: "next-client",
@@ -187,7 +182,6 @@ export const suggestCourseDescription = async (courseName: string) => {
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/xAI/client.ts",
-    codeAddedLines: [[6, 9]],
   },
   {
     id: "spinner",
@@ -230,7 +224,7 @@ export const suggestCourseDescription = async (courseName: string) => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1, [7, 15]],
+    codeAddedLines: [1, [3, 16]],
     embed: "grok-sparkle",
   },
   {
@@ -263,6 +257,6 @@ export const suggestCourseDescription = async (courseName: string) => {
 };`,
     codeLanguage: "javascript",
     codeFile: "webdev-server/xai/client.js",
-    codeAddedLines: [[1, 13]],
+    codeAddedLines: [1, 8],
   },
 ];

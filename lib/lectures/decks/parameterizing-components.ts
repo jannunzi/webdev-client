@@ -38,7 +38,6 @@ export const PARAMETERIZING_COMPONENTS_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Add.tsx",
-    codeHighlightLines: [1, 7],
   },
   {
     id: "add-live",
@@ -63,7 +62,6 @@ export default function Square({ children }: { children: ReactNode }) {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Square.tsx",
-    codeHighlightLines: [3, 5],
   },
   {
     id: "square-live",
@@ -94,7 +92,6 @@ export default function Highlight({ children }: { children: ReactNode }) {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/labs/lab3/Highlight.tsx",
-    codeHighlightLines: [3, 9],
   },
   {
     id: "highlight-live",
