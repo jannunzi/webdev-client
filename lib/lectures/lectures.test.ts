@@ -3260,7 +3260,7 @@ describe("lecture decks", () => {
     assert.doesNotMatch(apis, /Lecture \d+/);
     assert.doesNotMatch(apis, /redux/i);
     assert.doesNotMatch(apis, /\bseed\b/i);
-    assert.doesNotMatch(apis, /fury123/);
+    assert.match(apis, /nick_fury` with password `fury123/);
     const apiIds = getLectureDeck("mongo-apis")!.slides.map((slide) => slide.id);
     assert.deepEqual(apiIds.slice(-2), ["recap", "next-up"]);
     assert.equal(findSlide("mongo-apis", "recap").title, "Find-all recap");
@@ -4835,7 +4835,7 @@ describe("restored chapter 6 closing slides", () => {
       assert.equal(nextUp.title, `Next: ${headline}`, slug);
       assert.doesNotMatch(slideText(slug), /redux/i, slug);
       assert.doesNotMatch(slideText(slug), /\bseed\b/i, slug);
-      assert.doesNotMatch(slideText(slug), /fury123/, slug);
+      if (slug !== "mongo-apis") assert.doesNotMatch(slideText(slug), /fury123/, slug);
     }
   });
 });
