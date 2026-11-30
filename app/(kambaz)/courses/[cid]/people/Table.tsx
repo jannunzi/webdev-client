@@ -2,22 +2,14 @@
 
 import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
+import type { User } from "../../../account/users/page";
 import PeopleDetails from "./Details";
 
 export default function PeopleTable({
   users = [],
   fetchUsers,
 }: {
-  users?: Array<{
-    _id: string;
-    firstName: string;
-    lastName: string;
-    loginId?: string;
-    section?: string;
-    role?: string;
-    lastActivity?: string;
-    totalActivity?: string;
-  }>;
+  users?: User[];
   fetchUsers?: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -35,9 +27,7 @@ export default function PeopleTable({
           }}
         />
       )}
-      <table
-        className="w-full border-collapse text-left text-sm"
-      >
+      <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>
@@ -59,12 +49,7 @@ export default function PeopleTable({
                     setShowUserId(user._id);
                   }}
                 >
-                  <FaUserCircle
-                    className={
-                      "me-2 inline align-middle " +
-                      "text-3xl text-neutral-500"
-                    }
-                  />
+                  <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">
                     {user.firstName}
                   </span>{" "}

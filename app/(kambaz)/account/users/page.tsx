@@ -5,7 +5,7 @@ import { FaPlus } from "react-icons/fa";
 import PeopleTable from "../../courses/[cid]/people/Table";
 import * as client from "../client";
 
-type User = {
+export type User = {
   _id: string;
   firstName: string;
   lastName: string;
@@ -61,16 +61,14 @@ export default function Users() {
       <button
         type="button"
         onClick={() => void createUser()}
-        className="wd-add-people float-end rounded
-          bg-red-600 px-3 py-1.5 text-sm text-white"
+        className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
       >
         <FaPlus className="me-2 inline" />
         Users
       </button>
       <h3>Users</h3>
       <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4
-          rounded border border-neutral-300 px-2 py-1"
+        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
         placeholder="Search people"
         value={name}
         onChange={(e) => void filterUsersByName(e.target.value)}
@@ -78,8 +76,7 @@ export default function Users() {
       <select
         value={role}
         onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded
-          border border-neutral-300 px-2 py-1"
+        className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
       >
         <option value="">All Roles</option>
         <option value="STUDENT">Students</option>

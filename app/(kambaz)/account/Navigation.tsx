@@ -14,9 +14,7 @@ export default function AccountNavigation() {
         <span key={link}>
           <Link
             href={`/account/${link}`}
-            className={
-              pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"
-            }
+            className={pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"}
           >
             {link === "signin"
               ? "Signin"
@@ -31,11 +29,7 @@ export default function AccountNavigation() {
         <>
           <Link
             href="/account/users"
-            className={
-              pathname.endsWith("users")
-                ? "font-semibold text-black"
-                : "text-red-600"
-            }
+            className={pathname.endsWith("users") ? "font-semibold text-black" : "text-red-600"}
           >
             Users
           </Link>

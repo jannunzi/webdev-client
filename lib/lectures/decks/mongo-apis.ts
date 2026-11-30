@@ -200,6 +200,28 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
   },
 sectionSlide("section-listing", "Listing Users"),
 {
+    id: "user-type",
+    title: "The User type",
+    kind: "demo",
+    bullets: [
+      "`PeopleTable` and the Users page share this `User`",
+    ],
+    code: `export type User = {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  username: string;
+  role: string;
+  email: string;
+  loginId?: string;
+  section?: string;
+  lastActivity?: string;
+  totalActivity?: string;
+};`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/users/page.tsx",
+  },
+{
     id: "list-table",
     title: "People table lists users",
     kind: "demo",
@@ -209,45 +231,26 @@ sectionSlide("section-listing", "Listing Users"),
     code: `"use client";
 
 import { FaUserCircle } from "react-icons/fa";
+import type { User } from "../../../account/users/page";
 
 export default function PeopleTable({
   users = [],
   fetchUsers,
 }: {
-  users?: Array<{
-    _id: string;
-    firstName: string;
-    lastName: string;
-    loginId?: string;
-    section?: string;`,
+  users?: User[];
+  fetchUsers?: () => void;
+}) {`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    diagram: "users-read-all",
-    diagramFocus: "ui",
   },
 {
     id: "list-table-part-2",
-    title: "People table props",
-    kind: "demo",
-    code: `    role?: string;
-    lastActivity?: string;
-    totalActivity?: string;
-  }>;
-  fetchUsers?: () => void;
-}) {
-  return (
-    <div id="wd-people-table" className="overflow-x-auto">
-      <table
-        className="w-full border-collapse text-left text-sm"
-      >`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-  },
-{
-    id: "list-table-part-3",
     title: "People table columns",
     kind: "demo",
-    code: `        <thead>
+    code: `  return (
+    <div id="wd-people-table" className="overflow-x-auto">
+      <table className="w-full border-collapse text-left text-sm">
+        <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>
             <th className="p-2">Login ID</th>
@@ -262,24 +265,19 @@ export default function PeopleTable({
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
   },
 {
-    id: "list-table-part-4",
+    id: "list-table-part-3",
     title: "People table rows",
     kind: "demo",
     code: `          {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                  <FaUserCircle
-                    className={
-                      "me-2 inline align-middle " +
-                      "text-3xl text-neutral-500"
-                    }
-                  />
-                  <span className="wd-first-name">
-                    {user.firstName}
-                  </span>{" "}
-                  <span className="wd-last-name">
-                    {user.lastName}
-                  </span>
+                <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
+                <span className="wd-first-name">
+                  {user.firstName}
+                </span>{" "}
+                <span className="wd-last-name">
+                  {user.lastName}
+                </span>
               </td>
               <td className="wd-login-id p-2">
                 {user.loginId}
@@ -294,15 +292,8 @@ export default function PeopleTable({
               <td className="wd-total-activity p-2">
                 {user.totalActivity}
               </td>
-            </tr>`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-  },
-{
-    id: "list-table-part-5",
-    title: "People table closes",
-    kind: "demo",
-    code: `          ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -331,14 +322,7 @@ import { useEffect, useState } from "react";
 import PeopleTable from "../../courses/[cid]/people/Table";
 import * as client from "../client";
 
-type User = {
-  _id: string;
-  firstName: string;
-  lastName: string;
-  username: string;
-  role: string;
-  email: string;
-};`,
+export type User = {`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
     diagram: "users-read-all",
@@ -348,7 +332,8 @@ type User = {
     id: "list-users-part-2",
     title: "Users page renders the table",
     kind: "demo",
-    code: `
+    code: `};
+
 export default function Users() {
   const [users, setUsers] = useState<User[]>([]);
   const fetchUsers = async () => {
@@ -406,9 +391,7 @@ export default function AccountNavigation() {
     code: `        <span key={link}>
           <Link
             href={\`/account/\${link}\`}
-            className={
-              pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"
-            }
+            className={pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"}
           >
             {link === "signin"
               ? "Signin"
@@ -430,11 +413,7 @@ export default function AccountNavigation() {
     kind: "demo",
     code: `          <Link
             href="/account/users"
-            className={
-              pathname.endsWith("users")
-                ? "font-semibold text-black"
-                : "text-red-600"
-            }
+            className={pathname.endsWith("users") ? "font-semibold text-black" : "text-red-600"}
           >
             Users
           </Link>
@@ -517,6 +496,7 @@ import { FaCheck, FaUserCircle } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
+import type { User } from "../../../account/users/page";
 
 export default function PeopleDetails({
   uid,
@@ -534,7 +514,7 @@ export default function PeopleDetails({
     title: "PeopleDetails fetches on open",
     kind: "demo",
     code: `}) {
-  const [user, setUser] = useState<Record<string, string>>({});
+  const [user, setUser] = useState<Partial<User>>({});
   const fetchUser = async () => {
     if (!uid) return;
     const next = await client.findUserById(uid);
@@ -548,10 +528,7 @@ export default function PeopleDetails({
   if (!uid) return null;
 
   return (
-    <div
-      className="wd-people-details fixed top-0 end-0 bottom-0
-        z-20 w-full max-w-sm bg-white p-4 shadow"
-    >`,
+    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
   },
@@ -609,6 +586,7 @@ export default function PeopleDetails({
 
 import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
+import type { User } from "../../../account/users/page";
 import PeopleDetails from "./Details";
 
 export default function PeopleTable({`,
@@ -668,12 +646,7 @@ export default function PeopleTable({`,
                     setShowUserId(user._id);
                   }}
                 >
-                  <FaUserCircle
-                    className={
-                      "me-2 inline align-middle " +
-                      "text-3xl text-neutral-500"
-                    }
-                  />
+                  <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">
                     {user.firstName}
                   </span>{" "}
@@ -760,7 +733,7 @@ app.put("/api/users/:userId", updateUser);`,
       "Add `name` and `editing` after the `user` state",
       "`fetchUser` stores the full name in `name`",
     ],
-    code: `  const [user, setUser] = useState<Record<string, string>>({});
+    code: `  const [user, setUser] = useState<Partial<User>>({});
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
 
@@ -1064,24 +1037,6 @@ return {
     diagramFocus: "client",
   },
 {
-    id: "users-filter-state",
-    title: "Users page stores the filters",
-    kind: "demo",
-    bullets: [
-      "Add these fields after `email`",
-    ],
-    code: `  email: string;
-  loginId?: string;
-  section?: string;
-  lastActivity?: string;
-  totalActivity?: string;
-};`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    diagram: "users-filter-role",
-    diagramFocus: "ui",
-  },
-{
     id: "users-filter-state-2",
     title: "Users page remembers role and name",
     kind: "demo",
@@ -1095,6 +1050,8 @@ return {
   const fetchUsers = async () => {`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
+    diagram: "users-filter-role",
+    diagramFocus: "ui",
   },
 {
     id: "users-filters",
@@ -1130,8 +1087,7 @@ return {
     ],
     code: `      <h3>Users</h3>
       <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4
-          rounded border border-neutral-300 px-2 py-1"
+        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
         placeholder="Search people"
         value={name}
         onChange={(e) => void filterUsersByName(e.target.value)}
@@ -1148,8 +1104,7 @@ return {
     code: `      <select
         value={role}
         onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded
-          border border-neutral-300 px-2 py-1"
+        className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
       >
         <option value="">All Roles</option>
         <option value="STUDENT">Students</option>
@@ -1238,8 +1193,7 @@ import PeopleTable from "../../courses/[cid]/people/Table";`,
       <button
         type="button"
         onClick={() => void createUser()}
-        className="wd-add-people float-end rounded
-          bg-red-600 px-3 py-1.5 text-sm text-white"
+        className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
       >
         <FaPlus className="me-2 inline" />
         Users
