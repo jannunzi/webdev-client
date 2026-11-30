@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 35);
+    assert.equal(counts["mongo-apis"], 36);
     assert.equal(counts["mongo-users-crud"], 48);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -1375,7 +1375,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 43);
     assert.equal(counts["kambaz-modules-db"], 35);
-    assert.equal(counts["kambaz-enrollments-db"], 69);
+    assert.equal(counts["kambaz-enrollments-db"], 70);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);

@@ -1295,7 +1295,7 @@ export default model;`}</CodeBlock>
         <Section
           level={3}
           id="sec-6-4-3-4"
-          title="6.4.3.4 Enrolling / Unenrolling (On Your Own)"
+          title="6.4.3.4 Enrolling / Unenrolling"
         >
           <p>
             In a prior assignment you implemented enrolling and
@@ -1693,7 +1693,7 @@ export default function CourseCard({
         <Section
           level={3}
           id="sec-6-4-3-5"
-          title="6.4.3.5 Retrieving Students Enrolled in a Course (On Your Own)"
+          title="6.4.3.5 Retrieving Students Enrolled in a Course"
         >
           <p>
             The Users screen implemented in an earlier section uses
@@ -1759,10 +1759,12 @@ import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
+type User = { _id: string };
+
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const enrolled = (list) =>
+  const enrolled = (list: User[]) =>
     list.filter((usr) =>
       db.enrollments.some((enrollment) =>
         enrollment.user === usr._id &&

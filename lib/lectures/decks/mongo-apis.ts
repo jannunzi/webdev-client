@@ -620,23 +620,25 @@ import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
+type User = { _id: string };
+
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const enrolled = (list) =>
+  const enrolled = (list: User[]) =>
     list.filter((usr) =>
       db.enrollments.some((enrollment) =>
         enrollment.user === usr._id &&
         enrollment.course === cid));`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeHighlightLines: [[11, 15]],
+    codeHighlightLines: [[13, 17]],
     diagram: "enroll-people",
     diagramFocus: "ui",
   },
   {
     id: "course-people-part-2",
-    title: "Course page passes those users",
+    title: "Course page fetches enrolled users",
     kind: "demo",
     code: `  const [users, setUsers] = useState(enrolled(db.users));
   const fetchUsers = async () => {
@@ -650,8 +652,17 @@ export default function PeopleTablePage() {
       /* keep users enrolled in this course */
     }
     setUsers(enrolled(db.users));
-  };
-  useEffect(() => {
+  };`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
+    codeStartLine: 18,
+    codeHighlightLines: [[3, 3]],
+  },
+  {
+    id: "course-people-part-3",
+    title: "Course page passes those users",
+    kind: "demo",
+    code: `  useEffect(() => {
     void fetchUsers();
   }, [cid]);
   return (
@@ -663,8 +674,10 @@ export default function PeopleTablePage() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 16,
-    codeHighlightLines: [[3, 3], [16, 20]],
+    codeStartLine: 31,
+    codeHighlightLines: [[5, 8]],
+    diagram: "enroll-people",
+    diagramFocus: "ui",
   },
   {
     id: "recap",
