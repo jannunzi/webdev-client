@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 64);
+    assert.equal(counts["mongo-apis"], 94);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -3271,8 +3271,18 @@ describe("lecture decks", () => {
     assert.match(usersIntro.join("\n"), /refresh/);
     assert.doesNotMatch(usersIntro.join("\n"), /useState|useEffect/);
     assert.equal(apiIds.includes("from-people-table"), false);
-    assert.ok(apiIds.indexOf("people-details") < apiIds.indexOf("people-table"));
-    assert.ok(apiIds.indexOf("people-table") < apiIds.indexOf("users-screen"));
+    assert.ok(apiIds.indexOf("find-all-client") < apiIds.indexOf("list-users"));
+    assert.ok(apiIds.indexOf("list-users") < apiIds.indexOf("read-one-client"));
+    assert.ok(apiIds.indexOf("read-one-client") < apiIds.indexOf("details-show"));
+    assert.ok(apiIds.indexOf("details-show") < apiIds.indexOf("people-table"));
+    assert.ok(apiIds.indexOf("people-table") < apiIds.indexOf("update-client"));
+    assert.ok(apiIds.indexOf("update-client") < apiIds.indexOf("details-edit"));
+    assert.ok(apiIds.indexOf("details-edit") < apiIds.indexOf("delete-client"));
+    assert.ok(apiIds.indexOf("delete-client") < apiIds.indexOf("people-details"));
+    assert.ok(apiIds.indexOf("people-details") < apiIds.indexOf("filter-role-dao"));
+    assert.ok(apiIds.indexOf("name-client") < apiIds.indexOf("users-filters"));
+    assert.ok(apiIds.indexOf("create-client") < apiIds.indexOf("users-create-ui"));
+    assert.ok(apiIds.indexOf("users-create-ui") < apiIds.indexOf("users-screen"));
     assert.ok(apiIds.indexOf("users-screen") < apiIds.indexOf("course-people"));
     assert.equal(
       joinedListing("mongo-apis", "people-table"),
@@ -3752,6 +3762,10 @@ describe("lecture decks", () => {
       "mongo-apis": {
         "users-picture": "users-stack",
         purpose: "users-read-all",
+        "dao-create": "users-dao-account",
+        "routes-dao": "users-routes-wire",
+        signup: "users-signup",
+        signin: "users-signin",
       },
       "mongo-users-crud": {
         goal: "users-crud-goal",
