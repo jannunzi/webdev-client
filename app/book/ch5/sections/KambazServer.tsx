@@ -907,17 +907,18 @@ export default function Session({
   const [pending, setPending] = useState(true);
   const { setCurrentUser } = useAccountContext();
 
+  const fetchProfile = async () => {
+    try {
+      const currentUser = await client.profile();
+      setCurrentUser(currentUser);
+    } catch {
+      setCurrentUser(null);
+    } finally {
+      setPending(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const currentUser = await client.profile();
-        setCurrentUser(currentUser);
-      } catch {
-        setCurrentUser(null);
-      } finally {
-        setPending(false);
-      }
-    };
     fetchProfile();
   }, [setCurrentUser]);
 
@@ -1122,10 +1123,10 @@ const { currentUser } = useAccountContext();
 const courses = useCoursesStore((state) => state.courses);
 const setCourses = useCoursesStore((state) => state.setCourses);
 ...
+const load = async () => {
+  setCourses(await client.findMyCourses());
+};
 useEffect(() => {
-  const load = async () => {
-    setCourses(await client.findMyCourses());
-  };
   load();
 }, [currentUser]);
 ...
@@ -1660,10 +1661,10 @@ setModules: (modules) => set({ modules }),`}</CodeBlock>
 ...
 const setModules = useModulesStore((state) => state.setModules);
 ...
+const load = async () => {
+  setModules(await client.findModulesForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setModules(await client.findModulesForCourse(courseId));
-  };
   load();
 }, [courseId]);`}</CodeBlock>
           <CodeBlock
@@ -1942,10 +1943,10 @@ const addAssignment = useAssignmentsStore((state) => state.addAssignment);
 const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
 const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
 ...
+const load = async () => {
+  setAssignments(await client.findAssignmentsForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setAssignments(await client.findAssignmentsForCourse(courseId));
-  };
   load();
 }, [courseId]);
 ...

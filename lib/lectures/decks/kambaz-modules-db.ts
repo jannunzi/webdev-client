@@ -211,10 +211,10 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`,
     kind: "demo",
     code: `const setModules = useModulesStore((state) => state.setModules);
 ...
+const load = async () => {
+  setModules(await client.findModulesForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setModules(await client.findModulesForCourse(courseId));
-  };
   load();
 }, [courseId]);`,
     codeLanguage: "tsx",

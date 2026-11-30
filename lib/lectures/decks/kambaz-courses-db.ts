@@ -191,15 +191,14 @@ app.get("/api/courses", findAllCourses);`,
     kind: "demo",
     code: `const setCourses = useCoursesStore((state) => state.setCourses);
 ...
+const load = async () => {
+  setCourses(await client.fetchAllCourses());
+};
 useEffect(() => {
-  const load = async () => {
-    setCourses(await client.fetchAllCourses());
-  };
   load();
 }, []);`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [5, 8],
     diagram: "courses-read-all",
     diagramFocus: "ui",
   },
