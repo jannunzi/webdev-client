@@ -43,7 +43,6 @@ SERVER_ENV=production
 SESSION_SECRET=a long random phrase`,
     codeLanguage: "bash",
     codeFile: "Render Environment",
-    codeAddedLines: [[2, 5]],
   },
   {
     id: "client",
@@ -80,7 +79,6 @@ SESSION_SECRET=a long random phrase`,
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [[1, 2]],
   },
   {
     id: "host",

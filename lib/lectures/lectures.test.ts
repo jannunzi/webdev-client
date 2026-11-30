@@ -12,6 +12,7 @@ import {
   toBlockSlides,
 } from "./blocks";
 import { demoFrameClips, MARGINS_LIVE_CLIP_BEFORE } from "./demo-clip";
+import { addedLinesForSnippet, marksCoverEveryLine } from "./highlight-policy";
 import {
   COURSE_SITE_ORIGIN,
   adjacentLectureSlugs,
@@ -3237,6 +3238,49 @@ describe("lecture decks", () => {
     assert.match(deploy, /NEXT_PUBLIC_HTTP_SERVER/);
     assert.match(deploy, /webdev-server/);
     assert.doesNotMatch(deploy, /netlify\.com/i);
+  });
+
+  it("highlights only new lines mixed into chapter 6 context", () => {
+    for (const slug of CHAPTER_6_SLUGS) {
+      const history = new Map<string, string[]>();
+      for (const slide of getLectureDeck(slug)!.slides) {
+        const chunks = [
+          {
+            file: slide.codeFile,
+            code: slide.code,
+            added: slide.codeAddedLines,
+            highlight: slide.codeHighlightLines,
+          },
+          ...(slide.codeBlocks ?? []).map((block) => ({
+            file: block.file,
+            code: block.code,
+            added: block.addedLines,
+            highlight: block.highlightLines,
+          })),
+        ];
+        for (const chunk of chunks) {
+          if (!chunk.code || !chunk.file) continue;
+          const previous = history.get(chunk.file) ?? [];
+          const expected = addedLinesForSnippet(chunk.code, previous);
+          history.set(chunk.file, [...previous, chunk.code]);
+          assert.equal(
+            chunk.highlight,
+            undefined,
+            `${slug}#${slide.id} highlights a line in amber`,
+          );
+          assert.deepEqual(
+            chunk.added,
+            expected,
+            `${slug}#${slide.id} green marks must be exactly the new lines`,
+          );
+          assert.equal(
+            marksCoverEveryLine(chunk.code, chunk.added),
+            false,
+            `${slug}#${slide.id} highlights every line of the block`,
+          );
+        }
+      }
+    }
   });
 
   it("teaches Chapter 6 MongoDB, Mongoose, Atlas, and Kambaz DB", () => {
