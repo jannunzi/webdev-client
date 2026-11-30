@@ -9,11 +9,15 @@ import PeopleTable from "../Table";
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const [users, setUsers] = useState(db.users.filter((usr) =>
-    db.enrollments.some(
-      (enrollment) => enrollment.user === usr._id && enrollment.course === cid,
+  const [users, setUsers] = useState(
+    db.users.filter((usr) =>
+      db.enrollments.some(
+        (enrollment) =>
+          enrollment.user === usr._id &&
+          enrollment.course === cid,
+      ),
     ),
-  ));
+  );
 
   const fetchUsers = async () => {
     try {
@@ -29,7 +33,8 @@ export default function PeopleTablePage() {
       db.users.filter((usr) =>
         db.enrollments.some(
           (enrollment) =>
-            enrollment.user === usr._id && enrollment.course === cid,
+            enrollment.user === usr._id &&
+            enrollment.course === cid,
         ),
       ),
     );
@@ -39,5 +44,10 @@ export default function PeopleTablePage() {
     void fetchUsers();
   }, [cid]);
 
-  return <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />;
+  return (
+    <PeopleTable
+      users={users}
+      fetchUsers={() => void fetchUsers()}
+    />
+  );
 }

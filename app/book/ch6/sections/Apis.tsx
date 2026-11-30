@@ -72,27 +72,27 @@ export default function Apis() {
           language="ts"
           name="UserRoutes"
           file="webdev-server/Kambaz/Users/routes.ts"
-        >{`const signin = async (req, res) => {
-  const { username, password } = req.body;
-  const currentUser = await dao.findUserByCredentials(username, password);
-  if (currentUser) {
+        >{`  const signup = async (req, res) => {
+    const existing = await dao.findUserByUsername(req.body.username);
+    if (existing) {
+      res.status(400).json({ message: "Username already taken" });
+      return;
+    }
+    const currentUser = await dao.createUser(req.body);
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
-  } else {
-    res.status(401).json({ message: "Unable to login. Try again later." });
-  }
-};
+  };
 
-const signup = async (req, res) => {
-  const user = await dao.findUserByUsername(req.body.username);
-  if (user) {
-    res.status(400).json({ message: "Username already taken" });
-    return;
-  }
-  const currentUser = await dao.createUser(req.body);
-  req.session["currentUser"] = currentUser;
-  res.json(currentUser);
-};`}</CodeBlock>
+  const signin = async (req, res) => {
+    const { username, password } = req.body;
+    const currentUser = await dao.findUserByCredentials(username, password);
+    if (!currentUser) {
+      res.status(401).json({ message: "Unable to login. Try again later." });
+      return;
+    }
+    req.session["currentUser"] = currentUser;
+    res.json(currentUser);
+  };`}</CodeBlock>
         <p>
           Signin still reads <code>username</code>{" "}and{" "}
           <code>password</code>{" "}from the request body, but now it{" "}
@@ -142,7 +142,10 @@ const signup = async (req, res) => {
           language="ts"
           name="findAllUsers"
           file="webdev-server/Kambaz/Users/dao.ts"
-        >{`const findAllUsers = () => model.find();`}</CodeBlock>
+        >{`  const findAllUsers = async () => {
+    if (isMongoConfigured()) return model.find();
+    return db.users;
+  };`}</CodeBlock>
         <p>
           Routes implement RESTful Web APIs that user interface
           clients can use to interact with server functionality. The
@@ -162,11 +165,18 @@ const signup = async (req, res) => {
           language="ts"
           name="findAllUsers route"
           file="webdev-server/Kambaz/Users/routes.ts"
-        >{`const findAllUsers = async (req, res) => {
-  const users = await dao.findAllUsers();
-  res.json(users);
-};
-app.get("/api/users", findAllUsers);`}</CodeBlock>
+        >{`  const findAllUsers = async (req, res) => {
+    const { role, name } = req.query;
+    if (role) {
+      res.json(await dao.findUsersByRole(role));
+      return;
+    }
+    if (name) {
+      res.json(await dao.findUsersByPartialName(name));
+      return;
+    }
+    res.json(await dao.findAllUsers());
+  };`}</CodeBlock>
         <p>
           Meanwhile in the React user interface application, in{" "}
           <code>app/(kambaz)/account/client.ts</code>, implement the{" "}
@@ -193,37 +203,16 @@ app.get("/api/users", findAllUsers);`}</CodeBlock>
   return response.data;
 };`}</CodeBlock>
         <p>
-          To display the array of users from the database, edit{" "}
+          The shared table is{" "}
           <code>app/(kambaz)/courses/[cid]/people/Table.tsx</code>.
-          That component took <code>cid</code>, read{" "}
-          <code>users</code>{" "}with <code>useAccountContext</code>,
-          and kept rows whose <code>enrollment.course</code>{" "}matched{" "}
-          <code>cid</code>{" "}using <code>enrollments.some</code>.
-          Earlier the same screen read <code>db.users</code>{" "}and{" "}
-          <code>db.enrollments</code>. Delete that read and that
-          filter. <code>Table.tsx</code>{" "}takes <code>users</code>{" "}
-          and <code>fetchUsers</code>{" "}and renders the array the
-          parent passes.
+          It takes <code>users</code>{" "}and <code>fetchUsers</code>,
+          draws one row per user, and opens{" "}
+          <code>PeopleDetails</code>{" "}when the name is clicked.
+          <code>fetchUsers</code>{" "}reloads the array after the panel
+          closes. The admin Users page passes every user. The course
+          People page passes only the users enrolled in that course.
         </p>
-        <CodeBlock
-          language="tsx"
-          name="Course PeopleTable"
-          file="app/(kambaz)/courses/[cid]/people/Table.tsx"
-        >{`export default function PeopleTable({
-  cid,
-}: {
-  cid: string;
-}) {
-  const {
-    users, createUser, updateUser, deleteUser,
-  } = useAccountContext();
-  const { enrollments, enrollIntoCourse } =
-    useEnrollmentsStore();
-  const [user, setUser] = useState<User>(emptyUser);
-  const enrolled = users.filter((usr) =>
-    enrollments.some((enrollment) =>
-      enrollment.user === usr._id &&
-      enrollment.course === cid));`}</CodeBlock>
+
         <p>
           The refactored component accepts an optional{" "}
           <code>users</code>{" "}parameter instead of retrieving the
@@ -241,6 +230,7 @@ app.get("/api/users", findAllUsers);`}</CodeBlock>
           name="PeopleTable"
           file="app/(kambaz)/courses/[cid]/people/Table.tsx"
         >{`"use client";
+
 import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
 import PeopleDetails from "./Details";
@@ -249,26 +239,36 @@ export default function PeopleTable({
   users = [],
   fetchUsers,
 }: {
-  users?: any[];
-  fetchUsers: () => void;
+  users?: Array<{
+    _id: string;
+    firstName: string;
+    lastName: string;
+    loginId?: string;
+    section?: string;
+    role?: string;
+    lastActivity?: string;
+    totalActivity?: string;
+  }>;
+  fetchUsers?: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
   const [showUserId, setShowUserId] =
     useState<string | null>(null);
+
   return (
-    <div id="wd-people-table"
-      className="overflow-x-auto">
+    <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
         <PeopleDetails
           uid={showUserId}
           onClose={() => {
             setShowDetails(false);
-            fetchUsers();
+            fetchUsers?.();
           }}
         />
       )}
-      <table className="w-full border-collapse
-        text-left text-sm">
+      <table
+        className="w-full border-collapse text-left text-sm"
+      >
         <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>
@@ -281,17 +281,20 @@ export default function PeopleTable({
         </thead>
         <tbody>
           {users.map((user) => (
-            <tr key={user._id}
-              className="odd:bg-neutral-50">
+            <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <span className="cursor-pointer"
+                <span
+                  className="cursor-pointer text-decoration-none"
                   onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
                   }}
                 >
                   <FaUserCircle
-                    className="me-2 inline text-3xl text-neutral-500"
+                    className={
+                      "me-2 inline align-middle " +
+                      "text-3xl text-neutral-500"
+                    }
                   />
                   <span className="wd-first-name">
                     {user.firstName}
@@ -307,9 +310,7 @@ export default function PeopleTable({
               <td className="wd-section p-2">
                 {user.section}
               </td>
-              <td className="wd-role p-2">
-                {user.role}
-              </td>
+              <td className="wd-role p-2">{user.role}</td>
               <td className="wd-last-activity p-2">
                 {user.lastActivity}
               </td>
@@ -338,23 +339,95 @@ export default function PeopleTable({
           name="Users"
           file="app/(kambaz)/account/users/page.tsx"
         >{`"use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
+import { FaPlus } from "react-icons/fa";
 import PeopleTable from "../../courses/[cid]/people/Table";
 import * as client from "../client";
 
+type User = {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  username: string;
+  role: string;
+  email: string;
+  loginId?: string;
+  section?: string;
+  lastActivity?: string;
+  totalActivity?: string;
+};
+
 export default function Users() {
-  const [users, setUsers] = useState<any[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [role, setRole] = useState("");
+  const [name, setName] = useState("");
+
   const fetchUsers = async () => {
-    const users = await client.findAllUsers();
-    setUsers(users);
+    setUsers((await client.findAllUsers()) as User[]);
   };
+
   useEffect(() => {
-    fetchUsers();
+    void fetchUsers();
   }, []);
+
+  const filterUsersByRole = async (next: string) => {
+    setRole(next);
+    if (next) setUsers((await client.findUsersByRole(next)) as User[]);
+    else await fetchUsers();
+  };
+
+  const filterUsersByName = async (next: string) => {
+    setName(next);
+    if (next) setUsers((await client.findUsersByPartialName(next)) as User[]);
+    else await fetchUsers();
+  };
+
+  const createUser = async () => {
+    const user = (await client.createUser({
+      firstName: "New",
+      lastName: \`User \${users.length + 1}\`,
+      username: \`newuser\${Date.now()}\`,
+      password: "password123",
+      email: \`email\${users.length + 1}@neu.edu\`,
+      section: "S101",
+      role: "STUDENT",
+    })) as User;
+    setUsers([...users, user]);
+  };
+
   return (
-    <div>
+    <div id="wd-account-users">
+      <button
+        type="button"
+        onClick={() => void createUser()}
+        className="wd-add-people float-end rounded
+          bg-red-600 px-3 py-1.5 text-sm text-white"
+      >
+        <FaPlus className="me-2 inline" />
+        Users
+      </button>
       <h3>Users</h3>
-      <PeopleTable users={users} fetchUsers={fetchUsers} />
+      <input
+        className="wd-filter-by-name me-2 mb-2 w-1/4
+          rounded border border-neutral-300 px-2 py-1"
+        placeholder="Search people"
+        value={name}
+        onChange={(e) => void filterUsersByName(e.target.value)}
+      />
+      <select
+        value={role}
+        onChange={(e) => void filterUsersByRole(e.target.value)}
+        className="wd-select-role mb-2 w-1/4 rounded
+          border border-neutral-300 px-2 py-1"
+      >
+        <option value="">All Roles</option>
+        <option value="STUDENT">Students</option>
+        <option value="TA">Assistants</option>
+        <option value="FACULTY">Faculty</option>
+        <option value="ADMIN">Administrators</option>
+      </select>
+      <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />
     </div>
   );
 }`}</CodeBlock>
@@ -665,8 +738,10 @@ app.get("/api/users/:userId", findUserById);`}</CodeBlock>
           name="PeopleDetails"
           file="app/(kambaz)/courses/[cid]/people/Details.tsx"
         >{`"use client";
+
 import { useEffect, useState } from "react";
-import { FaUserCircle } from "react-icons/fa";
+import { FaCheck, FaUserCircle } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
 
@@ -677,77 +752,104 @@ export default function PeopleDetails({
   uid: string | null;
   onClose: () => void;
 }) {
-  const [user, setUser] = useState<any>({});
+  const [user, setUser] = useState<Record<string, string>>({});
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
+
   const fetchUser = async () => {
     if (!uid) return;
-    const user = await client.findUserById(uid);
-    setUser(user);
-    setName(user.firstName + " " + user.lastName);
+    const next = await client.findUserById(uid);
+    setUser(next ?? {});
+    setName(\`\${next?.firstName ?? ""} \${next?.lastName ?? ""}\`.trim());
   };
+
+  useEffect(() => {
+    if (uid) void fetchUser();
+  }, [uid]);
+
+  if (!uid) return null;
+
   const saveUser = async () => {
-    const [firstName, lastName] = name.split(" ");
-    const updatedUser = { ...user, firstName, lastName };
+    const [firstName, ...rest] = name.split(" ");
+    const lastName = rest.join(" ") || user.lastName;
+    const updatedUser = { ...user, firstName, lastName, _id: uid };
     await client.updateUser(updatedUser);
     setUser(updatedUser);
     setEditing(false);
     onClose();
   };
-  const deleteUser = async () => {
+
+  const removeUser = async () => {
     await client.deleteUser(uid);
     onClose();
   };
-  useEffect(() => {
-    if (uid) fetchUser();
-  }, [uid]);
-  if (!uid) return null;
+
   return (
-    <div className="wd-people-details fixed top-0 end-0
-      bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
-      <button type="button" onClick={onClose}
-        className="wd-close-details absolute end-2 top-2">
+    <div
+      className="wd-people-details fixed top-0 end-0 bottom-0
+        z-20 w-full max-w-sm bg-white p-4 shadow"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="wd-close-details absolute end-2 top-2"
+      >
         <IoCloseSharp className="text-3xl" />
       </button>
       <div className="mt-2 text-center">
         <FaUserCircle className="me-2 text-4xl text-neutral-500" />
       </div>
       <hr />
-      {!editing && (
-        <div className="wd-name text-lg text-red-700"
-          onClick={() => setEditing(true)}>
-          {user.firstName} {user.lastName}
-        </div>
-      )}
-      {editing && (
-        <input className="wd-edit-name rounded border px-2 py-1"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") saveUser();
-          }}
-        />
-      )}
+      <div className="text-lg text-red-700">
+        {!editing && (
+          <FaPencil
+            onClick={() => setEditing(true)}
+            className="wd-edit float-end mt-2 cursor-pointer text-base"
+          />
+        )}
+        {editing && (
+          <FaCheck
+            onClick={() => void saveUser()}
+            className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
+          />
+        )}
+        {!editing && (
+          <div className="wd-name" onClick={() => setEditing(true)}>
+            {user.firstName} {user.lastName}
+          </div>
+        )}
+        {editing && (
+          <input
+            className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
+            defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void saveUser();
+            }}
+          />
+        )}
+      </div>
       <b>Roles:</b> <span className="wd-roles">{user.role}</span>
       <br />
-      <b>Login ID:</b>{" "}
-      <span className="wd-login-id">{user.loginId}</span>
+      <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
       <br />
-      <b>Section:</b>{" "}
-      <span className="wd-section">{user.section}</span>
+      <b>Section:</b> <span className="wd-section">{user.section}</span>
       <br />
       <b>Total Activity:</b>{" "}
-      <span className="wd-total-activity">
-        {user.totalActivity}
-      </span>
-      <button type="button" onClick={deleteUser}
-        className="wd-delete float-end rounded bg-red-600
-          px-3 py-1 text-sm text-white">
+      <span className="wd-total-activity">{user.totalActivity}</span>
+      <hr />
+      <button
+        type="button"
+        onClick={() => void removeUser()}
+        className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white"
+      >
         Delete
       </button>
-      <button type="button" onClick={onClose}
-        className="wd-cancel float-end me-2 rounded
-          bg-neutral-200 px-3 py-1 text-sm">
+      <button
+        type="button"
+        onClick={onClose}
+        className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
+      >
         Cancel
       </button>
     </div>

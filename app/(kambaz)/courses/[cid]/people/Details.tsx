@@ -46,7 +46,10 @@ export default function PeopleDetails({
   };
 
   return (
-    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
+    <div
+      className="wd-people-details fixed top-0 end-0 bottom-0
+        z-20 w-full max-w-sm bg-white p-4 shadow"
+    >
       <button
         type="button"
         onClick={onClose}

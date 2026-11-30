@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 36);
+    assert.equal(counts["mongo-apis"], 68);
     assert.equal(counts["mongo-users-crud"], 48);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -1375,7 +1375,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 43);
     assert.equal(counts["kambaz-modules-db"], 35);
-    assert.equal(counts["kambaz-enrollments-db"], 70);
+    assert.equal(counts["kambaz-enrollments-db"], 71);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);
@@ -3270,33 +3270,46 @@ describe("lecture decks", () => {
     assert.match(usersIntro.join("\n"), /loads all users/);
     assert.match(usersIntro.join("\n"), /refresh/);
     assert.doesNotMatch(usersIntro.join("\n"), /useState|useEffect/);
-    assert.equal(
-      findSlide("mongo-apis", "from-people-table").code,
-      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "Course PeopleTable"),
-    );
+    assert.equal(apiIds.includes("from-people-table"), false);
+    assert.ok(apiIds.indexOf("people-details") < apiIds.indexOf("people-table"));
+    assert.ok(apiIds.indexOf("people-table") < apiIds.indexOf("users-screen"));
+    assert.ok(apiIds.indexOf("users-screen") < apiIds.indexOf("course-people"));
     assert.equal(
       joinedListing("mongo-apis", "people-table"),
       bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "PeopleTable"),
     );
-    const peopleIds = apiIds.slice(apiIds.indexOf("from-people-table"), apiIds.indexOf("section-users-screen"));
-    assert.deepEqual(peopleIds, [
-      "from-people-table",
-      "read-one-server",
-      "read-one-client",
-      "update-client",
-      "delete-client",
-      "people-details",
-      "people-details-handlers",
-      "people-details-part-2",
-      "people-details-part-3",
-      "people-details-part-4",
-      "people-table",
-      "people-table-part-2",
-      "people-table-part-3",
-      "people-table-name",
-      "people-table-part-4",
-      "people-table-live",
-    ]);
+    assert.equal(
+      joinedListing("mongo-apis", "people-details"),
+      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "PeopleDetails"),
+    );
+    assert.equal(
+      joinedListing("mongo-apis", "users-screen"),
+      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "Users"),
+    );
+    const flat = (value: string) => value.replace(/\s+/g, "");
+    const apiSlides = getLectureDeck("mongo-apis")!.slides;
+    for (let index = 0; index < apiSlides.length; index += 1) {
+      const slide = apiSlides[index]!;
+      if (!slide.code || !slide.codeFile || slide.codeStartLine) continue;
+      let code = slide.code;
+      for (const next of apiSlides.slice(index + 1)) {
+        if (next.codeFile !== slide.codeFile || next.codeStartLine !== code.split("\n").length + 1) break;
+        code += `\n${next.code}`;
+      }
+      const file = readFileSync(slide.codeFile, "utf8");
+      assert.ok(
+        flat(file).includes(flat(code)),
+        `${slide.id} is not contained in ${slide.codeFile}`,
+      );
+    }
+    assert.equal(
+      joinedListing("mongo-apis", "people-table").trimEnd(),
+      readFileSync("app/(kambaz)/courses/[cid]/people/Table.tsx", "utf8").trimEnd(),
+    );
+    assert.equal(
+      joinedListing("mongo-apis", "course-people").trimEnd(),
+      readFileSync("app/(kambaz)/courses/[cid]/people/table/page.tsx", "utf8").trimEnd(),
+    );
     for (const slug of CHAPTER_6_SLUGS) {
       assert.doesNotMatch(slideText(slug), /redux/i, `${slug} mentions Redux`);
     }

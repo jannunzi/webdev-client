@@ -687,7 +687,8 @@ code.quiz-prompt-code {
 }
 
 .lecture-slide .book-code-block-lined .line::before {
-  width: 2.75rem;
+  /* Three-digit line numbers stay on one row at the lecture code size. */
+  width: 3.6ch;
 }
 
 @media (min-width: 768px) {
