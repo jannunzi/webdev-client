@@ -661,8 +661,8 @@ describe("lecture catalog", () => {
         "local-mongo",
         "mongoose",
         "mongo-apis",
-        "atlas",
         "kambaz-db",
+        "atlas",
       ],
     );
     assert.deepEqual(
@@ -671,8 +671,8 @@ describe("lecture catalog", () => {
         "6.1 Working with a Local MongoDB Instance",
         "6.2 Programming with a MongoDB Database",
         "6.2.6 Implementing APIs to Interact with MongoDB",
-        "6.3 Integrating with MongoDB Hosted in Atlas Cloud Service",
         "6.4 Integrating the Kambaz Web Application with a Database",
+        "6.3 Integrating with MongoDB Hosted in Atlas Cloud Service",
       ],
     );
     assert.equal(groups[5]?.topics[0]?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-1");
@@ -690,15 +690,15 @@ describe("lecture catalog", () => {
     );
     assert.deepEqual(
       groups[5]?.topics[3]?.decks.map((deck) => deck.slug),
-      ["atlas", "atlas-compass", "atlas-node", "atlas-sessions"],
-    );
-    assert.deepEqual(
-      groups[5]?.topics[4]?.decks.map((deck) => deck.slug),
       [
         "kambaz-courses-db",
         "kambaz-modules-db",
         "kambaz-enrollments-db",
       ],
+    );
+    assert.deepEqual(
+      groups[5]?.topics[4]?.decks.map((deck) => deck.slug),
+      ["atlas", "atlas-compass", "atlas-node", "atlas-sessions"],
     );
 
     assert.equal(groups[6]?.href, "/2026/fall/webdev/project");
@@ -1258,8 +1258,11 @@ describe("lecture catalog", () => {
     assert.equal(afterLocal.next?.slug, "mongoose");
     assert.equal(afterLocal.prev?.slug, "deploy-api");
     const last = adjacentLectureSlugs("kambaz-enrollments-db");
-    assert.equal(last.next?.slug, "youtube-api");
+    assert.equal(last.next?.slug, "atlas");
     assert.equal(last.prev?.slug, "kambaz-modules-db");
+    const afterSessions = adjacentLectureSlugs("atlas-sessions");
+    assert.equal(afterSessions.next?.slug, "youtube-api");
+    assert.equal(afterSessions.prev?.slug, "atlas-node");
     const lastProject = adjacentLectureSlugs("grok-images");
     assert.equal(lastProject.next, undefined);
     assert.equal(lastProject.prev?.slug, "grok-chat");

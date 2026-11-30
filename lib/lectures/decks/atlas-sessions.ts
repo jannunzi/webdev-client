@@ -135,11 +135,11 @@ SESSION_SECRET=a long random phrase`,
   },
   {
     id: "next-up",
-    title: "Next: Courses in Mongo",
+    title: "Next: YouTube API",
     kind: "title",
     bullets: [
-      "Course schema and model, then find, create, delete, and update",
-      "Dashboard add, edit, and delete write documents",
+      "Google Cloud project, then a YouTube Data API v3 key",
+      "Store the key in env. Never commit a live key",
     ],
   },
 ];

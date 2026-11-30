@@ -732,11 +732,11 @@ app.post("/api/users", createUser);`,
   },
   {
     id: "next-up",
-    title: "Next: Atlas",
+    title: "Next: Courses in Mongo",
     kind: "title",
     bullets: [
-      "127.0.0.1 is empty on Render — Atlas is the public cluster",
-      "Free Kambaz cluster, Compass, then a new Render service",
+      "Course schema and model, then find, create, delete, and update",
+      "Dashboard add, edit, and delete write documents",
     ],
   },
 ];

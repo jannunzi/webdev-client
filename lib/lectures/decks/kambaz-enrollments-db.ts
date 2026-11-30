@@ -1151,11 +1151,11 @@ export default function PeopleTablePage() {
   },
   {
     id: "next-up",
-    title: "Next: YouTube API",
+    title: "Next: Atlas",
     kind: "title",
     bullets: [
-      "Google Cloud project, then a YouTube Data API v3 key",
-      "Store the key in env. Never commit a live key",
+      "127.0.0.1 is empty on Render — Atlas is the public cluster",
+      "Free Kambaz cluster, Compass, then a new Render service",
     ],
   },
 ];
