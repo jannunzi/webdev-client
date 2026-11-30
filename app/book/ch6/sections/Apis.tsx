@@ -245,22 +245,14 @@ app.get("/api/users", findAllUsers);`}</CodeBlock>
 
 import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
+import type { User } from "../../../account/users/page";
 import PeopleDetails from "./Details";
 
 export default function PeopleTable({
   users = [],
   fetchUsers,
 }: {
-  users?: Array<{
-    _id: string;
-    firstName: string;
-    lastName: string;
-    loginId?: string;
-    section?: string;
-    role?: string;
-    lastActivity?: string;
-    totalActivity?: string;
-  }>;
+  users?: User[];
   fetchUsers?: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -278,9 +270,7 @@ export default function PeopleTable({
           }}
         />
       )}
-      <table
-        className="w-full border-collapse text-left text-sm"
-      >
+      <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>
@@ -302,12 +292,7 @@ export default function PeopleTable({
                     setShowUserId(user._id);
                   }}
                 >
-                  <FaUserCircle
-                    className={
-                      "me-2 inline align-middle " +
-                      "text-3xl text-neutral-500"
-                    }
-                  />
+                  <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">
                     {user.firstName}
                   </span>{" "}
@@ -357,7 +342,7 @@ import { FaPlus } from "react-icons/fa";
 import PeopleTable from "../../courses/[cid]/people/Table";
 import * as client from "../client";
 
-type User = {
+export type User = {
   _id: string;
   firstName: string;
   lastName: string;
@@ -413,16 +398,14 @@ export default function Users() {
       <button
         type="button"
         onClick={() => void createUser()}
-        className="wd-add-people float-end rounded
-          bg-red-600 px-3 py-1.5 text-sm text-white"
+        className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
       >
         <FaPlus className="me-2 inline" />
         Users
       </button>
       <h3>Users</h3>
       <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4
-          rounded border border-neutral-300 px-2 py-1"
+        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
         placeholder="Search people"
         value={name}
         onChange={(e) => void filterUsersByName(e.target.value)}
@@ -430,8 +413,7 @@ export default function Users() {
       <select
         value={role}
         onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded
-          border border-neutral-300 px-2 py-1"
+        className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
       >
         <option value="">All Roles</option>
         <option value="STUDENT">Students</option>
@@ -478,11 +460,7 @@ export default function AccountNavigation() {
         <>
           <Link
             href="/account/users"
-            className={
-              pathname.endsWith("users")
-                ? "font-semibold text-black"
-                : "text-red-600"
-            }
+            className={pathname.endsWith("users") ? "font-semibold text-black" : "text-red-600"}
           >
             Users
           </Link>
@@ -756,6 +734,7 @@ import { FaCheck, FaUserCircle } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
+import type { User } from "../../../account/users/page";
 
 export default function PeopleDetails({
   uid,
@@ -764,7 +743,7 @@ export default function PeopleDetails({
   uid: string | null;
   onClose: () => void;
 }) {
-  const [user, setUser] = useState<Record<string, string>>({});
+  const [user, setUser] = useState<Partial<User>>({});
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
 
@@ -797,10 +776,7 @@ export default function PeopleDetails({
   };
 
   return (
-    <div
-      className="wd-people-details fixed top-0 end-0 bottom-0
-        z-20 w-full max-w-sm bg-white p-4 shadow"
-    >
+    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
       <button
         type="button"
         onClick={onClose}

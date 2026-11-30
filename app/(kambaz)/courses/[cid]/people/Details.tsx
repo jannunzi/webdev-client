@@ -5,6 +5,7 @@ import { FaCheck, FaUserCircle } from "react-icons/fa";
 import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
+import type { User } from "../../../account/users/page";
 
 export default function PeopleDetails({
   uid,
@@ -13,7 +14,7 @@ export default function PeopleDetails({
   uid: string | null;
   onClose: () => void;
 }) {
-  const [user, setUser] = useState<Record<string, string>>({});
+  const [user, setUser] = useState<Partial<User>>({});
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
 
@@ -46,10 +47,7 @@ export default function PeopleDetails({
   };
 
   return (
-    <div
-      className="wd-people-details fixed top-0 end-0 bottom-0
-        z-20 w-full max-w-sm bg-white p-4 shadow"
-    >
+    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
       <button
         type="button"
         onClick={onClose}
