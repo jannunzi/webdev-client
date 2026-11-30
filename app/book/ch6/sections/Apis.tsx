@@ -262,8 +262,7 @@ export default function PeopleTable({
   return (
     <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
-        <PeopleDetails
-          uid={showUserId}
+        <PeopleDetails uid={showUserId}
           onClose={() => {
             setShowDetails(false);
             fetchUsers?.();
@@ -285,35 +284,21 @@ export default function PeopleTable({
           {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <span
-                  className="cursor-pointer text-decoration-none"
+                <span className="cursor-pointer text-decoration-none"
                   onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
-                  }}
-                >
+                  }}>
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
-                  <span className="wd-first-name">
-                    {user.firstName}
-                  </span>{" "}
-                  <span className="wd-last-name">
-                    {user.lastName}
-                  </span>
+                  <span className="wd-first-name">{user.firstName}</span>{" "}
+                  <span className="wd-last-name">{user.lastName}</span>
                 </span>
               </td>
-              <td className="wd-login-id p-2">
-                {user.loginId}
-              </td>
-              <td className="wd-section p-2">
-                {user.section}
-              </td>
+              <td className="wd-login-id p-2">{user.loginId}</td>
+              <td className="wd-section p-2">{user.section}</td>
               <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">
-                {user.lastActivity}
-              </td>
-              <td className="wd-total-activity p-2">
-                {user.totalActivity}
-              </td>
+              <td className="wd-last-activity p-2">{user.lastActivity}</td>
+              <td className="wd-total-activity p-2">{user.totalActivity}</td>
             </tr>
           ))}
         </tbody>
@@ -348,7 +333,6 @@ export type User = {
   lastName: string;
   username: string;
   role: string;
-  email: string;
   loginId?: string;
   section?: string;
   lastActivity?: string;
@@ -386,7 +370,6 @@ export default function Users() {
       lastName: \`User \${users.length + 1}\`,
       username: \`newuser\${Date.now()}\`,
       password: "password123",
-      email: \`email\${users.length + 1}@neu.edu\`,
       section: "S101",
       role: "STUDENT",
     })) as User;
@@ -395,26 +378,13 @@ export default function Users() {
 
   return (
     <div id="wd-account-users">
-      <button
-        type="button"
-        onClick={() => void createUser()}
-        className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
-      >
+      <button onClick={() => void createUser()} type="button" className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white">
         <FaPlus className="me-2 inline" />
         Users
       </button>
       <h3>Users</h3>
-      <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-        placeholder="Search people"
-        value={name}
-        onChange={(e) => void filterUsersByName(e.target.value)}
-      />
-      <select
-        value={role}
-        onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-      >
+      <input onChange={(e) => void filterUsersByName(e.target.value)} value={name} placeholder="Search people" className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1" />
+      <select onChange={(e) => void filterUsersByRole(e.target.value)} value={role} className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1">
         <option value="">All Roles</option>
         <option value="STUDENT">Students</option>
         <option value="TA">Assistants</option>
@@ -753,11 +723,7 @@ export default function PeopleDetails({
     setUser(next ?? {});
     setName(\`\${next?.firstName ?? ""} \${next?.lastName ?? ""}\`.trim());
   };
-
-  useEffect(() => {
-    if (uid) void fetchUser();
-  }, [uid]);
-
+  useEffect(() => { if (uid) void fetchUser(); }, [uid]);
   if (!uid) return null;
 
   const saveUser = async () => {
@@ -777,11 +743,7 @@ export default function PeopleDetails({
 
   return (
     <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
-      <button
-        type="button"
-        onClick={onClose}
-        className="wd-close-details absolute end-2 top-2"
-      >
+      <button onClick={onClose} type="button" className="wd-close-details absolute end-2 top-2">
         <IoCloseSharp className="text-3xl" />
       </button>
       <div className="mt-2 text-center">
@@ -790,27 +752,18 @@ export default function PeopleDetails({
       <hr />
       <div className="text-lg text-red-700">
         {!editing && (
-          <FaPencil
-            onClick={() => setEditing(true)}
-            className="wd-edit float-end mt-2 cursor-pointer text-base"
-          />
+          <FaPencil onClick={() => setEditing(true)} className="wd-edit float-end mt-2 cursor-pointer text-base" />
         )}
         {editing && (
-          <FaCheck
-            onClick={() => void saveUser()}
-            className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
-          />
+          <FaCheck onClick={() => void saveUser()} className="wd-save float-end me-2 mt-2 cursor-pointer text-base" />
         )}
         {!editing && (
-          <div className="wd-name" onClick={() => setEditing(true)}>
+          <div onClick={() => setEditing(true)} className="wd-name">
             {user.firstName} {user.lastName}
           </div>
         )}
         {editing && (
-          <input
-            className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
-            defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
-            onChange={(e) => setName(e.target.value)}
+          <input className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1" onChange={(e) => setName(e.target.value)} defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
             onKeyDown={(e) => {
               if (e.key === "Enter") void saveUser();
             }}
@@ -823,21 +776,12 @@ export default function PeopleDetails({
       <br />
       <b>Section:</b> <span className="wd-section">{user.section}</span>
       <br />
-      <b>Total Activity:</b>{" "}
-      <span className="wd-total-activity">{user.totalActivity}</span>
+      <b>Total Activity:</b> <span className="wd-total-activity">{user.totalActivity}</span>
       <hr />
-      <button
-        type="button"
-        onClick={() => void removeUser()}
-        className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white"
-      >
+      <button onClick={() => void removeUser()} type="button" className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white">
         Delete
       </button>
-      <button
-        type="button"
-        onClick={onClose}
-        className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
-      >
+      <button onClick={onClose} type="button" className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm">
         Cancel
       </button>
     </div>
@@ -1171,7 +1115,6 @@ app.post("/api/users", createUser);`}</CodeBlock>
     lastName: \`User \${users.length + 1}\`,
     username: \`newuser\${Date.now()}\`,
     password: "password123",
-    email: \`email\${users.length + 1}@neu.edu\`,
     section: "S101",
     role: "STUDENT",
   });

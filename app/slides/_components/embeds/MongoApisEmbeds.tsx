@@ -237,12 +237,3 @@ export function MongoApisUsersCreateEmbed() {
   );
 }
 
-export function MongoApisCoursePeopleEmbed() {
-  return (
-    <LectureDemoFrame label="people/table/page.tsx" url="/courses/RS101/people/table">
-      <div className="font-sans">
-        <Rows list={people.filter((user) => user.course === "RS101")} />
-      </div>
-    </LectureDemoFrame>
-  );
-}

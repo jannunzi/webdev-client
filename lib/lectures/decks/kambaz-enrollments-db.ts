@@ -10,6 +10,7 @@ function sectionSlide(id: string, headline: string): LectureSlide {
       color: COVER_KAMBAZ,
       icon: "database",
       headline,
+      balanceHeadline: true,
     },
     bullets: ["Chapter 6 · Enrollments M:N", headline],
   };
@@ -1134,10 +1135,7 @@ export default function PeopleTablePage() {
   }, [cid]);
 
   return (
-    <PeopleTable
-      users={users}
-      fetchUsers={() => void fetchUsers()}
-    />
+    <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />
   );
 }`,
     codeLanguage: "tsx",

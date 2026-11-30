@@ -19,8 +19,7 @@ export default function PeopleTable({
   return (
     <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
-        <PeopleDetails
-          uid={showUserId}
+        <PeopleDetails uid={showUserId}
           onClose={() => {
             setShowDetails(false);
             fetchUsers?.();
@@ -42,35 +41,21 @@ export default function PeopleTable({
           {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <span
-                  className="cursor-pointer text-decoration-none"
+                <span className="cursor-pointer text-decoration-none"
                   onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
-                  }}
-                >
+                  }}>
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
-                  <span className="wd-first-name">
-                    {user.firstName}
-                  </span>{" "}
-                  <span className="wd-last-name">
-                    {user.lastName}
-                  </span>
+                  <span className="wd-first-name">{user.firstName}</span>{" "}
+                  <span className="wd-last-name">{user.lastName}</span>
                 </span>
               </td>
-              <td className="wd-login-id p-2">
-                {user.loginId}
-              </td>
-              <td className="wd-section p-2">
-                {user.section}
-              </td>
+              <td className="wd-login-id p-2">{user.loginId}</td>
+              <td className="wd-section p-2">{user.section}</td>
               <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">
-                {user.lastActivity}
-              </td>
-              <td className="wd-total-activity p-2">
-                {user.totalActivity}
-              </td>
+              <td className="wd-last-activity p-2">{user.lastActivity}</td>
+              <td className="wd-total-activity p-2">{user.totalActivity}</td>
             </tr>
           ))}
         </tbody>

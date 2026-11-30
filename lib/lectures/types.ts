@@ -559,7 +559,6 @@ export const LECTURE_EMBED_IDS = [
   "mongo-apis-details-delete",
   "mongo-apis-users-filters",
   "mongo-apis-users-create",
-  "mongo-apis-course-people",
   "kambaz-styled-assignments",
   "kambaz-styled-assignment-editor",
   "kambaz-ch3-dashboard",
@@ -918,6 +917,11 @@ export type LectureCover = {
    * when the scaled title would overflow the slide. Default 1.
    */
   headlineScale?: number;
+  /**
+   * Section covers: pad the slide and let the headline grow and wrap to
+   * fill that space. Words are not forced onto their own lines.
+   */
+  balanceHeadline?: boolean;
 };
 
 export type LectureHubItem = {

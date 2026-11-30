@@ -10,6 +10,7 @@ function sectionSlide(id: string, headline: string): LectureSlide {
       color: COVER_KAMBAZ,
       icon: "database",
       headline,
+      balanceHeadline: true,
     },
     bullets: ["Chapter 6 · Kambaz Courses DB", headline],
   };
