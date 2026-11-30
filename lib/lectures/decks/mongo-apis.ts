@@ -69,39 +69,35 @@ const findAllUsers = () => model.find();`,
   },
   {
     id: "dao-create",
-    title: "DAO creates one user",
+    title: "DAO creates and finds users",
     kind: "demo",
+    bullets: [
+      "`createUser` copies the user, sets `_id` with `uuidv4()`, and inserts it",
+      "`findUserByUsername` returns the document with that `username`",
+      "`findUserByCredentials` matches `username` and `password`",
+    ],
     code: `import { v4 as uuidv4 } from "uuid";
 
 const createUser = (user) => {
   const newUser = { ...user, _id: uuidv4() };
   return model.create(newUser);
-};`,
-    codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/dao.ts",
-  },
-  {
-    id: "dao-by-name",
-    title: "DAO finds a user by name",
-    kind: "demo",
-    code: `const findUserByUsername = (username) =>
-  model.findOne({ username });`,
-    codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/dao.ts",
-  },
-  {
-    id: "dao-by-credentials",
-    title: "DAO checks the password",
-    kind: "demo",
-    code: `const findUserByCredentials = (username, password) =>
+};
+const findUserByUsername = (username) =>
+  model.findOne({ username });
+const findUserByCredentials = (username, password) =>
   model.findOne({ username, password });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
+    diagram: "users-dao-account",
+    diagramFocus: "dao",
   },
   {
     id: "routes-dao",
     title: "Routes call UsersDao",
     kind: "demo",
+    bullets: [
+      "`UserRoutes(app)` and `UsersDao()` no longer take `db`. The data comes from MongoDB through the model",
+    ],
     code: `import UsersDao from "./dao";
 
 export default function UserRoutes(app) {

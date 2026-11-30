@@ -727,6 +727,7 @@ export const LECTURE_DIAGRAM_IDS = [
   "sql-vs-document",
   "users-stack",
   "users-read-all",
+  "users-dao-account",
   "users-crud-goal",
   "users-filters-preview",
   "users-filter-role",

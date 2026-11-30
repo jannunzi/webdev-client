@@ -391,6 +391,23 @@ const STACKS: Record<
       { name: "MongoDB", lines: ["users"], tone: "red" },
     ],
   },
+  "users-dao-account": {
+    title: "Signup and signin",
+    boxWidth: 420,
+    large: true,
+    contentPad: 48,
+    boxes: [
+      { name: "Account.tsx", lines: ["signup", "signin"], tone: "blue" },
+      { name: "client.ts", lines: ["signup()", "signin()"], tone: "blue" },
+      { name: "UserRoutes.ts", lines: ["POST /api/users/signup", "POST /api/users/signin"], tone: "yellow" },
+      {
+        name: "UsersDao",
+        lines: ["createUser()", "findUserByUsername()", "findUserByCredentials()"],
+        tone: "yellow",
+      },
+      { name: "MongoDB", lines: ["users"], tone: "red" },
+    ],
+  },
   "users-filter-role": {
     title: "GET /api/users?role=",
     boxWidth: 340,
