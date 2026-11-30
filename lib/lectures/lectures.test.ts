@@ -1363,7 +1363,7 @@ describe("lecture decks", () => {
     assert.equal(counts["kambaz-migrate-db"], 7);
     assert.equal(counts["kambaz-account-rest"], 24);
     assert.equal(counts["kambaz-sessions"], 21);
-    assert.equal(counts["kambaz-courses-api"], 56);
+    assert.equal(counts["kambaz-courses-api"], 58);
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);

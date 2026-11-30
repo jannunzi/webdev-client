@@ -1723,6 +1723,18 @@ app.delete("/api/modules/:moduleId", deleteModule);`}</CodeBlock>
             module removes it. Refresh the screen to make sure that the
             module is permanently deleted while Express is running.
           </p>
+          <p>
+            <code>HTTP_SERVER</code>{" "}is already in the courses
+            client. Add <code>MODULES_API</code>{" "}next to{" "}
+            <code>COURSES_API</code>. Delete and update call{" "}
+            <code>/api/modules/:moduleId</code>, not the nested course
+            path.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="MODULES_API"
+            file="app/(kambaz)/courses/client.ts"
+          >{`const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="deleteModule client"
