@@ -375,6 +375,7 @@ export default function Users() {
     bullets: [
       "Only an `ADMIN` opens the Users screen",
       "`currentUser.role` comes from `useAccountContext()`",
+      "`nick_fury` is an ADMIN in the sample users",
       "Sign in as `nick_fury` with password `fury123`",
     ],
   },
