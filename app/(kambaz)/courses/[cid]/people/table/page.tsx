@@ -45,9 +45,6 @@ export default function PeopleTablePage() {
   }, [cid]);
 
   return (
-    <PeopleTable
-      users={users}
-      fetchUsers={() => void fetchUsers()}
-    />
+    <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />
   );
 }

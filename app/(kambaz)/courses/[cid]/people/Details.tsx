@@ -24,11 +24,7 @@ export default function PeopleDetails({
     setUser(next ?? {});
     setName(`${next?.firstName ?? ""} ${next?.lastName ?? ""}`.trim());
   };
-
-  useEffect(() => {
-    if (uid) void fetchUser();
-  }, [uid]);
-
+  useEffect(() => { if (uid) void fetchUser(); }, [uid]);
   if (!uid) return null;
 
   const saveUser = async () => {
@@ -48,11 +44,7 @@ export default function PeopleDetails({
 
   return (
     <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
-      <button
-        type="button"
-        onClick={onClose}
-        className="wd-close-details absolute end-2 top-2"
-      >
+      <button onClick={onClose} type="button" className="wd-close-details absolute end-2 top-2">
         <IoCloseSharp className="text-3xl" />
       </button>
       <div className="mt-2 text-center">
@@ -61,27 +53,18 @@ export default function PeopleDetails({
       <hr />
       <div className="text-lg text-red-700">
         {!editing && (
-          <FaPencil
-            onClick={() => setEditing(true)}
-            className="wd-edit float-end mt-2 cursor-pointer text-base"
-          />
+          <FaPencil onClick={() => setEditing(true)} className="wd-edit float-end mt-2 cursor-pointer text-base" />
         )}
         {editing && (
-          <FaCheck
-            onClick={() => void saveUser()}
-            className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
-          />
+          <FaCheck onClick={() => void saveUser()} className="wd-save float-end me-2 mt-2 cursor-pointer text-base" />
         )}
         {!editing && (
-          <div className="wd-name" onClick={() => setEditing(true)}>
+          <div onClick={() => setEditing(true)} className="wd-name">
             {user.firstName} {user.lastName}
           </div>
         )}
         {editing && (
-          <input
-            className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
-            defaultValue={`${user.firstName ?? ""} ${user.lastName ?? ""}`}
-            onChange={(e) => setName(e.target.value)}
+          <input className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1" onChange={(e) => setName(e.target.value)} defaultValue={`${user.firstName ?? ""} ${user.lastName ?? ""}`}
             onKeyDown={(e) => {
               if (e.key === "Enter") void saveUser();
             }}
@@ -94,21 +77,12 @@ export default function PeopleDetails({
       <br />
       <b>Section:</b> <span className="wd-section">{user.section}</span>
       <br />
-      <b>Total Activity:</b>{" "}
-      <span className="wd-total-activity">{user.totalActivity}</span>
+      <b>Total Activity:</b> <span className="wd-total-activity">{user.totalActivity}</span>
       <hr />
-      <button
-        type="button"
-        onClick={() => void removeUser()}
-        className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white"
-      >
+      <button onClick={() => void removeUser()} type="button" className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white">
         Delete
       </button>
-      <button
-        type="button"
-        onClick={onClose}
-        className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
-      >
+      <button onClick={onClose} type="button" className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm">
         Cancel
       </button>
     </div>

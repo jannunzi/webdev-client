@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 79);
+    assert.equal(counts["mongo-apis"], 74);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -3284,7 +3284,8 @@ describe("lecture decks", () => {
     assert.ok(apiIds.indexOf("details-delete") < apiIds.indexOf("filter-role-dao"));
     assert.ok(apiIds.indexOf("name-client") < apiIds.indexOf("users-filters"));
     assert.ok(apiIds.indexOf("create-client") < apiIds.indexOf("users-create-ui"));
-    assert.ok(apiIds.indexOf("users-create-ui") < apiIds.indexOf("course-people"));
+    assert.equal(apiIds.includes("course-people"), false);
+    assert.equal(apiIds.includes("section-course"), false);
     const applyShownDelta = (buffer: string, delta: string, label: string) => {
       const lines = buffer.split("\n");
       const deltaLines = delta.split("\n");
@@ -3334,10 +3335,6 @@ describe("lecture decks", () => {
       const bookText = bookCodeBlockByName(bookFile, blockName).trimEnd();
       assert.equal(built, bookText, blockName);
     }
-    assert.equal(
-      joinedListing("mongo-apis", "course-people").trimEnd(),
-      bookCodeBlockByName("app/book/ch6/sections/KambazDb.tsx", "People page load").trimEnd(),
-    );
     assert.equal(
       joinedListing("kambaz-enrollments-db", "people-load").trimEnd(),
       bookCodeBlockByName("app/book/ch6/sections/KambazDb.tsx", "People page load").trimEnd(),

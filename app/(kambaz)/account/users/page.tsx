@@ -11,7 +11,6 @@ export type User = {
   lastName: string;
   username: string;
   role: string;
-  email: string;
   loginId?: string;
   section?: string;
   lastActivity?: string;
@@ -49,7 +48,6 @@ export default function Users() {
       lastName: `User ${users.length + 1}`,
       username: `newuser${Date.now()}`,
       password: "password123",
-      email: `email${users.length + 1}@neu.edu`,
       section: "S101",
       role: "STUDENT",
     })) as User;
@@ -58,26 +56,13 @@ export default function Users() {
 
   return (
     <div id="wd-account-users">
-      <button
-        type="button"
-        onClick={() => void createUser()}
-        className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
-      >
+      <button onClick={() => void createUser()} type="button" className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white">
         <FaPlus className="me-2 inline" />
         Users
       </button>
       <h3>Users</h3>
-      <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-        placeholder="Search people"
-        value={name}
-        onChange={(e) => void filterUsersByName(e.target.value)}
-      />
-      <select
-        value={role}
-        onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-      >
+      <input onChange={(e) => void filterUsersByName(e.target.value)} value={name} placeholder="Search people" className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1" />
+      <select onChange={(e) => void filterUsersByRole(e.target.value)} value={role} className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1">
         <option value="">All Roles</option>
         <option value="STUDENT">Students</option>
         <option value="TA">Assistants</option>

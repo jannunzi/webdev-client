@@ -104,7 +104,6 @@ import {
   TailwindTypographyEmbed,
 } from "./TailwindLabEmbeds";
 import {
-  MongoApisCoursePeopleEmbed,
   MongoApisDetailsDeleteEmbed,
   MongoApisDetailsEditingEmbed,
   MongoApisDetailsOpenEmbed,
@@ -441,8 +440,6 @@ export default function LectureEmbed({ id }: { id: LectureEmbedId }) {
       return <MongoApisUsersFiltersEmbed />;
     case "mongo-apis-users-create":
       return <MongoApisUsersCreateEmbed />;
-    case "mongo-apis-course-people":
-      return <MongoApisCoursePeopleEmbed />;
     case "kambaz-styled-assignments":
       return <KambazStyledAssignmentsEmbed />;
     case "kambaz-styled-assignment-editor":

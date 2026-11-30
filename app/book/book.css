@@ -1108,6 +1108,19 @@ html.lecture-presenting body {
   display: block;
   white-space: nowrap;
 }
+/* Section covers: pad the slide and let the headline grow until it wraps. */
+.lecture-slide-cover-section {
+  padding: clamp(4.5rem, 16cqh, 8.5rem) clamp(1.25rem, 8cqi, 3.5rem);
+  box-sizing: border-box;
+}
+.lecture-cover-headline-fill {
+  width: min(100%, 11ch);
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 0.9;
+  overflow-wrap: normal;
+}
 .lecture-cover-brand {
   position: absolute;
   bottom: 1rem;

@@ -93,16 +93,20 @@ function CoverHeadline({
   headline,
   scale = 1,
   stackWords = false,
+  balance = false,
 }: {
   headline: string;
   scale?: number;
   stackWords?: boolean;
+  balance?: boolean;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const words = headline.split(/\s+/).filter(Boolean);
-  const fontSize = stackWords
-    ? scaledCoverHeadlineSize(headline, scale)
-    : coverHeadlineSize(headline, scale);
+  const fontSize = balance
+    ? "clamp(3.6rem, 18cqi, 28cqh)"
+    : stackWords
+      ? scaledCoverHeadlineSize(headline, scale)
+      : coverHeadlineSize(headline, scale);
 
   useLayoutEffect(() => {
     const node = ref.current;
@@ -113,11 +117,11 @@ function CoverHeadline({
       node.style.fontSize = fontSize;
       const slideRect = slide.getBoundingClientRect();
       if (slideRect.width < 8 || slideRect.height < 8) return;
-      const maxW = slideRect.width * (stackWords ? 0.86 : 0.92);
-      const maxH = slideRect.height * (stackWords ? 0.58 : 0.7);
+      const maxW = slideRect.width * (balance ? 0.84 : stackWords ? 0.86 : 0.92);
+      const maxH = slideRect.height * (balance ? 0.62 : stackWords ? 0.58 : 0.7);
       let size = Number.parseFloat(getComputedStyle(node).fontSize);
       if (!Number.isFinite(size)) return;
-      const floor = stackWords ? Math.min(size, 28) : 14;
+      const floor = balance ? Math.min(size, 56) : stackWords ? Math.min(size, 28) : 14;
       for (let step = 0; step < 40 && size > floor; step += 1) {
         const lines = [...node.querySelectorAll(".lecture-cover-headline-line")];
         const widest = lines.length
@@ -136,12 +140,12 @@ function CoverHeadline({
     const fonts = document.fonts;
     if (fonts?.ready) void fonts.ready.then(fit);
     return () => observer.disconnect();
-  }, [fontSize, stackWords]);
+  }, [fontSize, stackWords, balance]);
 
   return (
     <h2
       ref={ref}
-      className={`lecture-cover-headline ${stackWords ? "lecture-cover-headline-stacked " : ""}${coverFont.className}`}
+      className={`lecture-cover-headline ${balance ? "lecture-cover-headline-fill " : ""}${stackWords ? "lecture-cover-headline-stacked " : ""}${coverFont.className}`}
       style={{ fontSize }}
     >
       {stackWords
@@ -866,7 +870,7 @@ export default function LectureDeckShell({
             fallbackPresent ? "fallback" : isNativeFullscreen ? "native" : undefined
           }
           data-slide-cover={cover ? "true" : undefined}
-          className={`${stageClass}${cover ? " lecture-slide-cover" : ""}`}
+          className={`${stageClass}${cover ? " lecture-slide-cover" : ""}${cover?.balanceHeadline ? " lecture-slide-cover-section" : ""}`}
           style={
             cover
               ? ({ "--lecture-cover-color": cover.color } as CSSProperties)
@@ -880,6 +884,7 @@ export default function LectureDeckShell({
                 headline={cover.headline}
                 scale={cover.headlineScale ?? 1}
                 stackWords={Boolean(cover.stackWords)}
+                balance={Boolean(cover.balanceHeadline)}
               />
               <p className="lecture-cover-brand">WebDevTV</p>
             </>
