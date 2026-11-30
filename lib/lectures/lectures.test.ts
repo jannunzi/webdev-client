@@ -3263,7 +3263,7 @@ describe("lecture decks", () => {
     assert.match(apis, /nick_fury` with password `fury123/);
     const apiIds = getLectureDeck("mongo-apis")!.slides.map((slide) => slide.id);
     assert.deepEqual(apiIds.slice(-2), ["recap", "next-up"]);
-    assert.equal(findSlide("mongo-apis", "recap").title, "Find-all recap");
+    assert.equal(findSlide("mongo-apis", "recap").title, "Listing users, recap");
     assert.equal(findSlide("mongo-apis", "next-up").title, "Next: CRUD Users");
     assert.equal(apiIds[apiIds.indexOf("users-screen") - 1], "users-screen-intro");
     const usersIntro = findSlide("mongo-apis", "users-screen-intro").bullets ?? [];

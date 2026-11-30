@@ -69,7 +69,7 @@ const findAllUsers = () => model.find();`,
   },
 {
     id: "dao-create",
-    title: "DAO creates and finds users",
+    title: "Create a user and look one up",
     kind: "demo",
     bullets: [
       "`createUser` copies the user, sets `_id` with `uuidv4()`, and inserts it",
@@ -93,7 +93,7 @@ const findUserByCredentials = (username, password) =>
   },
 {
     id: "routes-dao",
-    title: "Routes call UsersDao",
+    title: "Routes call the users DAO",
     kind: "demo",
     bullets: [
       "`UserRoutes(app)` and `UsersDao()` no longer take `db`. The data comes from MongoDB through the model",
@@ -110,7 +110,7 @@ export default function UserRoutes(app) {
   },
 {
     id: "signup",
-    title: "Signup awaits `createUser`",
+    title: "Signup creates the account",
     kind: "demo",
     bullets: [
       '`findUserByUsername` rejects a name that already exists',
@@ -132,7 +132,7 @@ export default function UserRoutes(app) {
   },
 {
     id: "signin",
-    title: "Signin awaits the database",
+    title: "Signin checks the password",
     kind: "demo",
     bullets: [
       '`await` `findUserByCredentials` before the session is set',
@@ -155,7 +155,7 @@ export default function UserRoutes(app) {
 sectionSlide("section-finding", "Finding Users"),
 {
     id: "find-all-route",
-    title: "Route returns users as JSON",
+    title: "The route sends every user",
     kind: "demo",
     bullets: [
       "`await` `findAllUsers`, then send that array as JSON",
@@ -172,7 +172,7 @@ app.get("/api/users", findAllUsers);`,
   },
 {
     id: "client-open",
-    title: "Account client builds `USERS_API`",
+    title: "The client names the users URL",
     kind: "demo",
     code: `import axios from "axios";
 
@@ -184,7 +184,7 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
   },
 {
     id: "find-all-client",
-    title: "Client GETs with credentials",
+    title: "The client requests every user",
     kind: "demo",
     bullets: [
       '`axiosWithCredentials` sends the session cookie',
@@ -201,7 +201,7 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
 sectionSlide("section-listing", "Listing Users"),
 {
     id: "user-type",
-    title: "The User type",
+    title: "Fields on a user",
     kind: "demo",
     bullets: [
       "`PeopleTable` and the Users page share this `User`",
@@ -245,7 +245,7 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-2",
-    title: "People table columns",
+    title: "Name through activity columns",
     kind: "demo",
     code: `  return (
     <div id="wd-people-table" className="overflow-x-auto">
@@ -266,7 +266,7 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-3",
-    title: "People table rows",
+    title: "One row for each user",
     kind: "demo",
     code: `          {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
@@ -383,7 +383,7 @@ export default function AccountNavigation() {
   },
 {
     id: "admin-link-part-2",
-    title: "Account nav links",
+    title: "Sign-in and profile links",
     kind: "demo",
     code: `  return (
     <div id="wd-account-navigation">
@@ -438,7 +438,7 @@ export default function AccountNavigation() {
 sectionSlide("section-one-user", "One User"),
 {
     id: "read-one-dao",
-    title: "DAO loads one user",
+    title: "Retrieving a User by ID",
     kind: "demo",
     bullets: [
       '`findById` reads the document whose `_id` is `userId`',
@@ -451,7 +451,7 @@ sectionSlide("section-one-user", "One User"),
   },
 {
     id: "read-one-server",
-    title: "Route loads one user",
+    title: "The route returns that user",
     kind: "demo",
     bullets: [
       '`GET /api/users/:userId` returns that document',
@@ -468,7 +468,7 @@ app.get("/api/users/:userId", findUserById);`,
   },
 {
     id: "read-one-client",
-    title: "Client loads one user",
+    title: "The client requests that user",
     kind: "demo",
     bullets: [
       '`findUserById` appends the id to `USERS_API`',
@@ -670,7 +670,7 @@ export default function PeopleTable({`,
 sectionSlide("section-updating", "Updating a User"),
 {
     id: "update-dao",
-    title: "DAO saves one user",
+    title: "Saving the edited user",
     kind: "demo",
     bullets: [
       '`$set` writes the fields passed to `updateUser`',
@@ -684,7 +684,7 @@ sectionSlide("section-updating", "Updating a User"),
   },
 {
     id: "update-route",
-    title: "Route saves one user",
+    title: "The route stores the edit",
     kind: "demo",
     bullets: [
       '`PUT /api/users/:userId` stores the body on that document',
@@ -837,7 +837,7 @@ app.put("/api/users/:userId", updateUser);`,
 sectionSlide("section-deleting", "Deleting a User"),
 {
     id: "delete-dao",
-    title: "DAO deletes one user",
+    title: "Deleting a user by ID",
     kind: "demo",
     bullets: [
       '`findByIdAndDelete` removes that document',
@@ -851,7 +851,7 @@ sectionSlide("section-deleting", "Deleting a User"),
   },
 {
     id: "delete-route",
-    title: "Route deletes one user",
+    title: "The route removes that user",
     kind: "demo",
     bullets: [
       '`DELETE /api/users/:userId` returns the DAO result',
@@ -868,7 +868,7 @@ app.delete("/api/users/:userId", deleteUser);`,
   },
 {
     id: "delete-client",
-    title: "Client deletes one user",
+    title: "The client deletes that user",
     kind: "demo",
     bullets: [
       '`deleteUser` sends `DELETE` for that id',
@@ -1128,7 +1128,7 @@ return {
 sectionSlide("section-creating", "Creating a User"),
 {
     id: "create-client",
-    title: "Client posts a new user",
+    title: "The client creates a new user",
     kind: "demo",
     code: `export const createUser = async (user: Record<string, unknown>) => {
   const response = await axios.post(USERS_API, user);
@@ -1214,7 +1214,7 @@ import PeopleTable from "../../courses/[cid]/people/Table";`,
 sectionSlide("section-course", "Course People"),
 {
     id: "courses-client-open",
-    title: "Courses client builds the API",
+    title: "The courses client sets its URL",
     kind: "demo",
     code: `import axios from "axios";
 
@@ -1241,7 +1241,7 @@ const COURSES_API = \`\${HTTP_SERVER}/api/courses\`;`,
   },
 {
     id: "course-people",
-    title: "Course page reads cid",
+    title: "The course page reads its id",
     diagram: "enroll-people",
     diagramFocus: "ui",
     kind: "demo",
@@ -1295,7 +1295,7 @@ export default function PeopleTablePage() {
   },
 {
     id: "recap",
-    title: "Find-all recap",
+    title: "Listing users, recap",
     kind: "content",
     bullets: [
       "`async` / `await` on signin and signup. The session is still set",
