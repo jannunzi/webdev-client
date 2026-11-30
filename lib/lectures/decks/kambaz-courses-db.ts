@@ -56,6 +56,7 @@ export const KAMBAZ_COURSES_DB_SLIDES: LectureSlide[] = [
     kind: "demo",
     bullets: [
       "`_id` stays a string so an enrollment can store the course id",
+      "`image` is the card photo. Dates and `department` are on each document",
       "`name`, `number`, and `description` are strings. `credits` is a number",
     ],
     code: `import mongoose from "mongoose";
@@ -65,12 +66,16 @@ const courseSchema = new mongoose.Schema({
   number: String,
   credits: Number,
   description: String,
+  image: String,
+  startDate: Date,
+  endDate: Date,
+  department: String,
 },
 { collection: "courses" });
 export default courseSchema;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/schema.ts",
-    codeHighlightLines: [3, 9],
+    codeHighlightLines: [[8, 11], 13],
   },
   {
     id: "model",
@@ -83,6 +88,24 @@ export default model;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/model.ts",
     codeHighlightLines: [3],
+  },
+  {
+    id: "dao-skeleton",
+    title: "Courses DAO drops the array",
+    kind: "demo",
+    bullets: [
+      "Chapter 5 wrote `CoursesDao(db)` and read `db.courses`",
+      "Import the model and `uuidv4`. Drop the `db` argument",
+    ],
+    code: `import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function CoursesDao() {
+  return {};
+}`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Courses/dao.ts",
+    codeAddedLines: [[1, 6]],
   },
   sectionSlide("section-listing", "Listing Courses"),
   {

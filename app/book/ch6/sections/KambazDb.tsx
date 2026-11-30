@@ -3,9 +3,7 @@ import SectionLink from "../../components/SectionLink";
 import ChapterLink from "../../components/ChapterLink";
 import OfficialLink from "../../components/OfficialLink";
 import CodeBlock from "../../components/CodeBlock";
-import LiveDemo from "../../components/LiveDemo";
 import { OnYourOwn, WithAI } from "../../components/Practice";
-import MemoryDashboard from "../../ch5/embeds/MemoryDashboard";
 
 export default function KambazDb() {
   return (
@@ -68,10 +66,15 @@ export default function KambazDb() {
             collection where the documents will be stored.{" "}
             <code>_id</code>{" "}stays a string for the same reason the
             user schema did: enrollments and modules already store
-            those identifiers as strings. <code>name</code>,{" "}
+            those identifiers as strings.             <code>name</code>,{" "}
             <code>number</code>, and <code>description</code>{" "}are
             strings; <code>credits</code>{" "}is a number so you can
-            sort or filter numerically later if you wish.
+            sort or filter numerically later if you wish.{" "}
+            <code>image</code>{" "}is the photo{" "}
+            <code>CourseCard</code>{" "}renders.{" "}
+            <code>startDate</code>, <code>endDate</code>, and{" "}
+            <code>department</code>{" "}are the fields already stored
+            on each document in <code>courses.json</code>.
           </p>
           <CodeBlock
             language="ts"
@@ -84,6 +87,10 @@ const courseSchema = new mongoose.Schema({
   number: String,
   credits: Number,
   description: String,
+  image: String,
+  startDate: Date,
+  endDate: Date,
+  department: String,
 },
 { collection: "courses" });
 export default courseSchema;`}</CodeBlock>
@@ -109,17 +116,34 @@ const model = mongoose.model("CourseModel", schema);
 export default model;`}</CodeBlock>
           <p>
             Using the Mongoose model, refactor the courses DAO file
-            to interact with the courses collection. Start by
-            refactoring the <code>findAllCourses()</code>{" "}and{" "}
-            <code>findCoursesForEnrolledUser</code>{" "}functions to
-            retrieve courses from the database instead of the
-            Database file as shown below. The{" "}
-            <code>model.find()</code>{" "}function returns an array
-            containing all the course documents in the{" "}
-            <code>courses</code>{" "}collection. We will deal with
-            moving enrollments to the database later in the chapter;
-            for now the enrolled-user helper can still filter the
-            full course list against the in-memory enrollments array.
+            to interact with the courses collection. Chapter 5
+            exported <code>CoursesDao(db)</code>{" "}and read{" "}
+            <code>db.courses</code>. Drop the <code>db</code>{" "}
+            argument, import the model and <code>uuidv4</code>, and
+            export <code>CoursesDao()</code>{" "}as shown below. The
+            functions on the next slides go inside this function, in
+            place of the empty return.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="CoursesDao"
+            file="webdev-server/Kambaz/Courses/dao.ts"
+          >{`import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function CoursesDao() {
+  return {};
+}`}</CodeBlock>
+          <p>
+            Refactor <code>findAllCourses()</code>{" "}to call{" "}
+            <code>model.find()</code>. That function returns an array
+            of every course document. Leave{" "}
+            <code>findCoursesForEnrolledUser</code>{" "}until the
+            enrollments collection exists in{" "}
+            <SectionLink to="6.4.3" />. Filtering{" "}
+            <code>model.find()</code>{" "}against{" "}
+            <code>db.enrollments</code>{" "}would keep two sources of
+            truth.
           </p>
           <CodeBlock
             language="ts"
@@ -131,18 +155,7 @@ function findAllCourses() {
   // return Database.courses;
   return model.find();
 }
-
-async function findCoursesForEnrolledUser(userId) {
-  const { enrollments } = db;
-  const courses = await model.find();
-  const enrolledCourses = courses.filter((course) =>
-    enrollments.some(
-      (enrollment) =>
-        enrollment.user === userId && enrollment.course === course._id,
-    ),
-  );
-  return enrolledCourses;
-}`}</CodeBlock>
+return { findAllCourses };`}</CodeBlock>
           <p>
             The functions in Mongoose models all return promises,
             allowing asynchronous communication with the MongoDB
@@ -155,11 +168,23 @@ async function findCoursesForEnrolledUser(userId) {
             <code>findAllCourses</code>{" "}becomes{" "}
             <code>model.find()</code>. Routes that used to return{" "}
             <code>dao.findAllCourses()</code>{" "}synchronously now{" "}
-            <code>await</code>{" "}it. The{" "}
-            <code>userId === &quot;current&quot;</code>{" "}branch still
-            reads the session the way Chapter 5 taught; only the
-            lookup behind it is now a promise.
+            <code>await</code>{" "}it. Chapter 5 wrote{" "}
+            <code>CourseRoutes(app, db)</code>{" "}and{" "}
+            <code>CoursesDao(db)</code>. Drop <code>db</code>{" "}here
+            too. The enrolled-user route moves to{" "}
+            <SectionLink to="6.4.3.2" />, where it calls the
+            enrollments DAO instead of filtering{" "}
+            <code>db.enrollments</code>.
           </p>
+          <CodeBlock
+            language="ts"
+            name="CourseRoutes"
+            file="webdev-server/Kambaz/Courses/routes.ts"
+          >{`import CoursesDao from "./dao";
+
+export default function CourseRoutes(app) {
+  const dao = CoursesDao();
+}`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="CourseRoutes find"
@@ -168,20 +193,7 @@ async function findCoursesForEnrolledUser(userId) {
   const courses = await dao.findAllCourses();
   res.send(courses);
 };
-
-const findCoursesForEnrolledUser = async (req, res) => {
-  let { userId } = req.params;
-  if (userId === "current") {
-    const currentUser = req.session["currentUser"];
-    if (!currentUser) {
-      res.sendStatus(401);
-      return;
-    }
-    userId = currentUser._id;
-  }
-  const courses = await dao.findCoursesForEnrolledUser(userId);
-  res.json(courses);
-};`}</CodeBlock>
+app.get("/api/courses", findAllCourses);`}</CodeBlock>
           <p>
             Read one course the same way. <code>findById</code>{" "}is
             the one-document lookup. The Dashboard still loads the
@@ -195,7 +207,10 @@ const findCoursesForEnrolledUser = async (req, res) => {
             file="webdev-server/Kambaz/Courses/dao.ts"
           >{`function findCourseById(courseId) {
   return model.findById(courseId);
-}`}</CodeBlock>
+}
+return {
+  findAllCourses, findCourseById,
+};`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="findCourseById route"
@@ -250,18 +265,23 @@ useEffect(() => {
             language="ts"
             name="createCourse"
             file="webdev-server/Kambaz/Courses/dao.ts"
-          >{`function createCourse(course) {
+          >{`import { v4 as uuidv4 } from "uuid";
+
+function createCourse(course) {
   const newCourse = { ...course, _id: uuidv4() };
   return model.create(newCourse);
-}`}</CodeBlock>
+}
+return {
+  findAllCourses, findCourseById, createCourse,
+};`}</CodeBlock>
           <p>
             Refactor the Courses routes file by adding keywords{" "}
             <code>async</code>{" "}and <code>await</code>{" "}before the
             route and DAO functions as shown below. The create route
-            still enrolls the current user after insert, using the
-            enrollments DAO you already have; that enroll call will
-            itself become a database write in{" "}
-            <SectionLink to="6.4.3.4" />. Create a new course from
+            returns the inserted document. Do not enroll the current
+            user yet. That call needs the enrollments collection,
+            which <SectionLink to="6.4.3.4" />{" "}adds after{" "}
+            <code>enrollUserInCourse</code>{" "}exists. Create a new course from
             the Dashboard and confirm the new course appears in the
             database. Open Compass on the{" "}
             <code>courses</code>{" "}collection and look for the name
@@ -273,8 +293,6 @@ useEffect(() => {
             file="webdev-server/Kambaz/Courses/routes.ts"
           >{`const createCourse = async (req, res) => {
   const newCourse = await dao.createCourse(req.body);
-  const currentUser = req.session["currentUser"];
-  enrollmentsDao.enrollUserInCourse(currentUser._id, newCourse._id);
   res.json(newCourse);
 };
 app.post("/api/courses", createCourse);`}</CodeBlock>
@@ -328,7 +346,11 @@ setCourses: (courses) => set({ courses }),`}</CodeBlock>
             file="webdev-server/Kambaz/Courses/dao.ts"
           >{`function deleteCourse(courseId) {
   return model.deleteOne({ _id: courseId });
-}`}</CodeBlock>
+}
+return {
+  findAllCourses, findCourseById,
+  createCourse, deleteCourse,
+};`}</CodeBlock>
           <p>
             In the Courses routes file, refactor the route that
             deletes courses by adding keywords{" "}
@@ -392,7 +414,11 @@ const onDeleteCourse = async (courseId: string) => {
             file="webdev-server/Kambaz/Courses/dao.ts"
           >{`function updateCourse(courseId, courseUpdates) {
   return model.updateOne({ _id: courseId }, { $set: courseUpdates });
-}`}</CodeBlock>
+}
+return {
+  findAllCourses, findCourseById,
+  createCourse, deleteCourse, updateCourse,
+};`}</CodeBlock>
           <p>
             In the Courses routes, refactor the routing function by
             adding <code>async</code>{" "}and <code>await</code>{" "}
@@ -561,6 +587,10 @@ const courseSchema = new mongoose.Schema({
   number: String,
   credits: Number,
   description: String,
+  image: String,
+  startDate: Date,
+  endDate: Date,
+  department: String,
   modules: [moduleSchema],
 },
 { collection: "courses" });
@@ -634,8 +664,23 @@ const schema = new mongoose.Schema({
   name: String,
   description: String,
   course: String,
-});
+},
+{ collection: "modules" });
 export default schema;`}</CodeBlock>
+          <p>
+            Compile that schema into <code>ModuleModel</code>. Without{" "}
+            <code>{`{ collection: "modules" }`}</code>, Mongoose would
+            store documents in a collection named from the model, not
+            the <code>modules</code>{" "}collection you imported.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="ModuleModel"
+            file="webdev-server/Kambaz/Modules/model.ts"
+          >{`import mongoose from "mongoose";
+import schema from "./schema";
+const model = mongoose.model("ModuleModel", schema);
+export default model;`}</CodeBlock>
         </Section>
 
         <Section
@@ -643,6 +688,23 @@ export default schema;`}</CodeBlock>
           id="sec-6-4-2-2"
           title="6.4.2.2 Retrieving Modules for a Course"
         >
+          <p>
+            Chapter 5 exported <code>ModulesDao(db)</code>{" "}and
+            filtered <code>db.modules</code>. Drop the{" "}
+            <code>db</code>{" "}argument. Import the model and{" "}
+            <code>uuidv4</code>. The functions below go inside{" "}
+            <code>ModulesDao</code>, replacing the empty return.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="ModulesDao"
+            file="webdev-server/Kambaz/Modules/dao.ts"
+          >{`import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function ModulesDao() {
+  return {};
+}`}</CodeBlock>
           <p>
             Refactor the Modules DAO so that it uses the Mongoose
             model to retrieve modules for a course from the database.
@@ -659,14 +721,33 @@ export default schema;`}</CodeBlock>
             file="webdev-server/Kambaz/Modules/dao.ts"
           >{`function findModulesForCourse(courseId) {
   return model.find({ course: courseId });
-}`}</CodeBlock>
+}
+return { findModulesForCourse };`}</CodeBlock>
           <p>
-            In the Modules routes, refactor the routing function by
-            adding <code>async</code>{" "}and <code>await</code>{" "}
-            keywords before the routing and DAO function calls as
-            shown below. The URL is the same nested path Chapter 5
-            already used.
+            Chapter 5 passed <code>db</code>{" "}into{" "}
+            <code>ModuleRoutes(app, db)</code>. Drop it, and call{" "}
+            <code>ModulesDao()</code>. In <code>index.ts</code>, call{" "}
+            <code>ModuleRoutes(app)</code>{" "}with no database
+            argument. Then add <code>async</code>{" "}and{" "}
+            <code>await</code>{" "}on the finder. The URL is the same
+            nested path Chapter 5 already used.
           </p>
+          <CodeBlock
+            language="ts"
+            name="ModuleRoutes"
+            file="webdev-server/Kambaz/Modules/routes.ts"
+          >{`import ModulesDao from "./dao";
+
+export default function ModuleRoutes(app) {
+  const dao = ModulesDao();
+}`}</CodeBlock>
+          <CodeBlock
+            language="ts"
+            name="ModuleRoutes index"
+            file="webdev-server/index.ts"
+          >{`import ModuleRoutes from "./Kambaz/Modules/routes";
+
+ModuleRoutes(app);`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="findModulesForCourse route"
@@ -723,7 +804,8 @@ useEffect(() => {
           >{`function createModule(module) {
   const newModule = { ...module, _id: uuidv4() };
   return model.create(newModule);
-}`}</CodeBlock>
+}
+return { findModulesForCourse, createModule };`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="createModule embed"
@@ -808,7 +890,8 @@ const onAddModule = async () => {
             file="webdev-server/Kambaz/Modules/dao.ts"
           >{`function deleteModule(moduleId) {
   return model.deleteOne({ _id: moduleId });
-}`}</CodeBlock>
+}
+return { findModulesForCourse, createModule, deleteModule };`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="deleteModule embed"
@@ -837,6 +920,18 @@ const onAddModule = async () => {
   res.send(status);
 };
 app.delete("/api/modules/:moduleId", deleteModule);`}</CodeBlock>
+          <p>
+            <code>HTTP_SERVER</code>{" "}is already in the courses
+            client. Add <code>MODULES_API</code>{" "}before the delete
+            and update functions. They call{" "}
+            <code>/api/modules/:moduleId</code>, not the nested course
+            path.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="MODULES_API"
+            file="app/(kambaz)/courses/client.ts"
+          >{`const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="deleteModule client mongo"
@@ -880,7 +975,11 @@ const onRemoveModule = async (moduleId: string) => {
             file="webdev-server/Kambaz/Modules/dao.ts"
           >{`function updateModule(moduleId, moduleUpdates) {
   return model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
-}`}</CodeBlock>
+}
+return {
+  findModulesForCourse, createModule,
+  deleteModule, updateModule,
+};`}</CodeBlock>
           <CodeBlock
             language="ts"
             name="updateModule embed"
@@ -893,13 +992,10 @@ const onRemoveModule = async (moduleId: string) => {
   return module;
 }`}</CodeBlock>
           <p>
-            Dashboard and the Modules screen still talk to the same
-            client functions from <ChapterLink to={5} />. After the
-            DAO swap, create and rename a module and confirm Compass
-            updates. The demo below is that Dashboard. When your
-            sibling server is connected to Mongo, the same Add /
-            Update / Delete buttons write documents instead of array
-            elements.
+            The Modules screen still calls the same client functions
+            from <ChapterLink to={5} />. After the DAO swap, create
+            and rename a module and confirm Compass updates the{" "}
+            <code>modules</code>{" "}collection.
           </p>
           <CodeBlock
             language="ts"
@@ -936,135 +1032,6 @@ const onUpdateModule = async (module) => {
   const saved = await client.updateModule(module);
   updateModule(saved);
 };`}</CodeBlock>
-          <CodeBlock
-            language="tsx"
-            name="Dashboard"
-            file="app/(kambaz)/dashboard/page.tsx"
-          >{`"use client";
-
-import { useEffect, useState } from "react";
-import axios from "axios";
-import CourseCard from "./CourseCard";
-
-const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
-const COURSES_API = \`\${HTTP_SERVER}/api/courses\`;
-
-type Course = {
-  _id: string;
-  name: string;
-  description: string;
-  image: string;
-};
-
-const emptyCourse: Course = {
-  _id: "0",
-  name: "New Course",
-  description: "New Description",
-  image: "/images/reactjs.jpg",
-};
-
-export default function Dashboard() {
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [course, setCourse] = useState<Course>(emptyCourse);
-
-  async function loadCourses() {
-    try {
-      const { data } = await axios.get(COURSES_API);
-      setCourses(data);
-    } catch {
-      setCourses([]);
-    }
-  }
-
-  useEffect(() => {
-    // The published list lives on Express, so the first paint requests it.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- load replaces the empty list
-    void loadCourses();
-  }, []);
-
-  async function addCourse() {
-    try {
-      await axios.post(COURSES_API, course);
-      await loadCourses();
-    } catch {
-      /* companion server may be down */
-    }
-  }
-
-  async function updateCourse() {
-    await axios.put(\`\${COURSES_API}/\${course._id}\`, course);
-    await loadCourses();
-  }
-
-  async function deleteCourse(courseId: string) {
-    await axios.delete(\`\${COURSES_API}/\${courseId}\`);
-    await loadCourses();
-  }
-
-  return (
-    <div id="wd-dashboard">
-      <h1 id="wd-dashboard-title">Dashboard</h1>
-      <hr />
-      <h5 className="flex flex-wrap items-center gap-2">
-        New Course
-        <button
-          type="button"
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-          id="wd-add-new-course-click"
-          onClick={addCourse}
-        >
-          Add
-        </button>
-        <button
-          type="button"
-          className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-          id="wd-update-course-click"
-          onClick={updateCourse}
-        >
-          Update
-        </button>
-      </h5>
-      <input
-        className="mb-2 mt-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        value={course.name}
-        onChange={(e) => setCourse({ ...course, name: e.target.value })}
-        id="wd-course-name"
-      />
-      <textarea
-        className="mb-3 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        rows={3}
-        value={course.description}
-        onChange={(e) =>
-          setCourse({ ...course, description: e.target.value })
-        }
-        id="wd-course-description"
-      />
-      <hr />
-      <h2 id="wd-dashboard-published">Published Courses ({courses.length})</h2>
-      <hr />
-      <div
-        id="wd-dashboard-courses"
-        className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
-      >
-        {courses.map((c) => (
-          <CourseCard
-            key={c._id}
-            course={c}
-            onEdit={() => setCourse(c)}
-            onDelete={() => deleteCourse(c._id)}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}`}</CodeBlock>
-                    <LiveDemo
-            name="Dashboard"
-            file="app/(kambaz)/dashboard/page.tsx"
-            mode="styled"
-          >
-            <MemoryDashboard />
-          </LiveDemo>
         </Section>
       </Section>
 
@@ -1330,6 +1297,24 @@ export default model;`}</CodeBlock>
 function unenrollUserFromCourse(user, course) {
   return model.deleteOne({ user, course });
 }`}</CodeBlock>
+          <p>
+            Creating a course in{" "}
+            <SectionLink to="6.4.1.2" />{" "}only inserted the course
+            document. Now that <code>enrollUserInCourse</code>{" "}
+            exists, enroll the signed-in user after the insert so the
+            new course shows up on their Dashboard.
+          </p>
+          <CodeBlock
+            language="ts"
+            name="createCourse enrolls"
+            file="webdev-server/Kambaz/Courses/routes.ts"
+          >{`const createCourse = async (req, res) => {
+  const newCourse = await dao.createCourse(req.body);
+  const currentUser = req.session["currentUser"];
+  enrollmentsDao.enrollUserInCourse(
+    currentUser._id, newCourse._id);
+  res.json(newCourse);
+};`}</CodeBlock>
           <p>
             In the Courses routes implement post and delete routes
             that create or remove an enrollment using the

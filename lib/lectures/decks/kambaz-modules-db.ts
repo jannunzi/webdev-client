@@ -78,11 +78,78 @@ const schema = new mongoose.Schema({
   name: String,
   description: String,
   course: String,
-});
+},
+{ collection: "modules" });
 export default schema;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Modules/schema.ts",
-    codeHighlightLines: [6],
+    codeHighlightLines: [6, 8],
+  },
+  {
+    id: "model",
+    title: "ModuleModel from the schema",
+    kind: "demo",
+    bullets: [
+      "The model is how the DAO calls `find`, `create`, `updateOne`, and `deleteOne`",
+      "`{ collection: \"modules\" }` on the schema is the collection Compass imported",
+    ],
+    code: `import mongoose from "mongoose";
+import schema from "./schema";
+const model = mongoose.model("ModuleModel", schema);
+export default model;`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Modules/model.ts",
+    codeHighlightLines: [3],
+  },
+  {
+    id: "dao-skeleton",
+    title: "Modules DAO drops the array",
+    kind: "demo",
+    bullets: [
+      "Chapter 5 wrote `ModulesDao(db)` and filtered `db.modules`",
+      "Import the model and `uuidv4`. Drop the `db` argument",
+    ],
+    code: `import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function ModulesDao() {
+  return {};
+}`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Modules/dao.ts",
+    codeAddedLines: [[1, 6]],
+  },
+  {
+    id: "routes-wire",
+    title: "Routes call ModulesDao",
+    kind: "demo",
+    bullets: [
+      "Chapter 5 passed `db` into `ModuleRoutes(app, db)`",
+      "Drop `db`. The handlers below call this `dao`",
+    ],
+    code: `import ModulesDao from "./dao";
+
+export default function ModuleRoutes(app) {
+  const dao = ModulesDao();
+}`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Modules/routes.ts",
+    codeAddedLines: [[1, 5]],
+  },
+  {
+    id: "index-wire",
+    title: "Register the module routes",
+    kind: "demo",
+    bullets: [
+      "`index.ts` already imports this routes file from Chapter 5",
+      "Call `ModuleRoutes(app)` with no database argument",
+    ],
+    code: `import ModuleRoutes from "./Kambaz/Modules/routes";
+
+ModuleRoutes(app);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/index.ts",
+    codeHighlightLines: [3],
   },
   sectionSlide("section-retrieving", "Retrieving Modules"),
   {
@@ -306,6 +373,19 @@ app.delete("/api/modules/:moduleId", deleteModule);`,
     codeAddedLines: [[1, 5]],
     diagram: "modules-delete",
     diagramFocus: "routes",
+  },
+  {
+    id: "modules-api",
+    title: "Modules API base URL",
+    kind: "demo",
+    bullets: [
+      "`HTTP_SERVER` is already in this client file",
+      "Delete and update call `/api/modules/:moduleId`",
+    ],
+    code: `const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
+    codeLanguage: "ts",
+    codeFile: "app/(kambaz)/courses/client.ts",
+    codeAddedLines: [1],
   },
   {
     id: "delete-client",
