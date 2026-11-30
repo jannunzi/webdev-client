@@ -13,18 +13,15 @@ export default function PeopleTable({
   fetchUsers?: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
-  const [showUserId, setShowUserId] =
-    useState<string | null>(null);
+  const [showUserId, setShowUserId] = useState<string | null>(null);
 
   return (
     <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
-        <PeopleDetails uid={showUserId}
-          onClose={() => {
+        <PeopleDetails uid={showUserId} onClose={() => {
             setShowDetails(false);
             fetchUsers?.();
-          }}
-        />
+          }} />
       )}
       <table className="w-full border-collapse text-left text-sm">
         <thead>
@@ -41,11 +38,10 @@ export default function PeopleTable({
           {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <span className="cursor-pointer text-decoration-none"
-                  onClick={() => {
+                <span onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
-                  }}>
+                  }} className="cursor-pointer text-decoration-none">
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">{user.firstName}</span>{" "}
                   <span className="wd-last-name">{user.lastName}</span>

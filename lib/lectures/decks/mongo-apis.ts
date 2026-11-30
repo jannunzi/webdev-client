@@ -580,13 +580,12 @@ export default function PeopleTable({`,
     ],
     code: `}) {
   const [showDetails, setShowDetails] = useState(false);
-  const [showUserId, setShowUserId] =
-    useState<string | null>(null);
+  const [showUserId, setShowUserId] = useState<string | null>(null);
 
   return (`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeAddedLines: [[2, 4]],
+    codeAddedLines: [[2, 3]],
   },
 {
     id: "table-click",
@@ -597,16 +596,14 @@ export default function PeopleTable({`,
     ],
     code: `    <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
-        <PeopleDetails uid={showUserId}
-          onClose={() => {
+        <PeopleDetails uid={showUserId} onClose={() => {
             setShowDetails(false);
             fetchUsers?.();
-          }}
-        />
+          }} />
       )}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeAddedLines: [[2, 9]],
+    codeAddedLines: [[2, 7]],
   },
 {
     id: "table-click-name",
@@ -616,11 +613,10 @@ export default function PeopleTable({`,
       "A click stores that user's `_id` and opens the panel",
     ],
     code: `              <td className="wd-full-name p-2 text-nowrap">
-                <span className="cursor-pointer text-decoration-none"
-                  onClick={() => {
+                <span onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
-                  }}>
+                  }} className="cursor-pointer text-decoration-none">
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">{user.firstName}</span>{" "}
                   <span className="wd-last-name">{user.lastName}</span>
@@ -628,7 +624,7 @@ export default function PeopleTable({`,
               </td>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeAddedLines: [[2, 6], 10],
+    codeAddedLines: [[2, 5], 9],
   },
 {
     id: "details-open-live",
@@ -780,7 +776,7 @@ app.put("/api/users/:userId", updateUser);`,
           </div>
         )}
         {editing && (
-          <input className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1" onChange={(e) => setName(e.target.value)} defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
+          <input onChange={(e) => setName(e.target.value)} defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`} className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
             onKeyDown={(e) => {
               if (e.key === "Enter") void saveUser();
             }}

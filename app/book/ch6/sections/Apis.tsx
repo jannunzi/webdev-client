@@ -256,18 +256,15 @@ export default function PeopleTable({
   fetchUsers?: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
-  const [showUserId, setShowUserId] =
-    useState<string | null>(null);
+  const [showUserId, setShowUserId] = useState<string | null>(null);
 
   return (
     <div id="wd-people-table" className="overflow-x-auto">
       {showDetails && (
-        <PeopleDetails uid={showUserId}
-          onClose={() => {
+        <PeopleDetails uid={showUserId} onClose={() => {
             setShowDetails(false);
             fetchUsers?.();
-          }}
-        />
+          }} />
       )}
       <table className="w-full border-collapse text-left text-sm">
         <thead>
@@ -284,11 +281,10 @@ export default function PeopleTable({
           {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <span className="cursor-pointer text-decoration-none"
-                  onClick={() => {
+                <span onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
-                  }}>
+                  }} className="cursor-pointer text-decoration-none">
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-neutral-500" />
                   <span className="wd-first-name">{user.firstName}</span>{" "}
                   <span className="wd-last-name">{user.lastName}</span>
@@ -582,11 +578,7 @@ const filterUsersByRole = async (role: string) => {
   }
 };
 // in the JSX:
-<select
-  value={role}
-  onChange={(e) => filterUsersByRole(e.target.value)}
-  className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
->
+<select value={role} onChange={(e) => filterUsersByRole(e.target.value)} className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1">
   <option value="">All Roles</option>
   <option value="STUDENT">Students</option>
   <option value="TA">Assistants</option>
@@ -623,12 +615,7 @@ const filterUsersByName = async (name: string) => {
   }
 };
 // in the JSX:
-<input
-  className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-  placeholder="Search people"
-  value={name}
-  onChange={(e) => filterUsersByName(e.target.value)}
-/>`}</CodeBlock>
+<input onChange={(e) => filterUsersByName(e.target.value)} value={name} placeholder="Search people" className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1" />`}</CodeBlock>
       </Section>
 
       <Section
@@ -763,7 +750,7 @@ export default function PeopleDetails({
           </div>
         )}
         {editing && (
-          <input className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1" onChange={(e) => setName(e.target.value)} defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
+          <input onChange={(e) => setName(e.target.value)} defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`} className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
             onKeyDown={(e) => {
               if (e.key === "Enter") void saveUser();
             }}
@@ -812,13 +799,10 @@ export default function PeopleDetails({
 const [showUserId, setShowUserId] = useState<string | null>(null);
 // render PeopleDetails when showDetails is true
 {showDetails && (
-  <PeopleDetails
-    uid={showUserId}
-    onClose={() => {
+  <PeopleDetails uid={showUserId} onClose={() => {
       setShowDetails(false);
       fetchUsers();
-    }}
-  />
+    }} />
 )}
 // on the name cell:
 onClick={() => {
@@ -895,18 +879,10 @@ app.delete("/api/users/:userId", async (req, res) => {
   onClose();
 };
 // in the JSX, after the activity fields:
-<button
-  type="button"
-  onClick={() => deleteUser(uid)}
-  className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white"
->
+<button onClick={() => deleteUser(uid)} type="button" className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white">
   Delete
 </button>
-<button
-  type="button"
-  onClick={onClose}
-  className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
->
+<button onClick={onClose} type="button" className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm">
   Cancel
 </button>`}</CodeBlock>
       </Section>
