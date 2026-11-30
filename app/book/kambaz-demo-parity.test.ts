@@ -625,19 +625,18 @@ describe("Kambaz book demos match the code block they show", () => {
   });
 
   it("renders chapter 5 and 6 dashboards from memory, not the network", () => {
-    for (const section of [
-      "app/book/ch5/sections/KambazServer.tsx",
-      "app/book/ch6/sections/KambazDb.tsx",
-    ]) {
-      const src = read(section);
-      const header = src.slice(0, src.indexOf("export default"));
-      const imports = header
-        .split("\n")
-        .filter((line) => line.trimStart().startsWith("import"))
-        .join("\n");
-      assert.match(imports, /MemoryDashboard/);
-      assert.doesNotMatch(imports, /_styled\/dashboard\/Dashboard/);
-    }
+    const ch5 = read("app/book/ch5/sections/KambazServer.tsx");
+    const ch5Imports = ch5
+      .slice(0, ch5.indexOf("export default"))
+      .split("\n")
+      .filter((line) => line.trimStart().startsWith("import"))
+      .join("\n");
+    assert.match(ch5Imports, /MemoryDashboard/);
+    assert.doesNotMatch(ch5Imports, /_styled\/dashboard\/Dashboard/);
+    const ch6 = read("app/book/ch6/sections/KambazDb.tsx");
+    assert.doesNotMatch(ch6, /import axios from "axios"/);
+    assert.doesNotMatch(ch6, /async function loadCourses/);
+    assert.doesNotMatch(ch6, /_styled\/dashboard\/Dashboard/);
     const demo = read("app/book/ch5/embeds/MemoryDashboard.tsx");
     assert.doesNotMatch(demo, /axios|httpServer|fetch\(/);
     const listing = codeBlock("app/book/ch5/sections/KambazServer.tsx", "Dashboard");

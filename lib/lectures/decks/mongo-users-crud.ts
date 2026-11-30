@@ -42,6 +42,38 @@ export const MONGO_USERS_CRUD_SLIDES: LectureSlide[] = [
     diagram: "users-crud-goal",
   },
   {
+    id: "routes-wire",
+    title: "Routes call UsersDao",
+    kind: "demo",
+    bullets: [
+      "Chapter 5 wrote `UserRoutes(app, db)` and `UsersDao(db)`",
+      "Drop `db`. The handlers below call this `dao`",
+    ],
+    code: `import UsersDao from "./dao";
+
+export default function UserRoutes(app) {
+  const dao = UsersDao();
+}`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    codeAddedLines: [[1, 5]],
+  },
+  {
+    id: "index-wire",
+    title: "Register the user routes",
+    kind: "demo",
+    bullets: [
+      "`index.ts` already imports this routes file from Chapter 5",
+      "Call `UserRoutes(app)` with no database argument",
+    ],
+    code: `import UserRoutes from "./Kambaz/Users/routes";
+
+UserRoutes(app);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/index.ts",
+    codeHighlightLines: [3],
+  },
+  {
     id: "filter-why",
     title: "Filter by role and by name",
     kind: "demo",
@@ -553,12 +585,14 @@ onClick={() => {
     req.session["currentUser"] = {
       ...currentUser, ...userUpdates };
   }
-  res.json(currentUser);
+  const saved = req.session["currentUser"]
+    ?? await dao.findUserById(userId);
+  res.json(saved);
 };
 app.put("/api/users/:userId", updateUser);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    codeHighlightLines: [[6, 8]],
+    codeHighlightLines: [[6, 12]],
     diagram: "users-update",
     diagramFocus: "routes",
   },
@@ -636,12 +670,13 @@ const saveUser = async () => {
     codeBlocks: [
       {
         code: `const createUser = (user) => {
-  const newUser = { ...user, _id: uuidv4() };
+  const { _id, ...rest } = user ?? {};
+  const newUser = { ...rest, _id: uuidv4() };
   return model.create(newUser);
 };`,
         language: "ts",
         file: "webdev-server/Kambaz/Users/dao.ts",
-        addedLines: [[1, 4]],
+        addedLines: [[1, 5]],
       },
       {
         code: `const createUser = async (req, res) => {

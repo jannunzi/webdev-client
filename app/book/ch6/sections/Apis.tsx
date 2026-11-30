@@ -66,8 +66,28 @@ export default function Apis() {
           router functions and add the <code>await</code>{" "}keyword to
           all calls to DAO functions, including profile, signout, and
           the course routes you wrote in{" "}
-          <ChapterLink to={5} />.
+          <ChapterLink to={5} />. Chapter 5 wrote{" "}
+          <code>UserRoutes(app, db)</code>{" "}and{" "}
+          <code>UsersDao(db)</code>. The DAO no longer takes{" "}
+          <code>db</code>. Drop it from the routes function, and call{" "}
+          <code>UserRoutes(app)</code>{" "}from <code>index.ts</code>.
         </p>
+        <CodeBlock
+          language="ts"
+          name="UserRoutes wire"
+          file="webdev-server/Kambaz/Users/routes.ts"
+        >{`import UsersDao from "./dao";
+
+export default function UserRoutes(app) {
+  const dao = UsersDao();
+}`}</CodeBlock>
+        <CodeBlock
+          language="ts"
+          name="UserRoutes index"
+          file="webdev-server/index.ts"
+        >{`import UserRoutes from "./Kambaz/Users/routes";
+
+UserRoutes(app);`}</CodeBlock>
         <CodeBlock
           language="ts"
           name="UserRoutes"
@@ -1007,7 +1027,7 @@ app.delete("/api/users/:userId", async (req, res) => {
           RESTful Web API as shown below. Map a route that accepts a
           user&apos;s primary key as a path parameter, passes the ID
           and request body to the DAO function, and responds with the
-          status. There is one extra responsibility that did not exist
+          saved user. There is one extra responsibility that did not exist
           when the data lived in a file: the signed-in session may be
           a copy of the same document. If an administrator edits their
           own name, or if a user edits Profile and you later reuse
@@ -1032,9 +1052,12 @@ app.delete("/api/users/:userId", async (req, res) => {
   await dao.updateUser(userId, userUpdates);
   const currentUser = req.session["currentUser"];
   if (currentUser && currentUser._id === userId) {
-    req.session["currentUser"] = { ...currentUser, ...userUpdates };
+    req.session["currentUser"] = {
+      ...currentUser, ...userUpdates };
   }
-  res.json(currentUser);
+  const saved = req.session["currentUser"]
+    ?? await dao.findUserById(userId);
+  res.json(saved);
 };
 app.put("/api/users/:userId", updateUser);`}</CodeBlock>
         <p>
@@ -1130,7 +1153,8 @@ const saveUser = async () => {
           name="createUser"
           file="webdev-server/Kambaz/Users/dao.ts"
         >{`const createUser = (user) => {
-  const newUser = { ...user, _id: uuidv4() };
+  const { _id, ...rest } = user ?? {};
+  const newUser = { ...rest, _id: uuidv4() };
   return model.create(newUser);
 };`}</CodeBlock>
         <p>
