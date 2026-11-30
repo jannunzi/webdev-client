@@ -1377,7 +1377,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-node"], 10);
     assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 44);
-    assert.equal(counts["kambaz-modules-db"], 40);
+    assert.equal(counts["kambaz-modules-db"], 39);
     assert.equal(counts["kambaz-enrollments-db"], 69);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);

@@ -364,29 +364,19 @@ app.delete("/api/modules/:moduleId", deleteModule);`,
     diagramFocus: "routes",
   },
   {
-    id: "modules-api",
-    title: "Modules API base URL",
+    id: "delete-client",
+    title: "Deleting a Module from the Client",
     kind: "demo",
     bullets: [
       "Delete and update call `/api/modules/:moduleId`",
     ],
-    code: `const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
-    codeLanguage: "ts",
-    codeFile: "app/(kambaz)/courses/client.ts",
-  },
-  {
-    id: "delete-client",
-    title: "Deleting a Module from the Client",
-    kind: "demo",
-    code: `export const deleteModule = async (moduleId: string) => {
-  const response = await axios.delete(
-    \`\${MODULES_API}/\${moduleId}\`,
-  );
+    code: `const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;
+export const deleteModule = async (moduleId: string) => {
+  const response = await axios.delete(\`\${MODULES_API}/\${moduleId}\`);
   return response.data;
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    codeAddedLines: [[2, 3]],
     diagram: "modules-delete",
     diagramFocus: "client",
   },
