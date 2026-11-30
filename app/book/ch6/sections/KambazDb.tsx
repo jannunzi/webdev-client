@@ -929,17 +929,11 @@ app.delete("/api/modules/:moduleId", deleteModule);`}</CodeBlock>
           </p>
           <CodeBlock
             language="ts"
-            name="MODULES_API"
-            file="app/(kambaz)/courses/client.ts"
-          >{`const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`}</CodeBlock>
-          <CodeBlock
-            language="ts"
             name="deleteModule client mongo"
             file="app/(kambaz)/courses/client.ts"
-          >{`export const deleteModule = async (moduleId: string) => {
-  const response = await axios.delete(
-    \`\${MODULES_API}/\${moduleId}\`,
-  );
+          >{`const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;
+export const deleteModule = async (moduleId: string) => {
+  const response = await axios.delete(\`\${MODULES_API}/\${moduleId}\`);
   return response.data;
 };`}</CodeBlock>
           <CodeBlock
