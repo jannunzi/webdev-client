@@ -64,7 +64,7 @@ export default function PeopleDetails({
           </div>
         )}
         {editing && (
-          <input className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1" onChange={(e) => setName(e.target.value)} defaultValue={`${user.firstName ?? ""} ${user.lastName ?? ""}`}
+          <input onChange={(e) => setName(e.target.value)} defaultValue={`${user.firstName ?? ""} ${user.lastName ?? ""}`} className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
             onKeyDown={(e) => {
               if (e.key === "Enter") void saveUser();
             }}
