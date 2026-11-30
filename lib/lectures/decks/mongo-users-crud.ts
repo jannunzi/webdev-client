@@ -585,14 +585,12 @@ onClick={() => {
     req.session["currentUser"] = {
       ...currentUser, ...userUpdates };
   }
-  const saved = req.session["currentUser"]
-    ?? await dao.findUserById(userId);
-  res.json(saved);
+  res.json(currentUser);
 };
 app.put("/api/users/:userId", updateUser);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    codeHighlightLines: [[6, 12]],
+    codeHighlightLines: [[6, 8]],
     diagram: "users-update",
     diagramFocus: "routes",
   },
@@ -663,20 +661,19 @@ const saveUser = async () => {
     title: "Users DAO creates a user",
     kind: "demo",
     bullets: [
-      "`uuidv4()` replaces a leftover `_id`",
-      "If the posted user has no `_id`, a second insert that also has no `_id` would collide",
+      "`uuidv4()` assigns the new document id",
+      "`model.create` inserts that document",
       "`POST` returns the created user for the table",
     ],
     codeBlocks: [
       {
         code: `const createUser = (user) => {
-  const { _id, ...rest } = user ?? {};
-  const newUser = { ...rest, _id: uuidv4() };
+  const newUser = { ...user, _id: uuidv4() };
   return model.create(newUser);
 };`,
         language: "ts",
         file: "webdev-server/Kambaz/Users/dao.ts",
-        addedLines: [[1, 5]],
+        addedLines: [[1, 4]],
       },
       {
         code: `const createUser = async (req, res) => {

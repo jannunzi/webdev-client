@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 68);
+    assert.equal(counts["mongo-apis"], 64);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -1375,7 +1375,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 44);
     assert.equal(counts["kambaz-modules-db"], 40);
-    assert.equal(counts["kambaz-enrollments-db"], 71);
+    assert.equal(counts["kambaz-enrollments-db"], 69);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);
@@ -3286,30 +3286,46 @@ describe("lecture decks", () => {
       joinedListing("mongo-apis", "users-screen"),
       bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "Users"),
     );
-    const flat = (value: string) => value.replace(/\s+/g, "");
-    const apiSlides = getLectureDeck("mongo-apis")!.slides;
-    for (let index = 0; index < apiSlides.length; index += 1) {
-      const slide = apiSlides[index]!;
-      if (!slide.code || !slide.codeFile || slide.codeStartLine) continue;
-      let code = slide.code;
-      for (const next of apiSlides.slice(index + 1)) {
-        if (next.codeFile !== slide.codeFile || next.codeStartLine !== code.split("\n").length + 1) break;
-        code += `\n${next.code}`;
-      }
-      const file = readFileSync(slide.codeFile, "utf8");
-      assert.ok(
-        flat(file).includes(flat(code)),
-        `${slide.id} is not contained in ${slide.codeFile}`,
-      );
-    }
-    assert.equal(
-      joinedListing("mongo-apis", "people-table").trimEnd(),
-      readFileSync("app/(kambaz)/courses/[cid]/people/Table.tsx", "utf8").trimEnd(),
-    );
     assert.equal(
       joinedListing("mongo-apis", "course-people").trimEnd(),
-      readFileSync("app/(kambaz)/courses/[cid]/people/table/page.tsx", "utf8").trimEnd(),
+      bookCodeBlockByName("app/book/ch6/sections/KambazDb.tsx", "People page load").trimEnd(),
     );
+    assert.equal(
+      joinedListing("kambaz-enrollments-db", "people-load").trimEnd(),
+      bookCodeBlockByName("app/book/ch6/sections/KambazDb.tsx", "People page load").trimEnd(),
+    );
+    const daoFallback = /isMongoConfigured|\bdb\.(users|courses|modules|enrollments|assignments)\b/;
+    const bookListings = [
+      "app/book/ch6/sections/Apis.tsx",
+      "app/book/ch6/sections/KambazDb.tsx",
+      "app/book/ch6/sections/Programming.tsx",
+      "app/book/ch6/sections/Intro.tsx",
+    ]
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n")
+      .match(/file="([^"]+)"[\s\S]*?>\{`([\s\S]*?)`\}<\/CodeBlock>/g);
+    for (const listing of bookListings ?? []) {
+      const file = /file="([^"]+)"/.exec(listing)?.[1] ?? "";
+      const code = /\{`([\s\S]*?)`\}<\/CodeBlock>/.exec(listing)?.[1] ?? "";
+      assert.doesNotMatch(code, /isMongoConfigured/, file);
+      if (file.includes("/dao.ts")) {
+        assert.doesNotMatch(code, daoFallback, file);
+      }
+    }
+    for (const slug of CHAPTER_6_SLUGS) {
+      for (const slide of getLectureDeck(slug)!.slides) {
+        const chunks = [
+          ...(slide.code ? [{ file: slide.codeFile, code: slide.code }] : []),
+          ...(slide.codeBlocks ?? []).map((block) => ({ file: block.file, code: block.code })),
+        ];
+        for (const chunk of chunks) {
+          assert.doesNotMatch(chunk.code, /isMongoConfigured/, `${slug}#${slide.id}`);
+          if (chunk.file?.includes("/dao.ts")) {
+            assert.doesNotMatch(chunk.code, daoFallback, `${slug}#${slide.id}`);
+          }
+        }
+      }
+    }
     for (const slug of CHAPTER_6_SLUGS) {
       assert.doesNotMatch(slideText(slug), /redux/i, `${slug} mentions Redux`);
     }

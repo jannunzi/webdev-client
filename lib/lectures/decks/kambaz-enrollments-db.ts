@@ -1109,68 +1109,27 @@ app.get("/api/courses/:cid/users", findUsersForCourse);`,
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const [users, setUsers] = useState(
-    db.users.filter((usr) =>
-      db.enrollments.some(`,
+  const [users, setUsers] = useState<any[]>([]);
+
+  const fetchUsers = async () => {`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
   },
   {
     id: "people-load-part-2",
-    title: "People page local enrollments",
-    kind: "demo",
-    code: `        (enrollment) =>
-          enrollment.user === usr._id &&
-          enrollment.course === cid,
-      ),
-    ),
-  );
-
-  const fetchUsers = async () => {
-    try {
-      const remote = await client.findUsersForCourse(cid);
-      if (Array.isArray(remote) && remote.length > 0) {
-        setUsers(remote);
-        return;
-      }`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 15,
-  },
-  {
-    id: "people-load-part-3",
     title: "People page fetches users",
     kind: "demo",
-    code: `    } catch {
-      /* Express / Mongo optional — keep local JSON */
-    }
-    setUsers(
-      db.users.filter((usr) =>
-        db.enrollments.some(
-          (enrollment) =>
-            enrollment.user === usr._id &&
-            enrollment.course === cid,
-        ),
-      ),
-    );
+    code: `    const enrolled = await client.findUsersForCourse(cid);
+    setUsers(enrolled);
   };
-`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 29,
-  },
-  {
-    id: "people-load-part-4",
-    title: "People page renders Table",
-    kind: "demo",
-    code: `  useEffect(() => {
+
+  useEffect(() => {
     void fetchUsers();
   }, [cid]);
 
@@ -1183,7 +1142,7 @@ export default function PeopleTablePage() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 43,
+    codeStartLine: 14,
   },
   {
     id: "people-live",

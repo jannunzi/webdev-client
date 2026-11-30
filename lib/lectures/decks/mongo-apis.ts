@@ -54,11 +54,14 @@ export const MONGO_APIS_SLIDES: LectureSlide[] = [
   },
   {
     id: "dao-open",
-    title: "Users DAO imports the model",
+    title: "Users DAO finds every user",
     kind: "demo",
-    code: `import { v4 as uuidv4 } from "uuid";
-import model from "./model";
-import { isMongoConfigured } from "../Database/mongo";`,
+    bullets: [
+      "`model.find()` returns every document in `users`",
+    ],
+    code: `import model from "./model";
+
+const findAllUsers = () => model.find();`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-read-all",
@@ -68,15 +71,12 @@ import { isMongoConfigured } from "../Database/mongo";`,
     id: "dao-create",
     title: "DAO creates one user",
     kind: "demo",
-    code: `  const createUser = async (user) => {
-    const { _id: _ignored, ...rest } = user ?? {};
-    const newUser = { ...rest, _id: uuidv4() };
-    if (isMongoConfigured()) {
-      return model.create(newUser);
-    }
-    db.users = [...db.users, newUser];
-    return newUser;
-  };`,
+    code: `import { v4 as uuidv4 } from "uuid";
+
+const createUser = (user) => {
+  const newUser = { ...user, _id: uuidv4() };
+  return model.create(newUser);
+};`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
   },
@@ -84,10 +84,8 @@ import { isMongoConfigured } from "../Database/mongo";`,
     id: "dao-by-name",
     title: "DAO finds a user by name",
     kind: "demo",
-    code: `  const findUserByUsername = async (username) => {
-    if (isMongoConfigured()) return model.findOne({ username });
-    return db.users.find((user) => user.username === username);
-  };`,
+    code: `const findUserByUsername = (username) =>
+  model.findOne({ username });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
   },
@@ -95,32 +93,20 @@ import { isMongoConfigured } from "../Database/mongo";`,
     id: "dao-by-credentials",
     title: "DAO checks the password",
     kind: "demo",
-    code: `  const findUserByCredentials = async (username, password) => {
-    if (isMongoConfigured()) return model.findOne({ username, password });
-    return db.users.find(
-      (user) => user.username === username && user.password === password,
-    );
-  };`,
+    code: `const findUserByCredentials = (username, password) =>
+  model.findOne({ username, password });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
   },
   {
-    id: "routes-open",
-    title: "User routes import the DAO",
+    id: "routes-dao",
+    title: "Routes call UsersDao",
     kind: "demo",
     code: `import UsersDao from "./dao";
-import EnrollmentsDao from "../Enrollments/dao";`,
-    codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    diagram: "users-read-all",
-    diagramFocus: "routes",
-  },
-  {
-    id: "routes-dao",
-    title: "Routes build the Users DAO",
-    kind: "demo",
-    code: `export default function UserRoutes(app, db) {
-  const dao = UsersDao(db);`,
+
+export default function UserRoutes(app) {
+  const dao = UsersDao();
+}`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
   },
@@ -163,45 +149,20 @@ import EnrollmentsDao from "../Enrollments/dao";`,
   };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    diagram: "users-read-all",
-    diagramFocus: "routes",
   },
   sectionSlide("section-finding", "Finding Users"),
-  {
-    id: "find-all-dao",
-    title: "Users DAO finds every user",
-    kind: "demo",
-    bullets: [
-      '`model.find()` returns every document in `users`',
-    ],
-    code: `  const findAllUsers = async () => {
-    if (isMongoConfigured()) return model.find();
-    return db.users;
-  };`,
-    codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    diagram: "users-read-all",
-    diagramFocus: "dao",
-  },
   {
     id: "find-all-route",
     title: "Route returns users as JSON",
     kind: "demo",
     bullets: [
-      '`role` and `name` narrow the list. Otherwise every user is returned',
+      "`await` `findAllUsers`, then send that array as JSON",
     ],
-    code: `  const findAllUsers = async (req, res) => {
-    const { role, name } = req.query;
-    if (role) {
-      res.json(await dao.findUsersByRole(role));
-      return;
-    }
-    if (name) {
-      res.json(await dao.findUsersByPartialName(name));
-      return;
-    }
-    res.json(await dao.findAllUsers());
-  };`,
+    code: `const findAllUsers = async (req, res) => {
+  const users = await dao.findAllUsers();
+  res.json(users);
+};
+app.get("/api/users", findAllUsers);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-read-all",
@@ -218,8 +179,6 @@ export const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
 export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/account/client.ts",
-    diagram: "users-read-all",
-    diagramFocus: "client",
   },
   {
     id: "find-all-client",
@@ -244,10 +203,7 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`findById` reads the document whose `_id` is `userId`',
     ],
-    code: `  const findUserById = async (userId) => {
-    if (isMongoConfigured()) return model.findById(userId);
-    return db.users.find((user) => user._id === userId);
-  };`,
+    code: `const findUserById = (userId) => model.findById(userId);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-read-one",
@@ -260,10 +216,11 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`GET /api/users/:userId` returns that document',
     ],
-    code: `  const findUserById = async (req, res) => {
-    const user = await dao.findUserById(req.params.userId);
-    res.json(user);
-  };`,
+    code: `const findUserById = async (req, res) => {
+  const user = await dao.findUserById(req.params.userId);
+  res.json(user);
+};
+app.get("/api/users/:userId", findUserById);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-read-one",
@@ -292,14 +249,8 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`$set` writes the fields passed to `updateUser`',
     ],
-    code: `  const updateUser = async (userId, user) => {
-    if (isMongoConfigured()) {
-      await model.updateOne({ _id: userId }, { $set: user });
-      return model.findById(userId);
-    }
-    db.users = db.users.map((u) => (u._id === userId ? { ...u, ...user } : u));
-    return db.users.find((u) => u._id === userId);
-  };`,
+    code: `const updateUser = (userId, user) =>
+  model.updateOne({ _id: userId }, { $set: user });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-update",
@@ -312,16 +263,18 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`PUT /api/users/:userId` stores the body on that document',
     ],
-    code: `  const updateUser = async (req, res) => {
-    const { userId } = req.params;
-    const userUpdates = req.body;
-    await dao.updateUser(userId, userUpdates);
-    const currentUser = req.session["currentUser"];
-    if (currentUser && currentUser._id === userId) {
-      req.session["currentUser"] = { ...currentUser, ...userUpdates };
-    }
-    res.json(req.session["currentUser"] ?? (await dao.findUserById(userId)));
-  };`,
+    code: `const updateUser = async (req, res) => {
+  const { userId } = req.params;
+  const userUpdates = req.body;
+  await dao.updateUser(userId, userUpdates);
+  const currentUser = req.session["currentUser"];
+  if (currentUser && currentUser._id === userId) {
+    req.session["currentUser"] = {
+      ...currentUser, ...userUpdates };
+  }
+  res.json(currentUser);
+};
+app.put("/api/users/:userId", updateUser);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-update",
@@ -353,11 +306,8 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`findByIdAndDelete` removes that document',
     ],
-    code: `  const deleteUser = async (userId) => {
-    if (isMongoConfigured()) return model.findByIdAndDelete(userId);
-    db.users = db.users.filter((u) => u._id !== userId);
-    return { deletedCount: 1 };
-  };`,
+    code: `const deleteUser = (userId) =>
+  model.findByIdAndDelete(userId);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-delete",
@@ -370,10 +320,11 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     bullets: [
       '`DELETE /api/users/:userId` returns the DAO result',
     ],
-    code: `  const deleteUser = async (req, res) => {
-    const status = await dao.deleteUser(req.params.userId);
-    res.json(status);
-  };`,
+    code: `const deleteUser = async (req, res) => {
+  const status = await dao.deleteUser(req.params.userId);
+  res.json(status);
+};
+app.delete("/api/users/:userId", deleteUser);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-delete",
@@ -1044,15 +995,10 @@ export default function AccountNavigation() {
     kind: "demo",
     code: `import axios from "axios";
 
-const axiosWithCredentials = axios.create({ withCredentials: true });
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
-const COURSES_API = \`\${HTTP_SERVER}/api/courses\`;
-const USERS_API = \`\${HTTP_SERVER}/api/users\`;
-const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
+const COURSES_API = \`\${HTTP_SERVER}/api/courses\`;`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
-    diagram: "enroll-people",
-    diagramFocus: "client",
   },
   {
     id: "course-people-client",
@@ -1062,8 +1008,8 @@ const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
       '`findUsersForCourse` calls `GET /api/courses/:cid/users`',
     ],
     code: `export const findUsersForCourse = async (courseId: string) => {
-  const { data } = await axios.get(\`\${COURSES_API}/\${courseId}/users\`);
-  return data;
+  const response = await axios.get(\`\${COURSES_API}/\${courseId}/users\`);
+  return response.data;
 };`,
     codeLanguage: "ts",
     codeFile: "app/(kambaz)/courses/client.ts",
@@ -1078,68 +1024,27 @@ const MODULES_API = \`\${HTTP_SERVER}/api/modules\`;`,
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const [users, setUsers] = useState(
-    db.users.filter((usr) =>
-      db.enrollments.some(`,
+  const [users, setUsers] = useState<any[]>([]);
+
+  const fetchUsers = async () => {`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
   },
   {
     id: "course-people-part-2",
-    title: "Course page local enrollments",
-    kind: "demo",
-    code: `        (enrollment) =>
-          enrollment.user === usr._id &&
-          enrollment.course === cid,
-      ),
-    ),
-  );
-
-  const fetchUsers = async () => {
-    try {
-      const remote = await client.findUsersForCourse(cid);
-      if (Array.isArray(remote) && remote.length > 0) {
-        setUsers(remote);
-        return;
-      }`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 15,
-  },
-  {
-    id: "course-people-part-3",
     title: "Course page fetches enrolled users",
     kind: "demo",
-    code: `    } catch {
-      /* Express / Mongo optional — keep local JSON */
-    }
-    setUsers(
-      db.users.filter((usr) =>
-        db.enrollments.some(
-          (enrollment) =>
-            enrollment.user === usr._id &&
-            enrollment.course === cid,
-        ),
-      ),
-    );
+    code: `    const enrolled = await client.findUsersForCourse(cid);
+    setUsers(enrolled);
   };
-`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 29,
-  },
-  {
-    id: "course-people-part-4",
-    title: "Course page passes those users",
-    kind: "demo",
-    code: `  useEffect(() => {
+
+  useEffect(() => {
     void fetchUsers();
   }, [cid]);
 
@@ -1152,7 +1057,7 @@ export default function PeopleTablePage() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 43,
+    codeStartLine: 14,
   },
   {
     id: "recap",
