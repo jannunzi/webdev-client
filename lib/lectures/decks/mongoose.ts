@@ -46,7 +46,6 @@ await mongoose.connect(CONNECTION_STRING);
 const app = express();`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [[2, 4]],
   },
   {
     id: "env",
@@ -64,7 +63,6 @@ SESSION_SECRET=super secret session phrase
 DATABASE_CONNECTION_STRING=mongodb://127.0.0.1:27017/kambaz`,
     codeLanguage: "bash",
     codeFile: "webdev-server/.env",
-    codeAddedLines: [5],
   },
   {
     id: "read-env",
@@ -83,7 +81,7 @@ const CONNECTION_STRING =
 await mongoose.connect(CONNECTION_STRING);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/index.ts",
-    codeAddedLines: [[4, 6]],
+    codeAddedLines: [1, [4, 6]],
   },
   {
     id: "schema-where",
@@ -170,7 +168,6 @@ export default function UsersDao() {
   ...`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    codeAddedLines: [1, [3, 7], [9, 10]],
   },
   {
     id: "dao-writes",
