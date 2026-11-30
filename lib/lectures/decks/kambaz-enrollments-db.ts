@@ -204,10 +204,10 @@ app.get("/api/users/:userId/courses", findCoursesForEnrolledUser);`,
     kind: "demo",
     code: `const setCourses = useCoursesStore((state) => state.setCourses);
 ...
+const load = async () => {
+  setCourses(await client.findMyCourses());
+};
 useEffect(() => {
-  const load = async () => {
-    setCourses(await client.findMyCourses());
-  };
   load();
 }, [currentUser]);`,
     codeLanguage: "tsx",
