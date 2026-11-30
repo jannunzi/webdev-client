@@ -117,6 +117,7 @@ import {
   KambazLinksNavEmbed,
   KambazStyledModulesEmbed,
   KambazStyledNavEmbed,
+  KambazPeopleTableFileEmbed,
   KambazStyledPeopleEmbed,
   KambazStyledSigninEmbed,
 } from "./KambazStylingEmbeds";
@@ -420,6 +421,8 @@ export default function LectureEmbed({ id }: { id: LectureEmbedId }) {
       return <KambazStyledHomeEmbed />;
     case "kambaz-styled-people":
       return <KambazStyledPeopleEmbed />;
+    case "kambaz-people-table-file":
+      return <KambazPeopleTableFileEmbed />;
     case "kambaz-styled-assignments":
       return <KambazStyledAssignmentsEmbed />;
     case "kambaz-styled-assignment-editor":

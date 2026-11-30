@@ -1357,7 +1357,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 8);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 22);
+    assert.equal(counts["mongo-apis"], 35);
     assert.equal(counts["mongo-users-crud"], 48);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -1365,7 +1365,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-sessions"], 12);
     assert.equal(counts["kambaz-courses-db"], 43);
     assert.equal(counts["kambaz-modules-db"], 35);
-    assert.equal(counts["kambaz-enrollments-db"], 49);
+    assert.equal(counts["kambaz-enrollments-db"], 50);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);
@@ -1940,7 +1940,7 @@ describe("lecture decks", () => {
       "kambaz-account-rest": { "signin-live": "kambaz-styled-signin" },
       "kambaz-courses-api": { client: "kambaz-styled-dashboard" },
       "mongo-apis": {
-        "people-table": "kambaz-styled-people",
+        "people-table": "kambaz-people-table-file",
       },
       "mongo-users-crud": { "users-live": "lab6-users" },
       "kambaz-courses-db": { dashboard: "kambaz-styled-dashboard" },
@@ -3259,9 +3259,19 @@ describe("lecture decks", () => {
     const peopleIds = apiIds.slice(apiIds.indexOf("from-people-table"), apiIds.indexOf("section-users-screen"));
     assert.deepEqual(peopleIds, [
       "from-people-table",
+      "read-one-server",
+      "read-one-client",
+      "update-client",
+      "delete-client",
+      "people-details",
+      "people-details-handlers",
+      "people-details-part-2",
+      "people-details-part-3",
+      "people-details-part-4",
       "people-table",
       "people-table-part-2",
       "people-table-part-3",
+      "people-table-name",
       "people-table-part-4",
       "people-table-live",
     ]);

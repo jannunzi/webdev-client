@@ -124,6 +124,20 @@ export function KambazStyledPeopleEmbed() {
   );
 }
 
+/** Mongo APIs types `people/Table.tsx`, the component the Users page imports. */
+export function KambazPeopleTableFileEmbed() {
+  return (
+    <LectureDemoFrame
+      label="people/Table.tsx"
+      url="/courses/1234/people/table"
+    >
+      <div className="font-sans">
+        <PeopleTable />
+      </div>
+    </LectureDemoFrame>
+  );
+}
+
 export function KambazStyledAssignmentsEmbed() {
   const cid = "1234";
   return (

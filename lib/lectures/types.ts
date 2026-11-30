@@ -553,6 +553,7 @@ export const LECTURE_EMBED_IDS = [
   "kambaz-styled-modules",
   "kambaz-styled-home",
   "kambaz-styled-people",
+  "kambaz-people-table-file",
   "kambaz-styled-assignments",
   "kambaz-styled-assignment-editor",
   "kambaz-ch3-dashboard",

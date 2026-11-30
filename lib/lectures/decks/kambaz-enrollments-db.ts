@@ -648,23 +648,58 @@ app.get("/api/courses/:cid/users", findUsersForCourse);`,
     id: "people-load",
     title: "People page loads that list",
     kind: "demo",
-    code: `import * as client from "../../../client";
-...
-const [users, setUsers] = useState<User[]>([]);
-...
-const fetchUsers = async () => {
-  setUsers(await client.findUsersForCourse(cid));
-};
-useEffect(() => {
-  fetchUsers();
-}, [cid]);
-...
-return <PeopleTable users={users} fetchUsers={fetchUsers} />;`,
+    code: `"use client";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import * as db from "../../../../database";
+import * as client from "../../../client";
+import PeopleTable from "../Table";
+
+export default function PeopleTablePage() {
+  const params = useParams<{ cid: string }>();
+  const cid = params.cid ?? "RS101";
+  const enrolled = (list) =>
+    list.filter((usr) =>
+      db.enrollments.some((enrollment) =>
+        enrollment.user === usr._id &&
+        enrollment.course === cid));`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeHighlightLines: [1, 3, [5, 10], 12],
+    codeHighlightLines: [[6, 6], [11, 15]],
     diagram: "enroll-people",
     diagramFocus: "ui",
+  },
+  {
+    id: "people-load-part-2",
+    title: "People page renders Table",
+    kind: "demo",
+    code: `  const [users, setUsers] = useState(enrolled(db.users));
+  const fetchUsers = async () => {
+    try {
+      const remote = await client.findUsersForCourse(cid);
+      if (Array.isArray(remote) && remote.length > 0) {
+        setUsers(remote);
+        return;
+      }
+    } catch {
+      /* keep users enrolled in this course */
+    }
+    setUsers(enrolled(db.users));
+  };
+  useEffect(() => {
+    void fetchUsers();
+  }, [cid]);
+  return (
+    <PeopleTable
+      users={users}
+      fetchUsers={() => void fetchUsers()}
+    />
+  );
+}`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
+    codeStartLine: 16,
+    codeHighlightLines: [[3, 3], [16, 20]],
   },
   {
     id: "people-live",
