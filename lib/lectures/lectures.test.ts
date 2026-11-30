@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 75);
+    assert.equal(counts["mongo-apis"], 81);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -3285,26 +3285,54 @@ describe("lecture decks", () => {
     assert.ok(apiIds.indexOf("name-client") < apiIds.indexOf("users-filters"));
     assert.ok(apiIds.indexOf("create-client") < apiIds.indexOf("users-create-ui"));
     assert.ok(apiIds.indexOf("users-create-ui") < apiIds.indexOf("course-people"));
+    const applyShownDelta = (buffer: string, delta: string, label: string) => {
+      const lines = buffer.split("\n");
+      const deltaLines = delta.split("\n");
+      const first = deltaLines.find((line) => line.trim());
+      const last = [...deltaLines].reverse().find((line) => line.trim());
+      assert.ok(first && last, `${label} delta is empty`);
+      const start = lines.indexOf(first!);
+      const end = lines.indexOf(last!, Math.max(start, 0));
+      if (start >= 0 && end >= 0) {
+        return [...lines.slice(0, start), ...deltaLines, ...lines.slice(end + 1)].join("\n");
+      }
+      if (start >= 0) {
+        const inserted = deltaLines[0] === first ? deltaLines.slice(1) : deltaLines;
+        return [...lines.slice(0, start + 1), ...inserted, ...lines.slice(start + 1)].join("\n");
+      }
+      assert.ok(end >= 0, `${label} anchor not in the file yet:\n${first}`);
+      const inserted = deltaLines.at(-1) === last ? deltaLines.slice(0, -1) : deltaLines;
+      return [...lines.slice(0, end), ...inserted, ...lines.slice(end)].join("\n");
+    };
+    const reproduce = (file: string) => {
+      const deck = getLectureDeck("mongo-apis")!.slides;
+      const first = deck.findIndex((slide) => slide.codeFile === file && slide.code);
+      assert.ok(first >= 0, file);
+      const parts: string[] = [];
+      let index = first;
+      for (; index < deck.length; index++) {
+        const slide = deck[index]!;
+        if (slide.codeFile !== file || !slide.code) break;
+        parts.push(slide.code);
+      }
+      let buffer = parts.join("\n");
+      for (const slide of deck.slice(index)) {
+        if (slide.codeFile !== file) continue;
+        if (slide.code) buffer = applyShownDelta(buffer, slide.code, slide.id);
+        for (const [blockIndex, block] of (slide.codeBlocks ?? []).entries()) {
+          buffer = applyShownDelta(buffer, block.code, `${slide.id}#${blockIndex}`);
+        }
+      }
+      return buffer;
+    };
     for (const [file, blockName, bookFile] of [
       ["app/(kambaz)/courses/[cid]/people/Table.tsx", "PeopleTable", "app/book/ch6/sections/Apis.tsx"],
       ["app/(kambaz)/courses/[cid]/people/Details.tsx", "PeopleDetails", "app/book/ch6/sections/Apis.tsx"],
       ["app/(kambaz)/account/users/page.tsx", "Users", "app/book/ch6/sections/Apis.tsx"],
     ] as const) {
-      const bookText = bookCodeBlockByName(bookFile, blockName);
-      const bookLines = new Set(bookText.split("\n"));
-      const shown = new Set<string>();
-      for (const slide of getLectureDeck("mongo-apis")!.slides) {
-        if (slide.codeFile !== file || !slide.code) continue;
-        for (const line of slide.code.split("\n")) {
-          if (!line.trim()) continue;
-          assert.ok(bookLines.has(line), `${slide.id} line is not in ${blockName}: ${line}`);
-          shown.add(line);
-        }
-      }
-      for (const line of bookText.split("\n")) {
-        if (!line.trim()) continue;
-        assert.ok(shown.has(line), `${blockName} line is missing from the slides: ${line}`);
-      }
+      const built = reproduce(file).trimEnd();
+      const bookText = bookCodeBlockByName(bookFile, blockName).trimEnd();
+      assert.equal(built, bookText, blockName);
     }
     assert.equal(
       joinedListing("mongo-apis", "course-people").trimEnd(),

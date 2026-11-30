@@ -104,6 +104,15 @@ import {
   TailwindTypographyEmbed,
 } from "./TailwindLabEmbeds";
 import {
+  MongoApisCoursePeopleEmbed,
+  MongoApisDetailsDeleteEmbed,
+  MongoApisDetailsEditingEmbed,
+  MongoApisDetailsOpenEmbed,
+  MongoApisDetailsPencilEmbed,
+  MongoApisUsersCreateEmbed,
+  MongoApisUsersFiltersEmbed,
+} from "./MongoApisEmbeds";
+import {
   KambazCh3AssignmentsEmbed,
   KambazCh3DashboardEmbed,
   KambazCh3ModulesEmbed,
@@ -420,6 +429,20 @@ export default function LectureEmbed({ id }: { id: LectureEmbedId }) {
       return <KambazStyledPeopleEmbed />;
     case "kambaz-people-table-file":
       return <KambazPeopleTableFileEmbed />;
+    case "mongo-apis-details-open":
+      return <MongoApisDetailsOpenEmbed />;
+    case "mongo-apis-details-pencil":
+      return <MongoApisDetailsPencilEmbed />;
+    case "mongo-apis-details-editing":
+      return <MongoApisDetailsEditingEmbed />;
+    case "mongo-apis-details-delete":
+      return <MongoApisDetailsDeleteEmbed />;
+    case "mongo-apis-users-filters":
+      return <MongoApisUsersFiltersEmbed />;
+    case "mongo-apis-users-create":
+      return <MongoApisUsersCreateEmbed />;
+    case "mongo-apis-course-people":
+      return <MongoApisCoursePeopleEmbed />;
     case "kambaz-styled-assignments":
       return <KambazStyledAssignmentsEmbed />;
     case "kambaz-styled-assignment-editor":
