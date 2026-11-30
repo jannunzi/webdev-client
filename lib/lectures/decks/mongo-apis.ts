@@ -105,6 +105,8 @@ export default function UserRoutes(app) {
 }`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-routes-wire",
+    diagramFocus: "routes",
   },
   {
     id: "signup",
@@ -125,6 +127,8 @@ export default function UserRoutes(app) {
   };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-signup",
+    diagramFocus: "routes",
   },
   {
     id: "signin",
@@ -145,6 +149,8 @@ export default function UserRoutes(app) {
   };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-signin",
+    diagramFocus: "routes",
   },
   sectionSlide("section-finding", "Finding Users"),
   {
@@ -341,6 +347,77 @@ app.delete("/api/users/:userId", deleteUser);`,
     codeFile: "app/(kambaz)/account/client.ts",
     diagram: "users-delete",
     diagramFocus: "client",
+  },
+  {
+    id: "filter-role-dao",
+    title: "DAO finds users by role",
+    kind: "demo",
+    bullets: [
+      "`findUsersByRole` returns users with that `role`",
+      "`model.find` keeps documents whose `role` matches",
+      "The DAO return includes `findUsersByRole`",
+    ],
+    code: `const findUsersByRole = (role) => model.find({ role });
+return {
+  createUser, findAllUsers, findUserById,
+  findUserByUsername, findUserByCredentials,
+  updateUser, deleteUser, findUsersByRole,
+  findUsersByPartialName,
+};`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/dao.ts",
+    diagram: "users-filter-role",
+    diagramFocus: "dao",
+  },
+  {
+    id: "filter-name-dao",
+    title: "DAO finds users by name",
+    kind: "demo",
+    bullets: [
+      "`findUsersByPartialName` matches part of a name",
+      "`$or` matches `firstName` or `lastName`",
+    ],
+    code: `const findUsersByPartialName = (partialName) => {
+  const regex = new RegExp(partialName, "i");
+  return model.find({
+    $or: [
+      { firstName: { $regex: regex } },
+      { lastName: { $regex: regex } },
+    ],
+  });
+};`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/dao.ts",
+    diagram: "users-filter-name",
+    diagramFocus: "dao",
+  },
+  {
+    id: "filter-route",
+    title: "Route reads role and name",
+    kind: "demo",
+    bullets: [
+      "`role` asks `findUsersByRole` and returns that list",
+      "`name` asks `findUsersByPartialName`",
+    ],
+    code: `const findAllUsers = async (req, res) => {
+  const { role, name } = req.query;
+  if (role) {
+    const users = await dao.findUsersByRole(role);
+    res.json(users);
+    return;
+  }
+  if (name) {
+    const users = await dao.findUsersByPartialName(name);
+    res.json(users);
+    return;
+  }
+  const users = await dao.findAllUsers();
+  res.json(users);
+};`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-filter-name",
+    diagramFocus: "routes",
   },
   {
     id: "role-client",

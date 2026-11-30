@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 62);
+    assert.equal(counts["mongo-apis"], 65);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -3753,6 +3753,9 @@ describe("lecture decks", () => {
         "users-picture": "users-stack",
         purpose: "users-read-all",
         "dao-create": "users-dao-account",
+        "routes-dao": "users-routes-wire",
+        signup: "users-signup",
+        signin: "users-signin",
       },
       "mongo-users-crud": {
         goal: "users-crud-goal",
