@@ -1753,23 +1753,26 @@ app.get("/api/courses/:cid/users", findUsersForCourse);`}</CodeBlock>
             name="People page load"
             file="app/(kambaz)/courses/[cid]/people/table/page.tsx"
           >{`"use client";
+
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
-type User = { _id: string };
-
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const enrolled = (list: User[]) =>
-    list.filter((usr) =>
-      db.enrollments.some((enrollment) =>
-        enrollment.user === usr._id &&
-        enrollment.course === cid));
-  const [users, setUsers] = useState(enrolled(db.users));
+  const [users, setUsers] = useState(
+    db.users.filter((usr) =>
+      db.enrollments.some(
+        (enrollment) =>
+          enrollment.user === usr._id &&
+          enrollment.course === cid,
+      ),
+    ),
+  );
+
   const fetchUsers = async () => {
     try {
       const remote = await client.findUsersForCourse(cid);
@@ -1778,13 +1781,23 @@ export default function PeopleTablePage() {
         return;
       }
     } catch {
-      /* keep users enrolled in this course */
+      /* Express / Mongo optional — keep local JSON */
     }
-    setUsers(enrolled(db.users));
+    setUsers(
+      db.users.filter((usr) =>
+        db.enrollments.some(
+          (enrollment) =>
+            enrollment.user === usr._id &&
+            enrollment.course === cid,
+        ),
+      ),
+    );
   };
+
   useEffect(() => {
     void fetchUsers();
   }, [cid]);
+
   return (
     <PeopleTable
       users={users}

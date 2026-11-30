@@ -1103,58 +1103,77 @@ app.get("/api/courses/:cid/users", findUsersForCourse);`,
   },
   {
     id: "people-load",
-    title: "People page loads that list",
+    title: "People page reads the course id",
     kind: "demo",
     code: `"use client";
+
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import * as db from "../../../../database";
 import * as client from "../../../client";
 import PeopleTable from "../Table";
 
-type User = { _id: string };
-
 export default function PeopleTablePage() {
   const params = useParams<{ cid: string }>();
   const cid = params.cid ?? "RS101";
-  const enrolled = (list: User[]) =>
-    list.filter((usr) =>
-      db.enrollments.some((enrollment) =>
-        enrollment.user === usr._id &&
-        enrollment.course === cid));`,
+  const [users, setUsers] = useState(
+    db.users.filter((usr) =>
+      db.enrollments.some(`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeHighlightLines: [[6, 6], [13, 17]],
   },
   {
     id: "people-load-part-2",
-    title: "People page fetches enrolled users",
+    title: "People page local enrollments",
     kind: "demo",
-    code: `  const [users, setUsers] = useState(enrolled(db.users));
+    code: `        (enrollment) =>
+          enrollment.user === usr._id &&
+          enrollment.course === cid,
+      ),
+    ),
+  );
+
   const fetchUsers = async () => {
     try {
       const remote = await client.findUsersForCourse(cid);
       if (Array.isArray(remote) && remote.length > 0) {
         setUsers(remote);
         return;
-      }
-    } catch {
-      /* keep users enrolled in this course */
-    }
-    setUsers(enrolled(db.users));
-  };`,
+      }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 18,
-    codeHighlightLines: [[3, 3]],
+    codeStartLine: 15,
   },
   {
     id: "people-load-part-3",
+    title: "People page fetches users",
+    kind: "demo",
+    code: `    } catch {
+      /* Express / Mongo optional — keep local JSON */
+    }
+    setUsers(
+      db.users.filter((usr) =>
+        db.enrollments.some(
+          (enrollment) =>
+            enrollment.user === usr._id &&
+            enrollment.course === cid,
+        ),
+      ),
+    );
+  };
+`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
+    codeStartLine: 29,
+  },
+  {
+    id: "people-load-part-4",
     title: "People page renders Table",
     kind: "demo",
     code: `  useEffect(() => {
     void fetchUsers();
   }, [cid]);
+
   return (
     <PeopleTable
       users={users}
@@ -1164,10 +1183,7 @@ export default function PeopleTablePage() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/table/page.tsx",
-    codeStartLine: 31,
-    codeHighlightLines: [[5, 8]],
-    diagram: "enroll-people",
-    diagramFocus: "ui",
+    codeStartLine: 43,
   },
   {
     id: "people-live",

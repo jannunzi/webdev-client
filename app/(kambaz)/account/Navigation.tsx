@@ -32,7 +32,9 @@ export default function AccountNavigation() {
           <Link
             href="/account/users"
             className={
-              pathname.endsWith("users") ? "font-semibold text-black" : "text-red-600"
+              pathname.endsWith("users")
+                ? "font-semibold text-black"
+                : "text-red-600"
             }
           >
             Users
