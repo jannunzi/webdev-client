@@ -97,7 +97,6 @@ import { DEPLOY_API_SLIDES } from "./decks/deploy-api";
 import { LOCAL_MONGO_SLIDES } from "./decks/local-mongo";
 import { MONGOOSE_SLIDES } from "./decks/mongoose";
 import { MONGO_APIS_SLIDES } from "./decks/mongo-apis";
-import { MONGO_USERS_CRUD_SLIDES } from "./decks/mongo-users-crud";
 import { ATLAS_SLIDES } from "./decks/atlas";
 import { ATLAS_COMPASS_SLIDES } from "./decks/atlas-compass";
 import { ATLAS_NODE_SLIDES } from "./decks/atlas-node";
@@ -1145,22 +1144,12 @@ const LECTURE_SUMMARIES: Record<
   "mongo-apis": {
     title: "Mongo APIs",
     summary:
-      "async account routes, GET /api/users, PeopleTable, and an ADMIN Users screen.",
+      "async account routes, then filter, open, delete, update, and create a user.",
     chapter: 6,
     topicId: "mongo-apis",
     bookSectionId: "sec-6-2-6",
     canvasLecture: 22,
     slides: MONGO_APIS_SLIDES,
-  },
-  "mongo-users-crud": {
-    title: "User CRUD",
-    summary:
-      "Filter by role, then by name, then open, delete, update, and create a user.",
-    chapter: 6,
-    topicId: "mongo-apis",
-    bookSectionId: "sec-6-2-6-3",
-    canvasLecture: 22,
-    slides: MONGO_USERS_CRUD_SLIDES,
   },
   atlas: {
     title: "Integrating with Atlas",

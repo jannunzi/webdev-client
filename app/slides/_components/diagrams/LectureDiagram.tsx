@@ -140,7 +140,6 @@ export default function LectureDiagram({
       return <SessionUpdateDiagram />;
     case "session-read":
       return <SessionReadDiagram />;
-    case "users-filters-preview":
     case "users-role-result":
     case "users-name-result":
     case "users-details-result":

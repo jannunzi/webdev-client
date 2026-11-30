@@ -211,7 +211,7 @@ describe("lecture catalog", () => {
     assert.equal(CHAPTER_3_SLUGS.length, 23);
     assert.equal(CHAPTER_4_SLUGS.length, 18);
     assert.equal(CHAPTER_5_SLUGS.length, 13);
-    assert.equal(CHAPTER_6_SLUGS.length, 11);
+    assert.equal(CHAPTER_6_SLUGS.length, 10);
     assert.equal(PROJECT_SLUGS.length, 9);
     assert.ok(!PROJECT_SLUGS.some((slug) => slug.startsWith("napster")));
   });
@@ -687,7 +687,7 @@ describe("lecture catalog", () => {
     );
     assert.deepEqual(
       groups[5]?.topics[2]?.decks.map((deck) => deck.slug),
-      ["mongo-apis", "mongo-users-crud"],
+      ["mongo-apis"],
     );
     assert.deepEqual(
       groups[5]?.topics[3]?.decks.map((deck) => deck.slug),
@@ -902,7 +902,6 @@ describe("lecture catalog", () => {
     assert.equal(getLecture("local-mongo")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-1");
     assert.equal(getLecture("mongoose")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-2");
     assert.equal(getLecture("mongo-apis")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-2-6");
-    assert.equal(getLecture("mongo-users-crud")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-2-6-3");
     assert.equal(getLecture("atlas")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-3");
     assert.equal(getLecture("atlas-compass")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-3-1-1");
     assert.equal(getLecture("atlas-node")?.bookHref, "/2026/fall/webdev/book/ch6#sec-6-3-1-2");
@@ -1172,7 +1171,7 @@ describe("lecture catalog", () => {
     assert.equal(groups[21]?.title, "Lecture 22");
     assert.deepEqual(
       groups[21]?.decks.map((deck) => deck.slug),
-      ["mongoose", "mongo-apis", "mongo-users-crud"],
+      ["mongoose", "mongo-apis"],
     );
     assert.equal(groups[22]?.title, "Lecture 23");
     assert.deepEqual(
@@ -1371,8 +1370,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 74);
-    assert.equal(counts["mongo-users-crud"], 50);
+    assert.equal(counts["mongo-apis"], 76);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
     assert.equal(counts["atlas-node"], 10);
@@ -1954,8 +1952,8 @@ describe("lecture decks", () => {
       "kambaz-courses-api": { client: "kambaz-styled-dashboard" },
       "mongo-apis": {
         "people-table": "kambaz-people-table-file",
+        "users-create": "lab6-users",
       },
-      "mongo-users-crud": { "users-live": "lab6-users" },
       "kambaz-courses-db": { dashboard: "kambaz-styled-dashboard" },
       "kambaz-modules-db": { "modules-live": "kambaz-styled-modules" },
       "kambaz-enrollments-db": {
@@ -3314,8 +3312,9 @@ describe("lecture decks", () => {
     assert.match(apis, /nick_fury` with password `fury123/);
     const apiIds = getLectureDeck("mongo-apis")!.slides.map((slide) => slide.id);
     assert.deepEqual(apiIds.slice(-2), ["recap", "next-up"]);
-    assert.equal(findSlide("mongo-apis", "recap").title, "Listing users, recap");
-    assert.equal(findSlide("mongo-apis", "next-up").title, "Next: CRUD Users");
+    assert.equal(findSlide("mongo-apis", "recap").title, "Users API, recap");
+    assert.equal(findSlide("mongo-apis", "next-up").title, "Next: Courses in Mongo");
+    assert.match(slideText("mongo-apis"), /UserRoutes\(app\)/);
     assert.equal(apiIds[apiIds.indexOf("users-screen") - 1], "users-screen-intro");
     const usersIntro = findSlide("mongo-apis", "users-screen-intro").bullets ?? [];
     assert.match(usersIntro.join("\n"), /loads all users/);
@@ -3425,15 +3424,6 @@ describe("lecture decks", () => {
     for (const slug of CHAPTER_6_SLUGS) {
       assert.doesNotMatch(slideText(slug), /redux/i, `${slug} mentions Redux`);
     }
-
-    const crud = slideText("mongo-users-crud");
-    assert.match(crud, /findUsersByRole/);
-    assert.match(crud, /findUsersByPartialName/);
-    assert.match(crud, /\$regex/);
-    assert.match(crud, /findById/);
-    assert.match(crud, /findByIdAndDelete/);
-    assert.match(crud, /\$set/);
-    assert.match(crud, /app\.post\("\/api\/users"/);
 
     const atlas = slideText("atlas");
     assert.match(atlas, /mongodb\+srv/);
@@ -3852,21 +3842,17 @@ describe("lecture decks", () => {
         "routes-dao": "users-routes-wire",
         signup: "users-signup",
         signin: "users-signin",
-      },
-      "mongo-users-crud": {
-        goal: "users-crud-goal",
-        "filter-why": "users-filters-preview",
-        "role-path": "users-filter-role",
+        "read-one-dao": "users-read-one",
+        "update-dao": "users-update",
+        "delete-dao": "users-delete",
+        "filter-role-dao": "users-filter-role",
+        "filter-name-dao": "users-filter-name",
         "role-result": "users-role-result",
-        "name-path": "users-filter-name",
         "name-result": "users-name-result",
-        "read-one-path": "users-read-one",
         "details-result": "users-details-result",
-        "delete-path": "users-delete",
         "delete-result": "users-delete-result",
-        "update-path": "users-update",
         "update-result": "users-update-result",
-        "create-path": "users-create",
+        "create-route": "users-create",
       },
       "kambaz-courses-db": {
         "courses-picture": "courses-stack",
@@ -4891,7 +4877,6 @@ describe("Chapter 5 next-up slides", () => {
 describe("restored chapter 6 closing slides", () => {
   const restored = [
     "mongo-apis",
-    "mongo-users-crud",
     "atlas-node",
     "atlas-sessions",
     "kambaz-courses-db",

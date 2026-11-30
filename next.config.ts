@@ -61,6 +61,16 @@ const nextConfig: NextConfig = {
         destination: "/slides/tailwind-filters-and-grid",
         permanent: true,
       },
+      {
+        source: "/slides/mongo-users-crud",
+        destination: "/slides/mongo-apis",
+        permanent: true,
+      },
+      {
+        source: "/:year(\\d{4})/:term(spring|summer|fall|winter)/webdev/slides/mongo-users-crud",
+        destination: "/:year/:term/webdev/slides/mongo-apis",
+        permanent: true,
+      },
     ];
   },
 };

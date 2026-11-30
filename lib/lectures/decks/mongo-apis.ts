@@ -110,6 +110,19 @@ export default function UserRoutes(app) {
     diagramFocus: "routes",
   },
 {
+    id: "index-wire",
+    title: "Register the user routes",
+    kind: "demo",
+    bullets: [
+      "`index.ts` calls `UserRoutes(app)` with no database argument",
+    ],
+    code: `import UserRoutes from "./Kambaz/Users/routes";
+
+UserRoutes(app);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/index.ts",
+  },
+{
     id: "signup",
     title: "Signup creates the account",
     kind: "demo",
@@ -627,13 +640,14 @@ export default function PeopleTable({`,
     codeAddedLines: [[2, 5], 9],
   },
 {
-    id: "details-open-live",
-    title: "The details panel is open",
+    id: "details-result",
+    title: "Details shows one user",
     kind: "demo",
     bullets: [
-      "The panel shows that user's role, login id, section, and activity",
+      "Opening a name loads that one user with `GET /api/users/:userId`",
+      "The panel shows the role, login id, section, and activity stored on that document",
     ],
-    embed: "mongo-apis-details-open",
+    diagram: "users-details-result",
   },
 sectionSlide("section-updating", "Updating a User"),
 {
@@ -789,22 +803,14 @@ app.put("/api/users/:userId", updateUser);`,
     codeAddedLines: [[6, 10]],
   },
 {
-    id: "details-pencil-live",
-    title: "The pencil is on the panel",
+    id: "update-result",
+    title: "Save writes the new name",
     kind: "demo",
     bullets: [
-      "The pencil sits beside the name on the open panel",
+      "Save sends `PUT /api/users/:userId` with the edited name",
+      "The table shows the saved name. Fields that were not sent stay as they were",
     ],
-    embed: "mongo-apis-details-pencil",
-  },
-{
-    id: "details-editing-live",
-    title: "The check replaces the pencil",
-    kind: "demo",
-    bullets: [
-      "The name is an input, and the check is where the pencil was",
-    ],
-    embed: "mongo-apis-details-editing",
+    diagram: "users-update-result",
   },
 sectionSlide("section-deleting", "Deleting a User"),
 {
@@ -896,13 +902,14 @@ app.delete("/api/users/:userId", deleteUser);`,
     codeAddedLines: [[3, 4]],
   },
 {
-    id: "details-delete-live",
-    title: "Delete is on the panel",
+    id: "delete-result",
+    title: "Delete removes the user",
     kind: "demo",
     bullets: [
-      "Delete is on the open panel, next to Cancel",
+      "The request was `DELETE /api/users/:userId`",
+      "The table renders the list after that user was removed",
     ],
-    embed: "mongo-apis-details-delete",
+    diagram: "users-delete-result",
   },
 sectionSlide("section-filtering", "Filtering Users"),
 {
@@ -1073,15 +1080,43 @@ sectionSlide("section-filtering", "Filtering Users"),
     codeAddedLines: [[2, 8]],
   },
 {
-    id: "users-filters-live",
-    title: "The filters are on screen",
+    id: "role-result",
+    title: "Faculty narrows the list",
     kind: "demo",
     bullets: [
-      "Search people and the role menu narrow the table",
+      "The role menu sends `GET /api/users` with the chosen role",
+      "The table renders the users that filtered request returned",
     ],
-    embed: "mongo-apis-users-filters",
+    diagram: "users-role-result",
+  },
+{
+    id: "name-result",
+    title: "Stark narrows the list",
+    kind: "demo",
+    bullets: [
+      "The search box sends the typed text as `?name=`",
+      "The table renders the users whose first or last name matches",
+    ],
+    diagram: "users-name-result",
   },
 sectionSlide("section-creating", "Creating a User"),
+{
+    id: "create-route",
+    title: "The route posts a user",
+    kind: "demo",
+    bullets: [
+      "`POST /api/users` inserts the body and returns the new document",
+    ],
+    code: `const createUser = async (req, res) => {
+  const user = await dao.createUser(req.body);
+  res.json(user);
+};
+app.post("/api/users", createUser);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-create",
+    diagramFocus: "routes",
+  },
 {
     id: "create-client",
     title: "The client creates a new user",
@@ -1159,30 +1194,31 @@ import PeopleTable from "../../courses/[cid]/people/Table";`,
   },
 {
     id: "users-create-live",
-    title: "The add button is on screen",
+    title: "+ User adds a document",
     kind: "demo",
     bullets: [
-      "The add button sits above the Users heading",
+      "The add button, search box, and role menu are on screen",
+      "The new row is the document `POST` returned",
     ],
-    embed: "mongo-apis-users-create",
+    embed: "lab6-users",
   },
 {
     id: "recap",
-    title: "Listing users, recap",
+    title: "Users API, recap",
     kind: "content",
     bullets: [
       "`async` / `await` on signin and signup. The session is still set",
-      "`GET /api/users` and `findAllUsers` load every user",
-      "ADMIN Account Nav, Users screen, then PeopleTable",
+      "Filter by role, then by part of a name",
+      "Open one user, then delete, save, and create",
     ],
   },
 {
     id: "next-up",
-    title: "Next: CRUD Users",
+    title: "Next: Courses in Mongo",
     kind: "title",
     bullets: [
-      "Filter by role, then by a partial name",
-      "Open one user, then delete, update, and create",
+      "Course schema and model, then find, create, delete, and update",
+      "Dashboard add, edit, and delete write documents",
     ],
   }
 ];
