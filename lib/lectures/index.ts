@@ -118,7 +118,6 @@ export { DEPLOY_API_SLIDES } from "./decks/deploy-api";
 export { LOCAL_MONGO_SLIDES } from "./decks/local-mongo";
 export { MONGOOSE_SLIDES } from "./decks/mongoose";
 export { MONGO_APIS_SLIDES } from "./decks/mongo-apis";
-export { MONGO_USERS_CRUD_SLIDES } from "./decks/mongo-users-crud";
 export { ATLAS_SLIDES } from "./decks/atlas";
 export { ATLAS_COMPASS_SLIDES } from "./decks/atlas-compass";
 export { ATLAS_NODE_SLIDES } from "./decks/atlas-node";
