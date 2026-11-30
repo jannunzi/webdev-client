@@ -377,10 +377,7 @@ import { useAccountContext } from "./AccountContext";
 export default function AccountNavigation() {
   const { currentUser } = useAccountContext();
   const links = currentUser ? (["profile"] as const) : (["signin", "signup"] as const);
-  const pathname = usePathname() ?? "";
-  return (
-    <div id="wd-account-navigation">
-      {links.map((link) => (`,
+  const pathname = usePathname() ?? "";`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Navigation.tsx",
   },
@@ -388,7 +385,10 @@ export default function AccountNavigation() {
     id: "admin-link-part-2",
     title: "Account nav links",
     kind: "demo",
-    code: `        <span key={link}>
+    code: `  return (
+    <div id="wd-account-navigation">
+      {links.map((link) => (
+        <span key={link}>
           <Link
             href={\`/account/\${link}\`}
             className={pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"}
@@ -401,9 +401,7 @@ export default function AccountNavigation() {
           </Link>
           <br />
         </span>
-      ))}
-      {currentUser && currentUser.role === "ADMIN" && (
-        <>`,
+      ))}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Navigation.tsx",
   },
@@ -411,7 +409,9 @@ export default function AccountNavigation() {
     id: "admin-link-part-3",
     title: "Users link is ADMIN only",
     kind: "demo",
-    code: `          <Link
+    code: `      {currentUser && currentUser.role === "ADMIN" && (
+        <>
+          <Link
             href="/account/users"
             className={pathname.endsWith("users") ? "font-semibold text-black" : "text-red-600"}
           >

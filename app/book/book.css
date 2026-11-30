@@ -676,14 +676,17 @@ code.quiz-prompt-code {
 .lecture-slide .book-code-block-body pre {
   font-size: inherit;
   line-height: inherit;
-  /* Long listings wrap inside the slide. No sideways scroll. */
-  overflow-x: hidden;
+  /* Long lines stay intact. Scroll sideways instead of wrapping. */
+  overflow-x: auto;
+  white-space: pre;
 }
 
 .lecture-slide .book-code-block-lined .line {
   display: block;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
+  width: max-content;
+  min-width: 100%;
+  white-space: pre;
+  overflow-wrap: normal;
 }
 
 .lecture-slide .book-code-block-lined .line::before {
