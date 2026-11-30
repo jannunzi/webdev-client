@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 94);
+    assert.equal(counts["mongo-apis"], 75);
     assert.equal(counts["mongo-users-crud"], 50);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -3271,31 +3271,41 @@ describe("lecture decks", () => {
     assert.match(usersIntro.join("\n"), /refresh/);
     assert.doesNotMatch(usersIntro.join("\n"), /useState|useEffect/);
     assert.equal(apiIds.includes("from-people-table"), false);
-    assert.ok(apiIds.indexOf("find-all-client") < apiIds.indexOf("list-users"));
-    assert.ok(apiIds.indexOf("list-users") < apiIds.indexOf("read-one-client"));
+    assert.equal(apiIds.includes("users-screen"), true);
+    assert.equal(apiIds.includes("people-details"), false);
+    assert.ok(apiIds.indexOf("find-all-client") < apiIds.indexOf("users-screen"));
+    assert.ok(apiIds.indexOf("users-screen") < apiIds.indexOf("read-one-client"));
     assert.ok(apiIds.indexOf("read-one-client") < apiIds.indexOf("details-show"));
-    assert.ok(apiIds.indexOf("details-show") < apiIds.indexOf("people-table"));
-    assert.ok(apiIds.indexOf("people-table") < apiIds.indexOf("update-client"));
+    assert.ok(apiIds.indexOf("details-show") < apiIds.indexOf("table-imports"));
+    assert.ok(apiIds.indexOf("table-imports") < apiIds.indexOf("update-client"));
     assert.ok(apiIds.indexOf("update-client") < apiIds.indexOf("details-edit"));
     assert.ok(apiIds.indexOf("details-edit") < apiIds.indexOf("delete-client"));
-    assert.ok(apiIds.indexOf("delete-client") < apiIds.indexOf("people-details"));
-    assert.ok(apiIds.indexOf("people-details") < apiIds.indexOf("filter-role-dao"));
+    assert.ok(apiIds.indexOf("delete-client") < apiIds.indexOf("details-delete"));
+    assert.ok(apiIds.indexOf("details-delete") < apiIds.indexOf("filter-role-dao"));
     assert.ok(apiIds.indexOf("name-client") < apiIds.indexOf("users-filters"));
     assert.ok(apiIds.indexOf("create-client") < apiIds.indexOf("users-create-ui"));
-    assert.ok(apiIds.indexOf("users-create-ui") < apiIds.indexOf("users-screen"));
-    assert.ok(apiIds.indexOf("users-screen") < apiIds.indexOf("course-people"));
-    assert.equal(
-      joinedListing("mongo-apis", "people-table"),
-      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "PeopleTable"),
-    );
-    assert.equal(
-      joinedListing("mongo-apis", "people-details"),
-      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "PeopleDetails"),
-    );
-    assert.equal(
-      joinedListing("mongo-apis", "users-screen"),
-      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "Users"),
-    );
+    assert.ok(apiIds.indexOf("users-create-ui") < apiIds.indexOf("course-people"));
+    for (const [file, blockName, bookFile] of [
+      ["app/(kambaz)/courses/[cid]/people/Table.tsx", "PeopleTable", "app/book/ch6/sections/Apis.tsx"],
+      ["app/(kambaz)/courses/[cid]/people/Details.tsx", "PeopleDetails", "app/book/ch6/sections/Apis.tsx"],
+      ["app/(kambaz)/account/users/page.tsx", "Users", "app/book/ch6/sections/Apis.tsx"],
+    ] as const) {
+      const bookText = bookCodeBlockByName(bookFile, blockName);
+      const bookLines = new Set(bookText.split("\n"));
+      const shown = new Set<string>();
+      for (const slide of getLectureDeck("mongo-apis")!.slides) {
+        if (slide.codeFile !== file || !slide.code) continue;
+        for (const line of slide.code.split("\n")) {
+          if (!line.trim()) continue;
+          assert.ok(bookLines.has(line), `${slide.id} line is not in ${blockName}: ${line}`);
+          shown.add(line);
+        }
+      }
+      for (const line of bookText.split("\n")) {
+        if (!line.trim()) continue;
+        assert.ok(shown.has(line), `${blockName} line is missing from the slides: ${line}`);
+      }
+    }
     assert.equal(
       joinedListing("mongo-apis", "course-people").trimEnd(),
       bookCodeBlockByName("app/book/ch6/sections/KambazDb.tsx", "People page load").trimEnd(),
