@@ -1367,7 +1367,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 19);
+    assert.equal(counts["mongo-apis"], 36);
     assert.equal(counts["mongo-users-crud"], 48);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
@@ -1375,7 +1375,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-sessions"], 11);
     assert.equal(counts["kambaz-courses-db"], 43);
     assert.equal(counts["kambaz-modules-db"], 35);
-    assert.equal(counts["kambaz-enrollments-db"], 68);
+    assert.equal(counts["kambaz-enrollments-db"], 70);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
     assert.equal(counts["youtube-details"], 23);
@@ -1949,7 +1949,7 @@ describe("lecture decks", () => {
       "kambaz-account-rest": { "signin-live": "kambaz-styled-signin" },
       "kambaz-courses-api": { client: "kambaz-styled-dashboard" },
       "mongo-apis": {
-        "people-table": "kambaz-styled-people",
+        "people-table": "kambaz-people-table-file",
       },
       "mongo-users-crud": { "users-live": "lab6-users" },
       "kambaz-courses-db": { dashboard: "kambaz-styled-dashboard" },
@@ -3270,6 +3270,33 @@ describe("lecture decks", () => {
     assert.match(usersIntro.join("\n"), /loads all users/);
     assert.match(usersIntro.join("\n"), /refresh/);
     assert.doesNotMatch(usersIntro.join("\n"), /useState|useEffect/);
+    assert.equal(
+      findSlide("mongo-apis", "from-people-table").code,
+      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "Course PeopleTable"),
+    );
+    assert.equal(
+      joinedListing("mongo-apis", "people-table"),
+      bookCodeBlockByName("app/book/ch6/sections/Apis.tsx", "PeopleTable"),
+    );
+    const peopleIds = apiIds.slice(apiIds.indexOf("from-people-table"), apiIds.indexOf("section-users-screen"));
+    assert.deepEqual(peopleIds, [
+      "from-people-table",
+      "read-one-server",
+      "read-one-client",
+      "update-client",
+      "delete-client",
+      "people-details",
+      "people-details-handlers",
+      "people-details-part-2",
+      "people-details-part-3",
+      "people-details-part-4",
+      "people-table",
+      "people-table-part-2",
+      "people-table-part-3",
+      "people-table-name",
+      "people-table-part-4",
+      "people-table-live",
+    ]);
     for (const slug of CHAPTER_6_SLUGS) {
       assert.doesNotMatch(slideText(slug), /redux/i, `${slug} mentions Redux`);
     }

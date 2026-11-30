@@ -193,13 +193,42 @@ app.get("/api/users", findAllUsers);`}</CodeBlock>
   return response.data;
 };`}</CodeBlock>
         <p>
-          To display the array of users from the database, refactor
-          the People Table component to accept an optional{" "}
+          To display the array of users from the database, edit{" "}
+          <code>app/(kambaz)/courses/[cid]/people/Table.tsx</code>.
+          That component took <code>cid</code>, read{" "}
+          <code>users</code>{" "}with <code>useAccountContext</code>,
+          and kept rows whose <code>enrollment.course</code>{" "}matched{" "}
+          <code>cid</code>{" "}using <code>enrollments.some</code>.
+          Earlier the same screen read <code>db.users</code>{" "}and{" "}
+          <code>db.enrollments</code>. Delete that read and that
+          filter. <code>Table.tsx</code>{" "}takes <code>users</code>{" "}
+          and <code>fetchUsers</code>{" "}and renders the array the
+          parent passes.
+        </p>
+        <CodeBlock
+          language="tsx"
+          name="Course PeopleTable"
+          file="app/(kambaz)/courses/[cid]/people/Table.tsx"
+        >{`export default function PeopleTable({
+  cid,
+}: {
+  cid: string;
+}) {
+  const {
+    users, createUser, updateUser, deleteUser,
+  } = useAccountContext();
+  const { enrollments, enrollIntoCourse } =
+    useEnrollmentsStore();
+  const [user, setUser] = useState<User>(emptyUser);
+  const enrolled = users.filter((usr) =>
+    enrollments.some((enrollment) =>
+      enrollment.user === usr._id &&
+      enrollment.course === cid));`}</CodeBlock>
+        <p>
+          The refactored component accepts an optional{" "}
           <code>users</code>{" "}parameter instead of retrieving the
-          users from the local file system. Convert the People Table
-          from a page into a component as shown below. Remove any
-          filters that joined enrollments in the browser, since data
-          access rules are best handled at the server. The table
+          users from the local file system. <code>fetchUsers</code>{" "}
+          reloads that array. The table
           should render whatever array the parent passes; the Users
           screen will pass every user, and the course People page in{" "}
           <SectionLink to="6.4.3.5" />{" "}will pass only the students
@@ -223,9 +252,23 @@ export default function PeopleTable({
   users?: any[];
   fetchUsers: () => void;
 }) {
+  const [showDetails, setShowDetails] = useState(false);
+  const [showUserId, setShowUserId] =
+    useState<string | null>(null);
   return (
-    <div id="wd-people-table" className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm">
+    <div id="wd-people-table"
+      className="overflow-x-auto">
+      {showDetails && (
+        <PeopleDetails
+          uid={showUserId}
+          onClose={() => {
+            setShowDetails(false);
+            fetchUsers();
+          }}
+        />
+      )}
+      <table className="w-full border-collapse
+        text-left text-sm">
         <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>
@@ -238,17 +281,41 @@ export default function PeopleTable({
         </thead>
         <tbody>
           {users.map((user) => (
-            <tr key={user._id} className="odd:bg-neutral-50">
+            <tr key={user._id}
+              className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <FaUserCircle className="me-2 inline text-3xl text-neutral-500" />
-                <span className="wd-first-name">{user.firstName}</span>{" "}
-                <span className="wd-last-name">{user.lastName}</span>
+                <span className="cursor-pointer"
+                  onClick={() => {
+                    setShowDetails(true);
+                    setShowUserId(user._id);
+                  }}
+                >
+                  <FaUserCircle
+                    className="me-2 inline text-3xl text-neutral-500"
+                  />
+                  <span className="wd-first-name">
+                    {user.firstName}
+                  </span>{" "}
+                  <span className="wd-last-name">
+                    {user.lastName}
+                  </span>
+                </span>
               </td>
-              <td className="wd-login-id p-2">{user.loginId}</td>
-              <td className="wd-section p-2">{user.section}</td>
-              <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">{user.lastActivity}</td>
-              <td className="wd-total-activity p-2">{user.totalActivity}</td>
+              <td className="wd-login-id p-2">
+                {user.loginId}
+              </td>
+              <td className="wd-section p-2">
+                {user.section}
+              </td>
+              <td className="wd-role p-2">
+                {user.role}
+              </td>
+              <td className="wd-last-activity p-2">
+                {user.lastActivity}
+              </td>
+              <td className="wd-total-activity p-2">
+                {user.totalActivity}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -611,35 +678,78 @@ export default function PeopleDetails({
   onClose: () => void;
 }) {
   const [user, setUser] = useState<any>({});
+  const [name, setName] = useState("");
+  const [editing, setEditing] = useState(false);
   const fetchUser = async () => {
     if (!uid) return;
     const user = await client.findUserById(uid);
     setUser(user);
+    setName(user.firstName + " " + user.lastName);
+  };
+  const saveUser = async () => {
+    const [firstName, lastName] = name.split(" ");
+    const updatedUser = { ...user, firstName, lastName };
+    await client.updateUser(updatedUser);
+    setUser(updatedUser);
+    setEditing(false);
+    onClose();
+  };
+  const deleteUser = async () => {
+    await client.deleteUser(uid);
+    onClose();
   };
   useEffect(() => {
     if (uid) fetchUser();
   }, [uid]);
   if (!uid) return null;
   return (
-    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
-      <button type="button" onClick={onClose} className="wd-close-details absolute end-2 top-2">
+    <div className="wd-people-details fixed top-0 end-0
+      bottom-0 z-20 w-full max-w-sm bg-white p-4 shadow">
+      <button type="button" onClick={onClose}
+        className="wd-close-details absolute end-2 top-2">
         <IoCloseSharp className="text-3xl" />
       </button>
       <div className="mt-2 text-center">
         <FaUserCircle className="me-2 text-4xl text-neutral-500" />
       </div>
       <hr />
-      <div className="wd-name text-lg text-red-700">
-        {user.firstName} {user.lastName}
-      </div>
+      {!editing && (
+        <div className="wd-name text-lg text-red-700"
+          onClick={() => setEditing(true)}>
+          {user.firstName} {user.lastName}
+        </div>
+      )}
+      {editing && (
+        <input className="wd-edit-name rounded border px-2 py-1"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") saveUser();
+          }}
+        />
+      )}
       <b>Roles:</b> <span className="wd-roles">{user.role}</span>
       <br />
-      <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
+      <b>Login ID:</b>{" "}
+      <span className="wd-login-id">{user.loginId}</span>
       <br />
-      <b>Section:</b> <span className="wd-section">{user.section}</span>
+      <b>Section:</b>{" "}
+      <span className="wd-section">{user.section}</span>
       <br />
       <b>Total Activity:</b>{" "}
-      <span className="wd-total-activity">{user.totalActivity}</span>
+      <span className="wd-total-activity">
+        {user.totalActivity}
+      </span>
+      <button type="button" onClick={deleteUser}
+        className="wd-delete float-end rounded bg-red-600
+          px-3 py-1 text-sm text-white">
+        Delete
+      </button>
+      <button type="button" onClick={onClose}
+        className="wd-cancel float-end me-2 rounded
+          bg-neutral-200 px-3 py-1 text-sm">
+        Cancel
+      </button>
     </div>
   );
 }`}</CodeBlock>
