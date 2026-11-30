@@ -238,10 +238,10 @@ export const findCourseById = async (courseId: string) => {
             file="app/(kambaz)/dashboard/page.tsx"
           >{`const setCourses = useCoursesStore((state) => state.setCourses);
 ...
+const load = async () => {
+  setCourses(await client.fetchAllCourses());
+};
 useEffect(() => {
-  const load = async () => {
-    setCourses(await client.fetchAllCourses());
-  };
   load();
 }, []);`}</CodeBlock>
         </Section>
@@ -772,10 +772,10 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`}</CodeBlock>
             file="app/(kambaz)/courses/[cid]/modules/page.tsx"
           >{`const setModules = useModulesStore((state) => state.setModules);
 ...
+const load = async () => {
+  setModules(await client.findModulesForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setModules(await client.findModulesForCourse(courseId));
-  };
   load();
 }, [courseId]);`}</CodeBlock>
         </Section>

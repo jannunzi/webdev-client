@@ -12,17 +12,18 @@ export default function Session({
   const [pending, setPending] = useState(true);
   const { setCurrentUser } = useAccountContext();
 
+  const fetchProfile = async () => {
+    try {
+      const currentUser = await client.profile();
+      setCurrentUser(currentUser);
+    } catch {
+      setCurrentUser(null);
+    } finally {
+      setPending(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const currentUser = await client.profile();
-        setCurrentUser(currentUser);
-      } catch {
-        setCurrentUser(null);
-      } finally {
-        setPending(false);
-      }
-    };
     fetchProfile();
   }, [setCurrentUser]);
 

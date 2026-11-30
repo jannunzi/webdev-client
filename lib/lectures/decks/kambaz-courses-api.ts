@@ -161,10 +161,10 @@ const { currentUser } = useAccountContext();
 const courses = useCoursesStore((state) => state.courses);
 const setCourses = useCoursesStore((state) => state.setCourses);
 ...
+const load = async () => {
+  setCourses(await client.findMyCourses());
+};
 useEffect(() => {
-  const load = async () => {
-    setCourses(await client.findMyCourses());
-  };
   load();
 }, [currentUser]);
 ...
@@ -454,10 +454,10 @@ setModules: (modules) => set({ modules }),`,
 ...
 const setModules = useModulesStore((state) => state.setModules);
 ...
+const load = async () => {
+  setModules(await client.findModulesForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setModules(await client.findModulesForCourse(courseId));
-  };
   load();
 }, [courseId]);`,
     codeLanguage: "tsx",
@@ -701,10 +701,10 @@ setAssignments: (assignments) => set({ assignments }),`,
     kind: "demo",
     code: `const setAssignments = useAssignmentsStore((state) => state.setAssignments);
 ...
+const load = async () => {
+  setAssignments(await client.findAssignmentsForCourse(courseId));
+};
 useEffect(() => {
-  const load = async () => {
-    setAssignments(await client.findAssignmentsForCourse(courseId));
-  };
   load();
 }, [courseId]);`,
     codeLanguage: "tsx",
