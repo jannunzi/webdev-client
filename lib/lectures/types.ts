@@ -104,13 +104,13 @@ export const CHAPTER_6_SLUGS = [
   "mongoose",
   "mongo-apis",
   "mongo-users-crud",
+  "kambaz-courses-db",
+  "kambaz-modules-db",
+  "kambaz-enrollments-db",
   "atlas",
   "atlas-compass",
   "atlas-node",
   "atlas-sessions",
-  "kambaz-courses-db",
-  "kambaz-modules-db",
-  "kambaz-enrollments-db",
 ] as const;
 
 /** Project-week decks — YouTube, ChatGPT, and Grok APIs (12/7). */
@@ -417,16 +417,16 @@ export const LECTURE_TOPICS = [
     bookSectionId: "sec-6-2-6",
   },
   {
-    topicId: "atlas",
-    chapter: 6,
-    title: "6.3 Integrating with MongoDB Hosted in Atlas Cloud Service",
-    bookSectionId: "sec-6-3",
-  },
-  {
     topicId: "kambaz-db",
     chapter: 6,
     title: "6.4 Integrating the Kambaz Web Application with a Database",
     bookSectionId: "sec-6-4",
+  },
+  {
+    topicId: "atlas",
+    chapter: 6,
+    title: "6.3 Integrating with MongoDB Hosted in Atlas Cloud Service",
+    bookSectionId: "sec-6-3",
   },
   // Project-week topics only. Do not invent sec-7-* until Book lands anchors.
   {
