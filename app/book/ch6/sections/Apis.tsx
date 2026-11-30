@@ -162,10 +162,9 @@ UserRoutes(app);`}</CodeBlock>
           language="ts"
           name="findAllUsers"
           file="webdev-server/Kambaz/Users/dao.ts"
-        >{`  const findAllUsers = async () => {
-    if (isMongoConfigured()) return model.find();
-    return db.users;
-  };`}</CodeBlock>
+        >{`import model from "./model";
+
+const findAllUsers = () => model.find();`}</CodeBlock>
         <p>
           Routes implement RESTful Web APIs that user interface
           clients can use to interact with server functionality. The
@@ -185,18 +184,11 @@ UserRoutes(app);`}</CodeBlock>
           language="ts"
           name="findAllUsers route"
           file="webdev-server/Kambaz/Users/routes.ts"
-        >{`  const findAllUsers = async (req, res) => {
-    const { role, name } = req.query;
-    if (role) {
-      res.json(await dao.findUsersByRole(role));
-      return;
-    }
-    if (name) {
-      res.json(await dao.findUsersByPartialName(name));
-      return;
-    }
-    res.json(await dao.findAllUsers());
-  };`}</CodeBlock>
+        >{`const findAllUsers = async (req, res) => {
+  const users = await dao.findAllUsers();
+  res.json(users);
+};
+app.get("/api/users", findAllUsers);`}</CodeBlock>
         <p>
           Meanwhile in the React user interface application, in{" "}
           <code>app/(kambaz)/account/client.ts</code>, implement the{" "}
@@ -1055,9 +1047,7 @@ app.delete("/api/users/:userId", async (req, res) => {
     req.session["currentUser"] = {
       ...currentUser, ...userUpdates };
   }
-  const saved = req.session["currentUser"]
-    ?? await dao.findUserById(userId);
-  res.json(saved);
+  res.json(currentUser);
 };
 app.put("/api/users/:userId", updateUser);`}</CodeBlock>
         <p>
@@ -1141,20 +1131,14 @@ const saveUser = async () => {
           function as shown below to insert a new user object into the{" "}
           <code>users</code>{" "}collection. Spread the incoming object,
           assign a fresh <code>uuidv4()</code>{" "}identifier, and call{" "}
-          <code>model.create</code>. Make sure the incoming user
-          object does not keep a leftover <code>_id</code>{" "}property
-          since it can interfere with the database insert operation —
-          a client that accidentally posts an empty string or a
-          copied id would collide with an existing document. Strip
-          that property if present, then assign the new uuid.
+          <code>model.create</code>.
         </p>
         <CodeBlock
           language="ts"
           name="createUser"
           file="webdev-server/Kambaz/Users/dao.ts"
         >{`const createUser = (user) => {
-  const { _id, ...rest } = user ?? {};
-  const newUser = { ...rest, _id: uuidv4() };
+  const newUser = { ...user, _id: uuidv4() };
   return model.create(newUser);
 };`}</CodeBlock>
         <p>
