@@ -152,7 +152,7 @@ export default function UserRoutes(app) {
     diagram: "users-signin",
     diagramFocus: "routes",
   },
-  sectionSlide("section-finding", "Finding Users"),
+sectionSlide("section-finding", "Finding Users"),
 {
     id: "find-all-route",
     title: "Route returns users as JSON",
@@ -198,13 +198,13 @@ export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
     diagram: "users-read-all",
     diagramFocus: "client",
   },
-  sectionSlide("section-listing", "Listing Users"),
-  {
+sectionSlide("section-listing", "Listing Users"),
+{
     id: "list-table",
     title: "People table lists users",
     kind: "demo",
     bullets: [
-      "`PeopleTable` draws one row for each user from `findAllUsers`",
+      "`PeopleTable` draws one row for each user `findAllUsers` returned",
     ],
     code: `"use client";
 
@@ -212,42 +212,43 @@ import { FaUserCircle } from "react-icons/fa";
 
 export default function PeopleTable({
   users = [],
+  fetchUsers,
 }: {
   users?: Array<{
     _id: string;
     firstName: string;
     lastName: string;
-    loginId?: string;`,
+    loginId?: string;
+    section?: string;`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
     diagram: "users-read-all",
     diagramFocus: "ui",
   },
-  {
+{
     id: "list-table-part-2",
-    title: "People table draws each row",
+    title: "People table props",
     kind: "demo",
-    code: `    section?: string;
-    role?: string;
+    code: `    role?: string;
     lastActivity?: string;
     totalActivity?: string;
   }>;
+  fetchUsers?: () => void;
 }) {
   return (
     <div id="wd-people-table" className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm">
+      <table
+        className="w-full border-collapse text-left text-sm"
+      >
         <thead>
           <tr className="border-b border-neutral-300">
             <th className="p-2">Name</th>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 13,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
   },
-  {
+{
     id: "list-table-part-3",
-    title: "People table closes the row",
+    title: "People table columns",
     kind: "demo",
     code: `            <th className="p-2">Login ID</th>
             <th className="p-2">Section</th>
@@ -260,55 +261,70 @@ export default function PeopleTable({
           {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
-                <FaUserCircle className="me-2 inline text-3xl text-neutral-500" />`,
+                  <FaUserCircle
+                    className={
+                      "me-2 inline align-middle " +`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 25,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
   },
-  {
+{
     id: "list-table-part-4",
-    title: "People table closes",
+    title: "People table name cell",
     kind: "demo",
-    code: `                <span className="wd-first-name">{user.firstName}</span>{" "}
-                <span className="wd-last-name">{user.lastName}</span>
+    code: `                      "text-3xl text-neutral-500"
+                    }
+                  />
+                  <span className="wd-first-name">
+                    {user.firstName}
+                  </span>{" "}
+                  <span className="wd-last-name">
+                    {user.lastName}
+                  </span>
               </td>
-              <td className="wd-login-id p-2">{user.loginId}</td>
-              <td className="wd-section p-2">{user.section}</td>
+              <td className="wd-login-id p-2">
+                {user.loginId}
+              </td>
+              <td className="wd-section p-2">`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
+  },
+{
+    id: "list-table-part-5",
+    title: "People table other cells",
+    kind: "demo",
+    code: `                {user.section}
+              </td>
               <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">{user.lastActivity}</td>
-              <td className="wd-total-activity p-2">{user.totalActivity}</td>
+              <td className="wd-last-activity p-2">
+                {user.lastActivity}
+              </td>
+              <td className="wd-total-activity p-2">
+                {user.totalActivity}
+              </td>
             </tr>
           ))}
         </tbody>
-      </table>`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 37,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
-  },
-  {
-    id: "list-table-part-5",
-    title: "People table ends",
-    kind: "demo",
-    code: `    </div>
+      </table>
+    </div>
   );
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 49,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
   },
-  {
-    id: "list-users",
-    title: "Users page loads every user",
+{
+    id: "users-screen-intro",
+    title: "Why a Users screen",
     kind: "demo",
     bullets: [
       "`fetchUsers` calls `findAllUsers` when the page opens",
+      "A Users screen loads all users when it opens and displays them with PeopleTable",
+      "People Details creates, updates, and deletes, so that list has to refresh afterward",
     ],
+  },
+{
+    id: "users-screen",
+    title: "Users page loads every user",
+    kind: "demo",
     code: `"use client";
 
 import { useEffect, useState } from "react";
@@ -320,40 +336,28 @@ type User = {
   firstName: string;
   lastName: string;
   username: string;
-  role: string;`,
+  role: string;
+  email: string;
+};`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
     diagram: "users-read-all",
     diagramFocus: "ui",
   },
-  {
+{
     id: "list-users-part-2",
     title: "Users page renders the table",
     kind: "demo",
-    code: `  email: string;
-};
-
+    code: `
 export default function Users() {
   const [users, setUsers] = useState<User[]>([]);
-
   const fetchUsers = async () => {
     setUsers((await client.findAllUsers()) as User[]);
   };
 
   useEffect(() => {
-    void fetchUsers();`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 13,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
-  },
-  {
-    id: "list-users-part-3",
-    title: "Users page closes",
-    kind: "demo",
-    code: `  }, []);
-
+    void fetchUsers();
+  }, []);
   return (
     <div id="wd-account-users">
       <h3>Users</h3>
@@ -363,16 +367,13 @@ export default function Users() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 25,
-    diagram: "users-read-all",
-    diagramFocus: "ui",
   },
 {
     id: "admin-link-intro",
-    title: "Users link is ADMIN only",
+    title: "Only an admin opens Users",
     kind: "demo",
     bullets: [
-      "Only an `ADMIN` should open the Users screen",
+      "Only an `ADMIN` opens the Users screen",
       "`currentUser.role` comes from `useAccountContext()`",
       "`nick_fury` is an ADMIN in the sample users",
     ],
@@ -394,7 +395,9 @@ export default function AccountNavigation() {
   return (
     <div id="wd-account-navigation">
       {links.map((link) => (
-        <span key={link}>`,
+        <span key={link}>
+          <Link
+            href={\`/account/\${link}\`}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Navigation.tsx",
   },
@@ -402,9 +405,7 @@ export default function AccountNavigation() {
     id: "admin-link-part-2",
     title: "Account nav links",
     kind: "demo",
-    code: `          <Link
-            href={\`/account/\${link}\`}
-            className={
+    code: `            className={
               pathname.endsWith(link) ? "font-semibold text-black" : "text-red-600"
             }
           >
@@ -415,20 +416,19 @@ export default function AccountNavigation() {
                 : "Profile"}
           </Link>
           <br />
-        </span>`,
+        </span>
+      ))}
+      {currentUser && currentUser.role === "ADMIN" && (
+        <>
+          <Link`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Navigation.tsx",
-    codeStartLine: 15,
   },
 {
     id: "admin-link-part-3",
     title: "Users link is ADMIN only",
     kind: "demo",
-    code: `      ))}
-      {currentUser && currentUser.role === "ADMIN" && (
-        <>
-          <Link
-            href="/account/users"
+    code: `            href="/account/users"
             className={
               pathname.endsWith("users")
                 ? "font-semibold text-black"
@@ -437,25 +437,16 @@ export default function AccountNavigation() {
           >
             Users
           </Link>
-          <br />`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/Navigation.tsx",
-    codeStartLine: 29,
-  },
-{
-    id: "admin-link-part-4",
-    title: "Account nav closes",
-    kind: "demo",
-    code: `        </>
+          <br />
+        </>
       )}
     </div>
   );
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/Navigation.tsx",
-    codeStartLine: 43,
   },
-  sectionSlide("section-one-user", "One User"),
+sectionSlide("section-one-user", "One User"),
 {
     id: "read-one-dao",
     title: "DAO loads one user",
@@ -502,7 +493,7 @@ app.get("/api/users/:userId", findUserById);`,
     diagram: "users-read-one",
     diagramFocus: "client",
   },
-  {
+{
     id: "details-show",
     title: "PeopleDetails loads one user",
     kind: "demo",
@@ -512,7 +503,8 @@ app.get("/api/users/:userId", findUserById);`,
     code: `"use client";
 
 import { useEffect, useState } from "react";
-import { FaUserCircle } from "react-icons/fa";
+import { FaCheck, FaUserCircle } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
 
@@ -520,83 +512,61 @@ export default function PeopleDetails({
   uid,
   onClose,
 }: {
-  uid: string | null;`,
+  uid: string | null;
+  onClose: () => void;`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
     diagram: "users-read-one",
     diagramFocus: "ui",
   },
-  {
+{
     id: "details-show-part-2",
     title: "PeopleDetails fetches on open",
     kind: "demo",
-    code: `  onClose: () => void;
-}) {
+    code: `}) {
   const [user, setUser] = useState<Record<string, string>>({});
-
   const fetchUser = async () => {
     if (!uid) return;
     const next = await client.findUserById(uid);
     setUser(next ?? {});
-  };
-
   useEffect(() => {
-    if (uid) void fetchUser();`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 13,
-    diagram: "users-read-one",
-    diagramFocus: "ui",
-  },
-  {
-    id: "details-show-part-3",
-    title: "PeopleDetails shows the name",
-    kind: "demo",
-    code: `  }, [uid]);
+    if (uid) void fetchUser();
+  }, [uid]);
 
   if (!uid) return null;
 
   return (
-    <div
-      className="wd-people-details fixed top-0 end-0 bottom-0
+    <div`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
+  },
+{
+    id: "details-show-part-3",
+    title: "PeopleDetails shows the name",
+    kind: "demo",
+    code: `      className="wd-people-details fixed top-0 end-0 bottom-0
         z-20 w-full max-w-sm bg-white p-4 shadow"
     >
       <button
         type="button"
-        onClick={onClose}`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 25,
-    diagram: "users-read-one",
-    diagramFocus: "ui",
-  },
-  {
-    id: "details-show-part-4",
-    title: "PeopleDetails shows the fields",
-    kind: "demo",
-    code: `        className="wd-close-details absolute end-2 top-2"
+        onClick={onClose}
+        className="wd-close-details absolute end-2 top-2"
       >
         <IoCloseSharp className="text-3xl" />
       </button>
       <div className="mt-2 text-center">
         <FaUserCircle className="me-2 text-4xl text-neutral-500" />
       </div>
-      <hr />
-      <div className="wd-name text-lg text-red-700">
-        {user.firstName} {user.lastName}
-      </div>
-      <b>Roles:</b> <span className="wd-roles">{user.role}</span>`,
+      <hr />`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 37,
-    diagram: "users-read-one",
-    diagramFocus: "ui",
   },
-  {
-    id: "details-show-part-5",
-    title: "PeopleDetails closes",
+{
+    id: "details-show-part-4",
+    title: "PeopleDetails shows the fields",
     kind: "demo",
-    code: `      <br />
+    code: `      <b>Roles:</b> <span className="wd-roles">{user.role}</span>
+      <br />
       <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
       <br />
       <b>Section:</b> <span className="wd-section">{user.section}</span>
@@ -607,32 +577,22 @@ export default function PeopleDetails({
         type="button"
         onClick={onClose}
         className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
-      >`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 49,
-    diagram: "users-read-one",
-    diagramFocus: "ui",
-  },
-  {
-    id: "details-show-part-6",
-    title: "PeopleDetails cancel button",
-    kind: "demo",
-    code: `        Cancel
+      >
+        Cancel
       </button>
     </div>
   );
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 61,
-    diagram: "users-read-one",
-    diagramFocus: "ui",
   },
 {
-    id: "people-table",
-    title: "PeopleTable takes users",
+    id: "table-imports",
+    title: "Table imports PeopleDetails",
     kind: "demo",
+    bullets: [
+      "Add `useState` and `PeopleDetails` with the other imports",
+    ],
     code: `"use client";
 
 import { useState } from "react";
@@ -641,42 +601,27 @@ import PeopleDetails from "./Details";
 
 export default function PeopleTable({
   users = [],
-  fetchUsers,
-}: {
-  users?: Array<{
-    _id: string;
-    firstName: string;
-    lastName: string;`,
+  fetchUsers,`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
+    diagram: "users-read-one",
+    diagramFocus: "ui",
   },
 {
-    id: "people-table-part-2",
-    title: "People table state",
+    id: "table-state",
+    title: "Table keeps the open user",
     kind: "demo",
-    code: `    loginId?: string;
-    section?: string;
-    role?: string;
-    lastActivity?: string;
-    totalActivity?: string;
-  }>;
-  fetchUsers?: () => void;
-}) {
+    bullets: [
+      "`showUserId` is the user whose name was clicked",
+    ],
+    code: `}) {
   const [showDetails, setShowDetails] = useState(false);
   const [showUserId, setShowUserId] =
     useState<string | null>(null);
 
   return (
-    <div id="wd-people-table" className="overflow-x-auto">`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 15,
-  },
-{
-    id: "people-table-part-3",
-    title: "People table opens details",
-    kind: "demo",
-    code: `      {showDetails && (
+    <div id="wd-people-table" className="overflow-x-auto">
+      {showDetails && (
         <PeopleDetails
           uid={showUserId}
           onClose={() => {
@@ -684,43 +629,23 @@ export default function PeopleTable({
             fetchUsers?.();
           }}
         />
-      )}
-      <table
-        className="w-full border-collapse text-left text-sm"
-      >
-        <thead>
-          <tr className="border-b border-neutral-300">`,
+      )}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 29,
   },
 {
-    id: "people-table-name",
-    title: "People table columns",
+    id: "table-click",
+    title: "Name cell opens details",
     kind: "demo",
-    code: `            <th className="p-2">Name</th>
-            <th className="p-2">Login ID</th>
-            <th className="p-2">Section</th>
-            <th className="p-2">Role</th>
-            <th className="p-2">Last Activity</th>
-            <th className="p-2">Total Activity</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
+    bullets: [
+      "A click stores that user's `_id` and opens the panel",
+    ],
+    code: `          {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
               <td className="wd-full-name p-2 text-nowrap">
                 <span
-                  className="cursor-pointer text-decoration-none"`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 43,
-  },
-{
-    id: "people-table-part-4",
-    title: "Name cell opens details",
-    kind: "demo",
-    code: `                  onClick={() => {
+                  className="cursor-pointer text-decoration-none"
+                  onClick={() => {
                     setShowDetails(true);
                     setShowUserId(user._id);
                   }}
@@ -729,55 +654,25 @@ export default function PeopleTable({
                     className={
                       "me-2 inline align-middle " +
                       "text-3xl text-neutral-500"
-                    }
-                  />
-                  <span className="wd-first-name">
-                    {user.firstName}
-                  </span>{" "}`,
+                    }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 57,
   },
 {
-    id: "people-table-part-5",
-    title: "Name and login id",
+    id: "table-click-name",
+    title: "Name cell shows the icon",
     kind: "demo",
-    code: `                  <span className="wd-last-name">
+    code: `                  />
+                  <span className="wd-first-name">
+                    {user.firstName}
+                  </span>{" "}
+                  <span className="wd-last-name">
                     {user.lastName}
                   </span>
                 </span>
-              </td>
-              <td className="wd-login-id p-2">
-                {user.loginId}
-              </td>
-              <td className="wd-section p-2">
-                {user.section}
-              </td>
-              <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-last-activity p-2">
-                {user.lastActivity}`,
+              </td>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 71,
-  },
-{
-    id: "people-table-part-6",
-    title: "Section, role, activity",
-    kind: "demo",
-    code: `              </td>
-              <td className="wd-total-activity p-2">
-                {user.totalActivity}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Table.tsx",
-    codeStartLine: 85,
   },
 {
     id: "people-table-live",
@@ -789,7 +684,7 @@ export default function PeopleTable({
     ],
     embed: "kambaz-people-table-file",
   },
-  sectionSlide("section-updating", "Saving a User"),
+sectionSlide("section-updating", "Saving a User"),
 {
     id: "update-dao",
     title: "DAO saves one user",
@@ -847,97 +742,93 @@ app.put("/api/users/:userId", updateUser);`,
     diagram: "users-update",
     diagramFocus: "client",
   },
-  {
+{
     id: "details-edit",
-    title: "Details tracks the edited name",
+    title: "Details stores the edited name",
     kind: "demo",
     bullets: [
-      "`fetchUser` stores the name so the input can edit it",
+      "`fetchUser` keeps the full name in `name` for the input",
     ],
-    code: `const [name, setName] = useState("");
-const [editing, setEditing] = useState(false);
+    code: `  const [user, setUser] = useState<Record<string, string>>({});
+  const [name, setName] = useState("");
+  const [editing, setEditing] = useState(false);
 
-const fetchUser = async () => {
-  if (!uid) return;
-  const next = await client.findUserById(uid);
-  setUser(next ?? {});
-  setName(\`\${next?.firstName ?? ""} \${next?.lastName ?? ""}\`.trim());
-};`,
+  const fetchUser = async () => {
+    if (!uid) return;
+    const next = await client.findUserById(uid);
+    setUser(next ?? {});
+    setName(\`\${next?.firstName ?? ""} \${next?.lastName ?? ""}\`.trim());`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
     diagram: "users-update",
     diagramFocus: "ui",
   },
-  {
+{
     id: "details-edit-save",
     title: "Details saves the edited name",
     kind: "demo",
     bullets: [
       "`saveUser` calls `updateUser`, then closes the panel",
     ],
-    code: `const saveUser = async () => {
-  const [firstName, ...rest] = name.split(" ");
-  const lastName = rest.join(" ") || user.lastName;
-  const updatedUser = { ...user, firstName, lastName, _id: uid };
-  await client.updateUser(updatedUser);
-  setUser(updatedUser);
-  setEditing(false);
-  onClose();
-};`,
+    code: `  const saveUser = async () => {
+    const [firstName, ...rest] = name.split(" ");
+    const lastName = rest.join(" ") || user.lastName;
+    const updatedUser = { ...user, firstName, lastName, _id: uid };
+    await client.updateUser(updatedUser);
+    setUser(updatedUser);
+    setEditing(false);
+    onClose();
+  };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    diagram: "users-update",
-    diagramFocus: "ui",
   },
-  {
+{
     id: "details-edit-ui",
-    title: "Details shows the name editor",
+    title: "Details shows the pencil",
     kind: "demo",
     bullets: [
       "The pencil turns editing on. The check calls `saveUser`",
     ],
-    code: `{!editing && (
-  <FaPencil
-    onClick={() => setEditing(true)}
-    className="wd-edit float-end mt-2 cursor-pointer text-base"
-  />
-)}
-{editing && (
-  <FaCheck
-    onClick={() => void saveUser()}
-    className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
-  />
-)}`,
+    code: `      <div className="text-lg text-red-700">
+        {!editing && (
+          <FaPencil
+            onClick={() => setEditing(true)}
+            className="wd-edit float-end mt-2 cursor-pointer text-base"
+          />
+        )}
+        {editing && (
+          <FaCheck
+            onClick={() => void saveUser()}
+            className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
+          />
+        )}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    diagram: "users-update",
-    diagramFocus: "ui",
   },
-  {
+{
     id: "details-edit-name",
     title: "Details edits the name text",
     kind: "demo",
-    code: `{!editing && (
-  <div className="wd-name" onClick={() => setEditing(true)}>
-    {user.firstName} {user.lastName}
-  </div>
-)}
-{editing && (
-  <input
-    className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
-    defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
-    onChange={(e) => setName(e.target.value)}
-    onKeyDown={(e) => {
-      if (e.key === "Enter") void saveUser();
-    }}
-  />
-)}`,
+    code: `        {!editing && (
+          <div className="wd-name" onClick={() => setEditing(true)}>
+            {user.firstName} {user.lastName}
+          </div>
+        )}
+        {editing && (
+          <input
+            className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"
+            defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void saveUser();
+            }}
+          />
+        )}
+      </div>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    diagram: "users-update",
-    diagramFocus: "ui",
   },
-  sectionSlide("section-deleting", "Deleting a User"),
+sectionSlide("section-deleting", "Deleting a User"),
 {
     id: "delete-dao",
     title: "DAO deletes one user",
@@ -986,172 +877,32 @@ app.delete("/api/users/:userId", deleteUser);`,
     diagramFocus: "client",
   },
 {
-    id: "people-details",
-    title: "PeopleDetails imports",
+    id: "details-delete",
+    title: "Details deletes the open user",
     kind: "demo",
-    code: `"use client";
-
-import { useEffect, useState } from "react";
-import { FaCheck, FaUserCircle } from "react-icons/fa";
-import { FaPencil } from "react-icons/fa6";
-import { IoCloseSharp } from "react-icons/io5";
-import * as client from "../../../account/client";
-
-export default function PeopleDetails({
-  uid,
-  onClose,
-}: {`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-  },
-{
-    id: "people-details-handlers",
-    title: "PeopleDetails loads the user",
-    kind: "demo",
-    code: `  uid: string | null;
-  onClose: () => void;
-}) {
-  const [user, setUser] = useState<Record<string, string>>({});
-  const [name, setName] = useState("");
-  const [editing, setEditing] = useState(false);
-
-  const fetchUser = async () => {
-    if (!uid) return;
-    const next = await client.findUserById(uid);
-    setUser(next ?? {});
-    setName(\`\${next?.firstName ?? ""} \${next?.lastName ?? ""}\`.trim());`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 13,
-  },
-{
-    id: "people-details-part-2",
-    title: "PeopleDetails saves the name",
-    kind: "demo",
-    code: `  };
-
-  useEffect(() => {
-    if (uid) void fetchUser();
-  }, [uid]);
-
-  if (!uid) return null;
-
-  const saveUser = async () => {
-    const [firstName, ...rest] = name.split(" ");
-    const lastName = rest.join(" ") || user.lastName;
-    const updatedUser = { ...user, firstName, lastName, _id: uid };`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 25,
-  },
-{
-    id: "people-details-part-3",
-    title: "PeopleDetails opens the panel",
-    kind: "demo",
-    code: `    await client.updateUser(updatedUser);
-    setUser(updatedUser);
-    setEditing(false);
-    onClose();
+    bullets: [
+      "`removeUser` calls `deleteUser`, then closes the panel",
+    ],
+    code: `    onClose();
   };
 
   const removeUser = async () => {
     await client.deleteUser(uid);
     onClose();
-  };
-
-  return (`,
+  };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 37,
+    diagram: "users-delete",
+    diagramFocus: "ui",
   },
 {
-    id: "people-details-part-4",
-    title: "PeopleDetails edit controls",
+    id: "details-delete-ui",
+    title: "Details shows the delete button",
     kind: "demo",
-    code: `    <div
-      className="wd-people-details fixed top-0 end-0 bottom-0
-        z-20 w-full max-w-sm bg-white p-4 shadow"
-    >
-      <button
-        type="button"
-        onClick={onClose}
-        className="wd-close-details absolute end-2 top-2"
-      >
-        <IoCloseSharp className="text-3xl" />
-      </button>
-      <div className="mt-2 text-center">`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 49,
-  },
-{
-    id: "people-details-part-5",
-    title: "PeopleDetails name field",
-    kind: "demo",
-    code: `        <FaUserCircle className="me-2 text-4xl text-neutral-500" />
-      </div>
-      <hr />
-      <div className="text-lg text-red-700">
-        {!editing && (
-          <FaPencil
-            onClick={() => setEditing(true)}
-            className="wd-edit float-end mt-2 cursor-pointer text-base"
-          />
-        )}
-        {editing && (
-          <FaCheck`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 61,
-  },
-{
-    id: "people-details-part-6",
-    title: "PeopleDetails shows the fields",
-    kind: "demo",
-    code: `            onClick={() => void saveUser()}
-            className="wd-save float-end me-2 mt-2 cursor-pointer text-base"
-          />
-        )}
-        {!editing && (
-          <div className="wd-name" onClick={() => setEditing(true)}>
-            {user.firstName} {user.lastName}
-          </div>
-        )}
-        {editing && (
-          <input
-            className="wd-edit-name w-1/2 rounded border border-neutral-300 px-2 py-1"`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 73,
-  },
-{
-    id: "people-details-part-7",
-    title: "PeopleDetails delete button",
-    kind: "demo",
-    code: `            defaultValue={\`\${user.firstName ?? ""} \${user.lastName ?? ""}\`}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") void saveUser();
-            }}
-          />
-        )}
-      </div>
-      <b>Roles:</b> <span className="wd-roles">{user.role}</span>
-      <br />
-      <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
-      <br />`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 85,
-  },
-{
-    id: "people-details-part-8",
-    title: "PeopleDetails cancel",
-    kind: "demo",
-    code: `      <b>Section:</b> <span className="wd-section">{user.section}</span>
-      <br />
-      <b>Total Activity:</b>{" "}
-      <span className="wd-total-activity">{user.totalActivity}</span>
+    bullets: [
+      "Delete sits above the Cancel button",
+    ],
+    code: `      <span className="wd-total-activity">{user.totalActivity}</span>
       <hr />
       <button
         type="button"
@@ -1162,27 +913,8 @@ export default function PeopleDetails({
       </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 97,
   },
-{
-    id: "people-details-part-9",
-    title: "PeopleDetails closes",
-    kind: "demo",
-    code: `      <button
-        type="button"
-        onClick={onClose}
-        className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
-      >
-        Cancel
-      </button>
-    </div>
-  );
-}`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/courses/[cid]/people/Details.tsx",
-    codeStartLine: 109,
-  },
-  sectionSlide("section-filtering", "Filtering Users"),
+sectionSlide("section-filtering", "Filtering Users"),
 {
     id: "filter-role-dao",
     title: "DAO finds users by role",
@@ -1280,59 +1012,116 @@ return {
     diagram: "users-filter-name",
     diagramFocus: "client",
   },
-  {
+{
+    id: "users-filter-state",
+    title: "Users page stores the filters",
+    kind: "demo",
+    bullets: [
+      "Add the profile fields, then `role` and `name`, beside `users`",
+    ],
+    code: `type User = {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  username: string;
+  role: string;
+  email: string;
+  loginId?: string;
+  section?: string;
+  lastActivity?: string;
+  totalActivity?: string;`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/users/page.tsx",
+    diagram: "users-filter-role",
+    diagramFocus: "ui",
+  },
+{
+    id: "users-filter-state-2",
+    title: "Users page remembers role and name",
+    kind: "demo",
+    code: `};
+
+export default function Users() {
+  const [users, setUsers] = useState<User[]>([]);
+  const [role, setRole] = useState("");
+  const [name, setName] = useState("");
+
+  const fetchUsers = async () => {
+    setUsers((await client.findAllUsers()) as User[]);
+  };
+
+  useEffect(() => {
+    void fetchUsers();
+  }, []);`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/users/page.tsx",
+  },
+{
     id: "users-filters",
     title: "Users page filters the list",
     kind: "demo",
     bullets: [
       "`findUsersByRole` and `findUsersByPartialName` replace the list",
     ],
-    code: `const filterUsersByRole = async (next: string) => {
-  setRole(next);
-  if (next) setUsers((await client.findUsersByRole(next)) as User[]);
-  else await fetchUsers();
-};
+    code: `  const filterUsersByRole = async (next: string) => {
+    setRole(next);
+    if (next) setUsers((await client.findUsersByRole(next)) as User[]);
+    else await fetchUsers();
+  };
 
-const filterUsersByName = async (next: string) => {
-  setName(next);
-  if (next) setUsers((await client.findUsersByPartialName(next)) as User[]);
-  else await fetchUsers();
-};`,
+  const filterUsersByName = async (next: string) => {
+    setName(next);
+    if (next) setUsers((await client.findUsersByPartialName(next)) as User[]);
+    else await fetchUsers();
+  };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
-    diagram: "users-filter-role",
-    diagramFocus: "ui",
   },
-  {
+{
     id: "users-filters-ui",
     title: "Users page shows the filters",
     kind: "demo",
-    code: `const [role, setRole] = useState("");
-const [name, setName] = useState("");
-
-<input
-  className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
-  placeholder="Search people"
-  value={name}
-  onChange={(e) => void filterUsersByName(e.target.value)}
-/>
-<select
-  value={role}
-  onChange={(e) => void filterUsersByRole(e.target.value)}
-  className="wd-select-role mb-2 w-1/4 rounded border border-neutral-300 px-2 py-1"
->
-  <option value="">All Roles</option>
-  <option value="STUDENT">Students</option>
-  <option value="TA">Assistants</option>
-  <option value="FACULTY">Faculty</option>
-  <option value="ADMIN">Administrators</option>
-</select>`,
+    bullets: [
+      "The search box and the role menu sit under the heading",
+    ],
+    code: `      <h3>Users</h3>
+      <input
+        className="wd-filter-by-name me-2 mb-2 w-1/4
+          rounded border border-neutral-300 px-2 py-1"
+        placeholder="Search people"
+        value={name}
+        onChange={(e) => void filterUsersByName(e.target.value)}
+      />
+      <select
+        value={role}
+        onChange={(e) => void filterUsersByRole(e.target.value)}
+        className="wd-select-role mb-2 w-1/4 rounded
+          border border-neutral-300 px-2 py-1"
+      >`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/users/page.tsx",
+    diagram: "users-filter-name",
+    diagramFocus: "ui",
+  },
+{
+    id: "users-filters-roles",
+    title: "Users page lists the roles",
+    kind: "demo",
+    code: `        <option value="">All Roles</option>
+        <option value="STUDENT">Students</option>
+        <option value="TA">Assistants</option>
+        <option value="FACULTY">Faculty</option>
+        <option value="ADMIN">Administrators</option>
+      </select>
+      <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />
+    </div>
+  );`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
     diagram: "users-filter-role",
     diagramFocus: "ui",
   },
-  sectionSlide("section-creating", "Creating a User"),
+sectionSlide("section-creating", "Creating a User"),
 {
     id: "create-client",
     title: "Client posts a new user",
@@ -1346,131 +1135,32 @@ const [name, setName] = useState("");
     diagram: "users-create",
     diagramFocus: "client",
   },
-  {
+{
+    id: "users-create-import",
+    title: "Users page imports the plus icon",
+    kind: "demo",
+    bullets: [
+      "Add `FaPlus` next to the React import",
+    ],
+    code: `"use client";
+
+import { useEffect, useState } from "react";
+import { FaPlus } from "react-icons/fa";
+import PeopleTable from "../../courses/[cid]/people/Table";
+import * as client from "../client";`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/users/page.tsx",
+    diagram: "users-create",
+    diagramFocus: "ui",
+  },
+{
     id: "users-create-ui",
     title: "Users page adds a person",
     kind: "demo",
     bullets: [
       "`createUser` posts a user and appends the result",
     ],
-    code: `const createUser = async () => {
-  const user = (await client.createUser({
-    firstName: "New",
-    lastName: \`User \${users.length + 1}\`,
-    username: \`newuser\${Date.now()}\`,
-    password: "password123",
-    email: \`email\${users.length + 1}@neu.edu\`,
-    section: "S101",
-    role: "STUDENT",
-  })) as User;
-  setUsers([...users, user]);
-};`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    diagram: "users-create",
-    diagramFocus: "ui",
-  },
-  {
-    id: "users-create-button",
-    title: "Users page shows the add button",
-    kind: "demo",
-    code: `<button
-  type="button"
-  onClick={() => void createUser()}
-  className="wd-add-people float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white"
->
-  <FaPlus className="me-2 inline" />
-  Users
-</button>`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    diagram: "users-create",
-    diagramFocus: "ui",
-  },
-  sectionSlide("section-users-screen", "Users Screen"),
-{
-    id: "users-screen-intro",
-    title: "Why a Users screen",
-    kind: "demo",
-    bullets: [
-      "The Users page lists people, then filters and adds them",
-      "A Users screen loads all users when it opens and displays them with PeopleTable",
-      "People Details creates, updates, and deletes, so that list has to refresh afterward",
-    ],
-  },
-{
-    id: "users-screen",
-    title: "Users page imports",
-    kind: "demo",
-    code: `"use client";
-
-import { useEffect, useState } from "react";
-import { FaPlus } from "react-icons/fa";
-import PeopleTable from "../../courses/[cid]/people/Table";
-import * as client from "../client";
-
-type User = {
-  _id: string;
-  firstName: string;
-  lastName: string;
-  username: string;
-  role: string;
-  email: string;`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-  },
-{
-    id: "users-screen-part-2",
-    title: "Users page state",
-    kind: "demo",
-    code: `  loginId?: string;
-  section?: string;
-  lastActivity?: string;
-  totalActivity?: string;
-};
-
-export default function Users() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [role, setRole] = useState("");
-  const [name, setName] = useState("");
-
-  const fetchUsers = async () => {
-    setUsers((await client.findAllUsers()) as User[]);
-  };`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 15,
-  },
-{
-    id: "users-screen-part-3",
-    title: "Users page loads everyone",
-    kind: "demo",
-    code: `
-  useEffect(() => {
-    void fetchUsers();
-  }, []);
-
-  const filterUsersByRole = async (next: string) => {
-    setRole(next);
-    if (next) setUsers((await client.findUsersByRole(next)) as User[]);
-    else await fetchUsers();
-  };
-
-  const filterUsersByName = async (next: string) => {
-    setName(next);
-    if (next) setUsers((await client.findUsersByPartialName(next)) as User[]);`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 29,
-  },
-{
-    id: "users-screen-part-4",
-    title: "Users page filters by role",
-    kind: "demo",
-    code: `    else await fetchUsers();
-  };
-
-  const createUser = async () => {
+    code: `  const createUser = async () => {
     const user = (await client.createUser({
       firstName: "New",
       lastName: \`User \${users.length + 1}\`,
@@ -1480,18 +1170,19 @@ export default function Users() {
       section: "S101",
       role: "STUDENT",
     })) as User;
-    setUsers([...users, user]);`,
+    setUsers([...users, user]);
+  };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 43,
   },
 {
-    id: "users-screen-part-5",
-    title: "Users page filters by name",
+    id: "users-create-button",
+    title: "Users page shows the add button",
     kind: "demo",
-    code: `  };
-
-  return (
+    bullets: [
+      "The button sits above the Users heading",
+    ],
+    code: `  return (
     <div id="wd-account-users">
       <button
         type="button"
@@ -1505,48 +1196,8 @@ export default function Users() {
       <h3>Users</h3>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 57,
   },
-{
-    id: "users-screen-part-6",
-    title: "Users page creates a user",
-    kind: "demo",
-    code: `      <input
-        className="wd-filter-by-name me-2 mb-2 w-1/4
-          rounded border border-neutral-300 px-2 py-1"
-        placeholder="Search people"
-        value={name}
-        onChange={(e) => void filterUsersByName(e.target.value)}
-      />
-      <select
-        value={role}
-        onChange={(e) => void filterUsersByRole(e.target.value)}
-        className="wd-select-role mb-2 w-1/4 rounded
-          border border-neutral-300 px-2 py-1"
-      >
-        <option value="">All Roles</option>`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 71,
-  },
-{
-    id: "users-screen-part-7",
-    title: "Users page renders the table",
-    kind: "demo",
-    code: `        <option value="STUDENT">Students</option>
-        <option value="TA">Assistants</option>
-        <option value="FACULTY">Faculty</option>
-        <option value="ADMIN">Administrators</option>
-      </select>
-      <PeopleTable users={users} fetchUsers={() => void fetchUsers()} />
-    </div>
-  );
-}`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/account/users/page.tsx",
-    codeStartLine: 85,
-  },
-  sectionSlide("section-course", "Course People"),
+sectionSlide("section-course", "Course People"),
 {
     id: "courses-client-open",
     title: "Courses client builds the API",
