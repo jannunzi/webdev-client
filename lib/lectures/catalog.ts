@@ -1143,7 +1143,7 @@ const LECTURE_SUMMARIES: Record<
     slides: MONGOOSE_SLIDES,
   },
   "mongo-apis": {
-    title: "Mongo APIs",
+    title: "Persisting Users",
     summary:
       "async account routes, then filter, open, delete, update, and create a user.",
     chapter: 6,

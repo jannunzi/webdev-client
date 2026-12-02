@@ -24,7 +24,7 @@ export const MONGO_APIS_SLIDES: LectureSlide[] = [
     cover: {
       color: COVER_MONGO,
       icon: "server",
-      headline: "Mongo APIs",
+      headline: "Persisting Users",
     },
     bullets: [
       "Chapter 6 · Mongo APIs",
