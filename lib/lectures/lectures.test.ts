@@ -12,7 +12,8 @@ import {
   toBlockSlides,
 } from "./blocks";
 import { demoFrameClips, MARGINS_LIVE_CLIP_BEFORE } from "./demo-clip";
-import { addedLinesForSnippet, marksCoverEveryLine } from "./highlight-policy";
+import { addedLinesAgainstBaseline, addedLinesForSnippet, marksCoverEveryLine } from "./highlight-policy";
+import { EMBEDDED_MODULES_PREDECESSORS } from "./baselines/embedded-modules-predecessors";
 import {
   COURSE_SITE_ORIGIN,
   adjacentLectureSlugs,
@@ -3250,6 +3251,15 @@ describe("lecture decks", () => {
   it("highlights only new lines mixed into chapter 6 context", () => {
     for (const slug of CHAPTER_6_SLUGS) {
       const history = new Map<string, string[]>();
+      // Embedded Modules is an alternate path from Chapter 5 / earlier
+      // Chapter 6 files, so seed those predecessors and compare with
+      // addedLinesAgainstBaseline. Carryover slides and deletion-only
+      // edits (find-ui drops the course filter) stay unmarked.
+      if (slug === "kambaz-modules-embedded-db") {
+        for (const [file, source] of Object.entries(EMBEDDED_MODULES_PREDECESSORS)) {
+          history.set(file, [source]);
+        }
+      }
       for (const slide of getLectureDeck(slug)!.slides) {
         const chunks = [
           {
@@ -3268,7 +3278,12 @@ describe("lecture decks", () => {
         for (const chunk of chunks) {
           if (!chunk.code || !chunk.file) continue;
           const previous = history.get(chunk.file) ?? [];
-          const expected = addedLinesForSnippet(chunk.code, previous);
+          const expected =
+            slug === "kambaz-modules-embedded-db"
+              ? slide.carryoverNote || slide.id === "find-ui"
+                ? undefined
+                : addedLinesAgainstBaseline(chunk.code, previous)
+              : addedLinesForSnippet(chunk.code, previous);
           history.set(chunk.file, [...previous, chunk.code]);
           assert.equal(
             chunk.highlight,
