@@ -12,6 +12,12 @@ const KIND_LABEL: Record<Deadline["kind"], string> = {
 };
 
 function formatDeadlineDate(deadline: Deadline): string {
+  if (deadline.weekOf && deadline.date) {
+    return formatWeekOf(deadline.date);
+  }
+  if (deadline.date && deadline.endDate) {
+    return `${formatAgendaDate(deadline.date)} – ${formatAgendaDate(deadline.endDate)}`;
+  }
   if (deadline.kind === "quiz" && deadline.date) {
     return formatWeekOf(deadline.date);
   }

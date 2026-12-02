@@ -6,7 +6,7 @@ import {
   buildAgenda,
   buildAgendaGroups,
 } from "./agenda.ts";
-import { deadlines } from "./deadlines.ts";
+import { deadlines, deadlinesNote } from "./deadlines.ts";
 import { formatWeekOf, mondayOfWeek } from "./dates.ts";
 import { holidayMeetingNote } from "./holidays.ts";
 import { findSection, sections } from "./sections.ts";
@@ -106,7 +106,13 @@ describe("buildAgenda shared week index", () => {
         assert.ok(row, `missing row for week of ${week.monday}`);
         assert.equal(row.kind, "lecture");
         assert.equal(row.lectureNumber, week.lectureNumber);
-        assert.equal(row.topic, week.topic);
+        // The online section's X2 window closes Dec 13, so its Dec 14 week
+        // row says so instead of repeating the generic X2 topic.
+        if (week.monday === "2026-12-14" && row === agendas.tue.at(-1)) {
+          assert.match(row.topic, /^X2 final — closed Sun, Dec 13/);
+        } else {
+          assert.equal(row.topic, week.topic);
+        }
       }
     }
   });
@@ -281,6 +287,10 @@ describe("agenda Week of labels and chapter groups", () => {
     assert.doesNotMatch(x1Deadline?.label ?? "", /\bdue\b/i);
     assert.doesNotMatch(x1Deadline?.label ?? "", /unlock/i);
     assert.ok(x2?.deadlines.some((deadline) => deadline.label.startsWith("X2")));
+    const q6Row = mon.find((row) => mondayOfWeek(row.date) === "2026-12-07");
+    assert.ok(
+      q6Row?.deadlines.some((deadline) => /^Q6 .*take-home on Canvas/.test(deadline.label)),
+    );
 
     const assignmentSundays = [
       { id: "A1", sunday: "2026-09-27", monday: "2026-09-21" },
@@ -300,14 +310,28 @@ describe("agenda Week of labels and chapter groups", () => {
         `${id} due should appear on the week of ${monday}`,
       );
     }
-    for (const id of ["A4", "A6"]) {
+    const a6 = deadlines.find(
+      (deadline) =>
+        deadline.kind === "assignment" && deadline.label.includes("A6 due"),
+    );
+    assert.equal(a6?.date, "2026-12-06");
+    for (const section of sections) {
+      const nov30 = buildAgenda(section).find(
+        (item) => mondayOfWeek(item.date) === "2026-11-30",
+      );
+      assert.ok(
+        nov30?.deadlines.some((deadline) => deadline.label.includes("A6 due")),
+        `A6 due should appear on the week of Nov 30 for ${section.id}`,
+      );
+    }
+    for (const id of ["A4"]) {
       assert.equal(
         deadlines.some(
           (deadline) =>
             deadline.kind === "assignment" && deadline.label.includes(`${id} due`),
         ),
         false,
-        `${id} Sunday due should stay unset until Jose settles Canvas`,
+        `${id} Sunday due differs by section on Canvas, so it stays unlisted`,
       );
     }
     const project = deadlines.find((deadline) => deadline.kind === "project");
@@ -327,5 +351,83 @@ describe("agenda Week of labels and chapter groups", () => {
     assert.equal(groups[1]?.chapter, 1);
     assert.equal(mondayOfWeek(groups[1]!.rows[0]!.date), "2026-09-14");
     assert.equal(Object.keys(agendaGroupsBySection).length, sections.length);
+  });
+});
+
+describe("final weeks: Nov 30, Dec 7, Dec 14", () => {
+  const x2 = (sectionId: string) =>
+    deadlines.find(
+      (deadline) =>
+        deadline.kind === "exam" && deadline.sectionIds?.includes(sectionId),
+    );
+  const week = (sectionId: string, monday: string) =>
+    buildAgenda(BY_ID[sectionId]!).find(
+      (row) => mondayOfWeek(row.date) === monday,
+    );
+
+  it("pins each section's X2 take-home window", () => {
+    assert.equal(x2("cs5610-02")?.date, "2026-12-07");
+    assert.equal(x2("cs5610-02")?.endDate, "2026-12-14");
+    assert.equal(x2("cs4550-01")?.date, "2026-12-09");
+    assert.equal(x2("cs4550-01")?.endDate, "2026-12-16");
+    assert.equal(x2("cs5610-09")?.date, "2026-12-07");
+    assert.equal(x2("cs5610-09")?.endDate, "2026-12-13");
+    for (const id of ["cs5610-02", "cs4550-01", "cs5610-09"]) {
+      assert.match(x2(id)?.label ?? "", /take-home, open book, on Canvas/);
+    }
+    assert.match(x2("cs4550-01")?.label ?? "", /Dec 9 lecture/);
+    assert.match(x2("cs5610-02")?.label ?? "", /Dec 7 lecture/);
+    assert.match(x2("cs5610-02")?.label ?? "", /online sync Dec 14/);
+  });
+
+  it("shows only a section's own X2 window on its agenda", () => {
+    const wed7 = week("cs4550-01", "2026-12-07")!;
+    const wed14 = week("cs4550-01", "2026-12-14")!;
+    assert.equal(wed7.date, "2026-12-09");
+    assert.equal(wed14.date, "2026-12-16");
+    for (const row of [wed7, wed14]) {
+      assert.ok(row.deadlines.some((d) => d.label.includes("CS 4550-01")));
+      assert.ok(!row.deadlines.some((d) => d.label.includes("CS 5610")));
+    }
+    const mon7 = week("cs5610-02", "2026-12-07")!;
+    assert.equal(mon7.date, "2026-12-07");
+    assert.ok(mon7.deadlines.some((d) => d.label.includes("CS 5610-02")));
+    assert.ok(!mon7.deadlines.some((d) => d.label.includes("CS 4550")));
+    const mon14 = week("cs5610-02", "2026-12-14")!;
+    assert.ok(mon14.deadlines.some((d) => d.label.includes("CS 5610-02")));
+  });
+
+  it("puts project demos and Q6 in the week of Dec 7 for every section", () => {
+    for (const section of sections) {
+      const row = week(section.id, "2026-12-07")!;
+      assert.match(row.topic, /^Project grading and demos/);
+      assert.ok(row.deadlines.some((d) => /^Project demos all week/.test(d.label)));
+      assert.ok(row.deadlines.some((d) => d.label.startsWith("Q6 ")));
+      assert.ok(!row.deadlines.some((d) => /Project due/.test(d.label)));
+    }
+  });
+
+  it("puts A6 and the project due Sunday Dec 6 in the week of Nov 30", () => {
+    for (const section of sections) {
+      const row = week(section.id, "2026-11-30")!;
+      assert.ok(row.deadlines.some((d) => d.label === "A6 due"));
+      assert.ok(row.deadlines.some((d) => d.label === "Project due"));
+    }
+  });
+
+  it("does not show an open X2 in the online section after it closes Dec 13", () => {
+    const row = week("cs5610-09", "2026-12-14")!;
+    assert.match(row.topic, /closed Sun, Dec 13/);
+    assert.equal(row.deadlines.length, 0);
+  });
+
+  it("keeps stale final-week copy and private details off the syllabus", () => {
+    const copy = [
+      ...deadlines.map((d) => d.label),
+      deadlinesNote,
+    ].join("\n");
+    assert.doesNotMatch(copy, /X2 due/);
+    assert.doesNotMatch(copy, /Dec(ember)? 20/);
+    assert.doesNotMatch(copy, /extra time|accommodation|passcode|meeting id/i);
   });
 });
