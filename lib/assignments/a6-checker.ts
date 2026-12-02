@@ -81,7 +81,7 @@ export const A6_CHECKER: AssignmentChecker = {
     vercelCriterionId: "a6-delivery-vercel",
     previewBranch: "a6",
     previewHostMessage:
-      "Submit the Vercel address made for your a6 branch, for example https://webdev-client-git-a6-yourname.vercel.app: the part before .vercel.app must include -git-a6 (Vercel may cut a long address right after it). Find it in Vercel under Deployments, on the deployment for the a6 branch. Staff can override this at grading.",
+      "Submit the Vercel address made for your ch6 branch, for example https://webdev-client-git-ch6-yourname.vercel.app. Any branch name works (ch6, a6, …) as long as it is a branch preview: the part before .vercel.app contains -git-. Find it in Vercel under Deployments, on the deployment for the ch6 branch. Staff can override this at grading.",
     labsNav: {
       criterionId: "a6-delivery-labs-nav",
       groupId: "delivery",
@@ -104,13 +104,13 @@ export const A6_CHECKER: AssignmentChecker = {
     branch: {
       criterionId: "a6-delivery-branch",
       groupId: "delivery",
-      label: "a6 GitHub branch",
-      branch: "a6",
+      label: "ch6 GitHub branch",
+      branch: "ch6",
       missingMessage:
-        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the a6 branch URL …/tree/a6 is fine too).",
+        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the ch6 branch URL …/tree/ch6 is fine too).",
       notFoundMessage:
         "GitHub returned HTTP 404 for that URL. Make sure the repository is public and the URL points to it (for example https://github.com/you/webdev-client).",
-      passMessage: "GitHub /tree/a6 loaded (HTTP 200).",
+      passMessage: "GitHub /tree/ch6 loaded (HTTP 200).",
       repoPassMessage: "Your GitHub repository URL loaded (HTTP 200).",
     },
   },

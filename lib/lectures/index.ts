@@ -124,6 +124,7 @@ export { ATLAS_NODE_SLIDES } from "./decks/atlas-node";
 export { ATLAS_SESSIONS_SLIDES } from "./decks/atlas-sessions";
 export { KAMBAZ_COURSES_DB_SLIDES } from "./decks/kambaz-courses-db";
 export { KAMBAZ_MODULES_DB_SLIDES } from "./decks/kambaz-modules-db";
+export { KAMBAZ_MODULES_EMBEDDED_DB_SLIDES } from "./decks/kambaz-modules-embedded-db";
 export { KAMBAZ_ENROLLMENTS_DB_SLIDES } from "./decks/kambaz-enrollments-db";
 export { YOUTUBE_API_SLIDES } from "./decks/youtube-api";
 export { YOUTUBE_SEARCH_SLIDES } from "./decks/youtube-search";

@@ -56,15 +56,15 @@ export const ASSIGNMENT_STUDENT_COPY = {
   githubFormat:
     "Enter a public GitHub repository URL such as https://github.com/yourname/webdev-client.",
   a2GithubRequired:
-    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the a2 branch URL works too).",
+    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the ch2 branch URL works too).",
   a3GithubRequired:
-    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the a3 branch URL works too).",
+    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the ch3 branch URL works too).",
   a4GithubRequired:
-    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the a4 branch URL works too).",
+    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the ch4 branch URL works too).",
   a5GithubRequired:
-    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the a5 branch URL works too).",
+    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the ch5 branch URL works too).",
   a6GithubRequired:
-    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the a6 branch URL works too).",
+    "Enter the GitHub URL of your repository, such as https://github.com/yourname/webdev-client (the ch6 branch URL works too).",
   a2GithubBranchUrl:
     "Enter an https GitHub URL for your repository, such as https://github.com/yourname/webdev-client.",
   githubRetry: "GitHub didn't respond, try again",
@@ -88,7 +88,7 @@ export const ASSIGNMENT_STUDENT_COPY = {
   vercelUnreachable:
     "Could not open your Vercel URL. Open that same URL in a private/incognito window. If the browser cannot load the page, Run checks cannot either — submit a public https://….vercel.app URL and turn off Deployment Protection.",
   vercelNotFound:
-    "Your Vercel URL returned HTTP 404 (this page cannot be loaded). Open it in a private window and submit a URL that actually opens: for A1 the production https://….vercel.app URL, and for A2 and later the Vercel preview URL of your assignment branch (a2, a3, …). Not a deleted deployment or a path that 404s.",
+    "Your Vercel URL returned HTTP 404 (this page cannot be loaded). Open it in a private window and submit a URL that actually opens: for A1 the production https://….vercel.app URL, and for A2 and later the Vercel preview URL of your assignment branch (ch2, ch3, …). Not a deleted deployment or a path that 404s.",
   vercelHttpError:
     "Your Vercel URL did not load. Open that same URL in a private/incognito window. If the browser cannot load the page, Run checks cannot either.",
   labsOk: "Found the Labs navigation (links to your lab pages).",

@@ -211,7 +211,7 @@ describe("lecture catalog", () => {
     assert.equal(CHAPTER_3_SLUGS.length, 23);
     assert.equal(CHAPTER_4_SLUGS.length, 18);
     assert.equal(CHAPTER_5_SLUGS.length, 13);
-    assert.equal(CHAPTER_6_SLUGS.length, 10);
+    assert.equal(CHAPTER_6_SLUGS.length, 11);
     assert.equal(PROJECT_SLUGS.length, 9);
     assert.ok(!PROJECT_SLUGS.some((slug) => slug.startsWith("napster")));
   });
@@ -694,6 +694,7 @@ describe("lecture catalog", () => {
       [
         "kambaz-courses-db",
         "kambaz-modules-db",
+        "kambaz-modules-embedded-db",
         "kambaz-enrollments-db",
       ],
     );
@@ -1189,6 +1190,7 @@ describe("lecture catalog", () => {
       [
         "kambaz-courses-db",
         "kambaz-modules-db",
+        "kambaz-modules-embedded-db",
         "kambaz-enrollments-db",
       ],
     );
@@ -1257,6 +1259,12 @@ describe("lecture catalog", () => {
     const afterLocal = adjacentLectureSlugs("local-mongo");
     assert.equal(afterLocal.next?.slug, "mongoose");
     assert.equal(afterLocal.prev?.slug, "deploy-api");
+    const fkModules = adjacentLectureSlugs("kambaz-modules-db");
+    assert.equal(fkModules.prev?.slug, "kambaz-courses-db");
+    assert.equal(fkModules.next?.slug, "kambaz-enrollments-db");
+    const embeddedModules = adjacentLectureSlugs("kambaz-modules-embedded-db");
+    assert.equal(embeddedModules.prev?.slug, "kambaz-courses-db");
+    assert.equal(embeddedModules.next?.slug, "kambaz-enrollments-db");
     const last = adjacentLectureSlugs("kambaz-enrollments-db");
     assert.equal(last.next?.slug, "atlas");
     assert.equal(last.prev?.slug, "kambaz-modules-db");
@@ -1375,8 +1383,9 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-compass"], 9);
     assert.equal(counts["atlas-node"], 10);
     assert.equal(counts["atlas-sessions"], 11);
-    assert.equal(counts["kambaz-courses-db"], 44);
+    assert.equal(counts["kambaz-courses-db"], 45);
     assert.equal(counts["kambaz-modules-db"], 39);
+    assert.equal(counts["kambaz-modules-embedded-db"], 50);
     assert.equal(counts["kambaz-enrollments-db"], 69);
     assert.equal(counts["youtube-api"], 9);
     assert.equal(counts["youtube-search"], 11);
@@ -3878,6 +3887,19 @@ describe("lecture decks", () => {
         "update-path": "modules-update",
         "update-result": "modules-update-result",
       },
+      "kambaz-modules-embedded-db": {
+        purpose: "modules-shapes",
+        "modules-picture": "emb-modules-stack",
+        "lean-why": "courses-read-all",
+        "read-path": "emb-modules-read",
+        "create-path": "emb-modules-create",
+        "create-result": "modules-create-result",
+        "delete-path": "emb-modules-delete",
+        "delete-result": "modules-delete-result",
+        "update-path": "emb-modules-update",
+        "update-result": "modules-update-result",
+        "delete-course": "courses-delete",
+      },
       "kambaz-enrollments-db": {
         purpose: "enrollments-mn",
         "enroll-picture": "enroll-stack",
@@ -4881,6 +4903,7 @@ describe("restored chapter 6 closing slides", () => {
     "atlas-sessions",
     "kambaz-courses-db",
     "kambaz-modules-db",
+    "kambaz-modules-embedded-db",
     "kambaz-enrollments-db",
   ] as const;
 

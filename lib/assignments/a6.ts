@@ -17,13 +17,13 @@ export const A6_RUBRIC: AssignmentRubric = {
       id: "delivery",
       title: "Delivery",
       intro:
-        "Push an a6 branch in both repositories (webdev-client and webdev-server), deploy the client to Vercel and a new server to Render (or Heroku), and submit the client’s a6 Vercel URL. Do not overwrite the previous assignment’s API URL.",
+        "Push a ch6 branch in both repositories (webdev-client and webdev-server), deploy the client to Vercel and a new server to Render (or Heroku), and submit the client’s branch preview Vercel URL. Do not overwrite the previous assignment’s API URL.",
       criteria: [
         {
           id: "a6-delivery-branch",
-          label: "a6 GitHub branch",
+          label: "ch6 GitHub branch",
           description:
-            "Create, commit, and push a branch named a6 on the same webdev-client repository. Submit your repository’s GitHub URL (the repository root or the …/tree/a6 branch URL both work). The URL must load.",
+            "Create, commit, and push a branch named ch6 on the same webdev-client repository. Submit your repository’s GitHub URL (the repository root or the …/tree/ch6 branch URL both work). The URL must load.",
           points: 3,
           bookHref: "/book/ch6#sec-6-5",
           bookLabel: "§6.5",
@@ -32,7 +32,7 @@ export const A6_RUBRIC: AssignmentRubric = {
           id: "a6-delivery-vercel",
           label: "Vercel branch deployment",
           description:
-            "Submit the Vercel address made for your a6 branch (§6.5). It looks like https://webdev-client-git-a6-yourname.vercel.app — the part before .vercel.app includes -git-a6. Deployment Protection must be off so anyone can open it.",
+            "Submit the Vercel address made for your ch6 branch (§6.5). It looks like https://webdev-client-git-ch6-yourname.vercel.app — the part before .vercel.app contains -git- and your branch name (any branch name works). Deployment Protection must be off so anyone can open it.",
           points: 3,
           bookHref: "/book/ch6#sec-6-5",
           bookLabel: "§6.5",

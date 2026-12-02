@@ -105,6 +105,7 @@ export const CHAPTER_6_SLUGS = [
   "mongo-apis",
   "kambaz-courses-db",
   "kambaz-modules-db",
+  "kambaz-modules-embedded-db",
   "kambaz-enrollments-db",
   "atlas",
   "atlas-compass",
@@ -453,6 +454,10 @@ export type LectureTopicId = (typeof LECTURE_TOPICS)[number]["topicId"];
 /** Slide headings stay on one line — keep titles at or under this length. */
 export const LECTURE_TITLE_MAX_CHARS = 42;
 
+/** One-line banner on Chapter 6 slides whose code already shipped in Chapter 5. */
+export const CHAPTER_5_CARRYOVER_NOTE =
+  "Carried over from Chapter 5. No need to rebuild this in class.";
+
 /** Hub/nav label — book chapters stay `Chapter N`; chapter 7 is Project. */
 export function lectureChapterLabel(chapter: number): string {
   return chapter > 6 ? "Project" : `Chapter ${chapter}`;
@@ -759,6 +764,11 @@ export const LECTURE_DIAGRAM_IDS = [
   "modules-create-result",
   "modules-delete-result",
   "modules-update-result",
+  "emb-modules-stack",
+  "emb-modules-read",
+  "emb-modules-create",
+  "emb-modules-delete",
+  "emb-modules-update",
   "enroll-stack",
   "enroll-read",
   "enroll-people",
@@ -847,6 +857,8 @@ export type LectureSlide = {
   imageAlt?: string;
   /** Caption under a book target screenshot (`imageSrc`). */
   imageCaption?: string;
+  /** One-line note under the title, e.g. a Chapter 5 carryover. Not a bullet. */
+  carryoverNote?: string;
   /** Single snippet. Prefer this (or `codeBlocks`) over putting source in `bullets`. */
   code?: string;
   /** Highlight hint for `code`. Defaults to `tsx` in the shell. */
@@ -879,7 +891,12 @@ export type LectureSlide = {
   cover?: LectureCover;
   /** Server routes to try, e.g. `http://localhost:4000/hello`. Open in a new tab. */
   links?: string[];
+  /** Branch buttons that continue into another deck in the same tab. */
+  paths?: LecturePath[];
 };
+
+/** One branch on a fork slide: a button label and the deck it opens. */
+export type LecturePath = { label: string; slug: string };
 
 /**
  * Thumbnail-style cover (G2 video thumbs: solid topic color, one white icon

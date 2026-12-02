@@ -1,5 +1,5 @@
 import { COVER_KAMBAZ } from "../cover-colors";
-import type { LectureSlide } from "../types";
+import { CHAPTER_5_CARRYOVER_NOTE, type LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
   return {
@@ -191,7 +191,8 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`,
   },
   {
     id: "find-client",
-    title: "Fetching Modules for a Course",
+    title: "Fetching Modules for a Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const findModulesForCourse = async (courseId: string) => {
   const { data } = await axios.get(\`\${COURSES_API}/\${courseId}/modules\`);
@@ -204,7 +205,8 @@ app.get("/api/courses/:courseId/modules", findModulesForCourse);`,
   },
   {
     id: "find-ui",
-    title: "Modules Page Loads the Course",
+    title: "Modules Page Loads the Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const setModules = useModulesStore((state) => state.setModules);
 ...
@@ -274,7 +276,8 @@ app.post("/api/courses/:courseId/modules", createModuleForCourse);`,
   },
   {
     id: "create-client",
-    title: "Creating a Module from the Client",
+    title: "Create Module from Client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const createModuleForCourse = async (
   courseId: string,
@@ -293,7 +296,8 @@ app.post("/api/courses/:courseId/modules", createModuleForCourse);`,
   },
   {
     id: "create-ui",
-    title: "Add Appends the New Module",
+    title: "Add Appends the New Module (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const addModule = useModulesStore((state) => state.addModule);
 ...
@@ -358,7 +362,8 @@ app.delete("/api/modules/:moduleId", deleteModule);`,
   },
   {
     id: "delete-client",
-    title: "Deleting a Module from the Client",
+    title: "Delete Module from Client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "Delete and update call `/api/modules/:moduleId`",
@@ -375,7 +380,8 @@ export const deleteModule = async (moduleId: string) => {
   },
   {
     id: "delete-ui",
-    title: "Remove Drops the Module",
+    title: "Remove Drops the Module (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const deleteModule = useModulesStore((state) => state.deleteModule);
 ...
@@ -444,7 +450,8 @@ app.put("/api/modules/:moduleId", updateModule);`,
   },
   {
     id: "update-client",
-    title: "Updating a Module from the Client",
+    title: "Update Module from Client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const updateModule = async (
   module: { _id: string },
@@ -462,7 +469,8 @@ app.put("/api/modules/:moduleId", updateModule);`,
   },
   {
     id: "update-ui",
-    title: "Save Writes the Module",
+    title: "Save Writes the Module (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const updateModule = useModulesStore((state) => state.updateModule);
 ...

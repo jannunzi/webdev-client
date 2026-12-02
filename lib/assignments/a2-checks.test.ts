@@ -270,7 +270,7 @@ describe("runA2Checks", () => {
       },
     });
     assert.equal(graded.by.get("a2-delivery-vercel")?.passed, false);
-    assert.match(graded.by.get("a2-delivery-vercel")?.message ?? "", /-git-a2/);
+    assert.match(graded.by.get("a2-delivery-vercel")?.message ?? "", /-git-/);
     assert.match(graded.by.get("a2-delivery-vercel")?.message ?? "", /override/i);
     assert.equal(graded.by.get("a2-lab-page")?.passed, true);
     assert.equal(graded.points, 80);

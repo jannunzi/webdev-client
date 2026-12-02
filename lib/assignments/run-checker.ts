@@ -40,7 +40,7 @@ import { ASSIGNMENT_STUDENT_COPY, routeCaseWarning } from "./student-copy";
 import {
   a2GithubSchemeMessage,
   githubUrlBranch,
-  isVercelBranchPreviewHost,
+  isAnyVercelBranchPreviewHost,
   looksLikeDeployUrl,
   parseGithubRepoUrl,
   urlOnDeployOrigin,
@@ -610,7 +610,7 @@ export async function runChecker(
   if (
     vercel.ok &&
     delivery.previewBranch &&
-    !isVercelBranchPreviewHost(siteHost, delivery.previewBranch)
+    !isAnyVercelBranchPreviewHost(siteHost)
   ) {
     results.push(
       check(
@@ -618,7 +618,7 @@ export async function runChecker(
         "Vercel branch deployment",
         false,
         delivery.previewHostMessage ||
-          `Submit the ${delivery.previewBranch} branch preview URL on .vercel.app. Staff can override this at grading.`,
+          "Submit a branch preview URL on .vercel.app (any branch name). Staff can override this at grading.",
         { criterionId: delivery.vercelCriterionId, groupId: "delivery" },
       ),
     );

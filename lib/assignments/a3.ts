@@ -14,13 +14,13 @@ export const A3_RUBRIC: AssignmentRubric = {
       id: "delivery",
       title: "Delivery",
       intro:
-        "Push an a3 branch on the same webdev-client repo and submit that branch’s Vercel URL. Run npm run build before you push.",
+        "Push a ch3 branch on the same webdev-client repo and submit that branch’s Vercel URL. Run npm run build before you push.",
       criteria: [
         {
           id: "a3-delivery-branch",
-          label: "a3 GitHub branch",
+          label: "GitHub repository",
           description:
-            "Create, commit, and push a branch named a3 on the same public repository. Submit your repository’s GitHub URL (the repository root or the …/tree/a3 branch URL both work). The URL must load.",
+            "Create, commit, and push a branch named ch3 on the same public repository. Submit your repository’s GitHub URL (the repository root or the …/tree/ch3 branch URL both work). The URL must load.",
           points: 3,
           bookHref: "/book/ch3#sec-3-11",
           bookLabel: "§3.11",
@@ -29,7 +29,7 @@ export const A3_RUBRIC: AssignmentRubric = {
           id: "a3-delivery-vercel",
           label: "Vercel branch deployment",
           description:
-            "Submit the Vercel address made for your a3 branch (§3.11: each push to a3 gets its own address that contains the branch name). It looks like https://webdev-client-git-a3-yourname.vercel.app — the part before .vercel.app includes -git-a3. Deployment Protection must be off so anyone can open it.",
+            "Submit the Vercel address made for your ch3 branch (§3.11: each push to ch3 gets its own address that contains the branch name). It looks like https://webdev-client-git-ch3-yourname.vercel.app — the part before .vercel.app contains -git- and your branch name (any branch name works). Deployment Protection must be off so anyone can open it.",
           points: 3,
           bookHref: "/book/ch3#sec-3-11",
           bookLabel: "§3.11",

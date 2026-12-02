@@ -208,7 +208,7 @@ export const A2_CHECKER: AssignmentChecker = {
     vercelCriterionId: "a2-delivery-vercel",
     previewBranch: "a2",
     previewHostMessage:
-      "Submit the a2 branch preview on Vercel. The first hostname label must include -git-a2- or end in -git-a2 (Vercel cuts labels after 63 characters), and the host must end in .vercel.app. Staff can override this at grading.",
+      "Submit a branch preview on Vercel, for example https://webdev-client-git-ch2-yourname.vercel.app. Any branch name works (ch2, a2, …): the first hostname label must contain -git-, and the host must end in .vercel.app. Staff can override this at grading.",
     labsContent: {
       label: "Deployment shows your Labs",
       passMessage: "The deployment shows your own Labs pages.",
@@ -240,13 +240,13 @@ export const A2_CHECKER: AssignmentChecker = {
     branch: {
       criterionId: "a2-delivery-branch",
       groupId: "delivery",
-      label: "a2 GitHub branch",
+      label: "GitHub repository",
       branch: "a2",
       missingMessage:
-        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the a2 branch URL …/tree/a2 is fine too).",
+        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the ch2 branch URL …/tree/ch2 is fine too).",
       notFoundMessage:
         "GitHub returned HTTP 404 for that URL. Make sure the repository is public and the URL points to it (for example https://github.com/you/webdev-client).",
-      passMessage: "GitHub /tree/a2 loaded (HTTP 200).",
+      passMessage: "GitHub /tree/ch2 loaded (HTTP 200).",
       repoPassMessage: "Your GitHub repository URL loaded (HTTP 200).",
     },
   },

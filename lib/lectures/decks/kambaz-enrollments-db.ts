@@ -1,5 +1,5 @@
 import { COVER_KAMBAZ } from "../cover-colors";
-import type { LectureSlide } from "../types";
+import { CHAPTER_5_CARRYOVER_NOTE, type LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
   return {
@@ -184,7 +184,8 @@ app.get("/api/users/:userId/courses", findCoursesForEnrolledUser);`,
   },
   {
     id: "read-client",
-    title: "Client asks for my courses",
+    title: "Client asks for my courses (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const findMyCourses = async () => {
   const { data } = await axiosWithCredentials.get(
@@ -199,7 +200,8 @@ app.get("/api/users/:userId/courses", findCoursesForEnrolledUser);`,
   },
   {
     id: "read-ui",
-    title: "Dashboard loads my courses",
+    title: "Dashboard loads my courses (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const setCourses = useCoursesStore((state) => state.setCourses);
 ...
@@ -267,7 +269,8 @@ return { findCoursesForUser, unenrollAllUsersFromCourse };`,
   },
   {
     id: "delete-client",
-    title: "Client still deletes the course",
+    title: "Client still deletes course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const deleteCourse = async (courseId: string) => {
   const { data } = await axios.delete(\`\${COURSES_API}/\${courseId}\`);
@@ -280,7 +283,8 @@ return { findCoursesForUser, unenrollAllUsersFromCourse };`,
   },
   {
     id: "delete-ui",
-    title: "Delete still drops the card",
+    title: "Delete still drops the card (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const deleteCourse = useCoursesStore((state) => state.deleteCourse);
 ...
@@ -393,7 +397,8 @@ app.post("/api/users/:uid/courses/:cid", enrollUserInCourse);`,
   },
   {
     id: "fetch-all",
-    title: "Fetching every course",
+    title: "Fetching every course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`axios.get` sends `GET /api/courses`",
@@ -408,7 +413,8 @@ app.post("/api/users/:uid/courses/:cid", enrollUserInCourse);`,
   },
   {
     id: "dash-imports",
-    title: "Dashboard imports the client",
+    title: "Dashboard imports the client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`import * as client` loads the course client functions",
@@ -504,7 +510,8 @@ import * as client from "../courses/client";
   },
   {
     id: "dash-add",
-    title: "Add calls the create handler",
+    title: "Add calls the create handler (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`onClick` calls `onAddCourse`",
@@ -529,7 +536,8 @@ import * as client from "../courses/client";
   },
   {
     id: "dash-update",
-    title: "Update calls the save handler",
+    title: "Update calls the save handler (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`onClick` calls `onUpdateCourse`",
@@ -550,7 +558,8 @@ import * as client from "../courses/client";
   },
   {
     id: "dash-fields",
-    title: "Course name and description",
+    title: "Course name and description (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`setCourse` stores the name and the description",
@@ -576,7 +585,8 @@ import * as client from "../courses/client";
   },
   {
     id: "dash-list",
-    title: "Published course count",
+    title: "Published course count (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`courses.length` counts the courses in the cache",
@@ -790,7 +800,8 @@ import type { Course } from "../store/coursesStore";
   },
   {
     id: "card-frame",
-    title: "Card link and image",
+    title: "Card link and image (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`Link` opens this course's home screen",
@@ -817,7 +828,8 @@ import type { Course } from "../store/coursesStore";
   },
   {
     id: "card-text",
-    title: "Card title and description",
+    title: "Card title and description (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "The heading shows `course.name`",
@@ -842,7 +854,8 @@ import type { Course } from "../store/coursesStore";
   },
   {
     id: "card-go",
-    title: "Go button",
+    title: "Go button (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "Go sits inside the `Link`, so it opens the course",
@@ -862,7 +875,8 @@ import type { Course } from "../store/coursesStore";
   },
   {
     id: "card-edit",
-    title: "Edit button",
+    title: "Edit button (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`preventDefault` keeps the click off the course link",
@@ -889,7 +903,8 @@ import type { Course } from "../store/coursesStore";
   },
   {
     id: "card-delete",
-    title: "Delete button",
+    title: "Delete button (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       "`onDelete` calls `onDeleteCourse` for this course",

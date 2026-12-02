@@ -689,6 +689,11 @@ export default function LectureDeckShell({
           <SlideText text={slide.title} bare />
         </h2>
       )}
+      {slide.carryoverNote ? (
+        <p className="lecture-slide-carryover">
+          <SlideText text={slide.carryoverNote} density={density} />
+        </p>
+      ) : null}
       {editMode && onSlideChange ? (
         <SlideBlockEditor
           slide={slide}
@@ -714,6 +719,19 @@ export default function LectureDeckShell({
             >
               {databaseDownloads([href]) ? href.slice(href.lastIndexOf("/") + 1) : href}
             </a>
+          ))}
+        </p>
+      ) : null}
+      {slide.paths?.length ? (
+        <p className="lecture-slide-paths">
+          {slide.paths.map((path) => (
+            <Link
+              key={path.slug}
+              href={toPublicCourseHref(`/2026/fall/webdev/slides/${path.slug}`)}
+              className="lecture-slide-path"
+            >
+              {path.label} →
+            </Link>
           ))}
         </p>
       ) : null}

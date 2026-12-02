@@ -708,6 +708,93 @@ const STACKS: Record<
       { name: "MongoDB", lines: ["model.create"], tone: "red" },
     ],
   },
+  "emb-modules-stack": {
+    title: "Embedded modules from the page to MongoDB",
+    boxWidth: 440,
+    large: true,
+    boxes: [
+      { name: "Modules.tsx", lines: ["store"], tone: "blue" },
+      {
+        name: "client.ts",
+        lines: [
+          "findModulesForCourse()",
+          "createModuleForCourse()",
+          "updateModule()",
+          "deleteModule()",
+        ],
+        tone: "blue",
+      },
+      {
+        name: "ModuleRoutes.ts",
+        lines: [
+          "GET /api/courses/:cid/modules",
+          "POST /api/courses/:cid/modules",
+          "PUT /api/courses/:cid/modules/:mid",
+          "DELETE /api/courses/:cid/modules/:mid",
+        ],
+        tone: "yellow",
+      },
+      {
+        name: "ModuleDAO.ts",
+        lines: [
+          "findModulesForCourse()",
+          "createModule()",
+          "updateModule()",
+          "deleteModule()",
+        ],
+        tone: "yellow",
+      },
+      { name: "MongoDB", lines: ["courses", "course.modules"], tone: "red" },
+    ],
+  },
+  "emb-modules-read": {
+    title: "GET /api/courses/:courseId/modules",
+    boxWidth: 250,
+    large: true,
+    boxes: [
+      { name: "Modules.tsx", lines: ["setModules"], tone: "blue" },
+      { name: "client.ts", lines: ["findModulesForCourse()"], tone: "blue" },
+      { name: "ModuleRoutes.ts", lines: ["GET /api/courses/:courseId/modules"], tone: "yellow" },
+      { name: "ModuleDAO.ts", lines: ["findModulesForCourse()"], tone: "yellow" },
+      { name: "MongoDB", lines: ["course.modules"], tone: "red" },
+    ],
+  },
+  "emb-modules-create": {
+    title: "POST /api/courses/:courseId/modules",
+    boxWidth: 250,
+    large: true,
+    boxes: [
+      { name: "Modules.tsx", lines: ["addModule"], tone: "blue" },
+      { name: "client.ts", lines: ["createModuleForCourse()"], tone: "blue" },
+      { name: "ModuleRoutes.ts", lines: ["POST /api/courses/:courseId/modules"], tone: "yellow" },
+      { name: "ModuleDAO.ts", lines: ["createModule()"], tone: "yellow" },
+      { name: "MongoDB", lines: ["$push"], tone: "red" },
+    ],
+  },
+  "emb-modules-delete": {
+    title: "DELETE /api/courses/:cid/modules/:mid",
+    boxWidth: 260,
+    large: true,
+    boxes: [
+      { name: "Modules.tsx", lines: ["deleteModule"], tone: "blue" },
+      { name: "client.ts", lines: ["deleteModule()"], tone: "blue" },
+      { name: "ModuleRoutes.ts", lines: ["DELETE /api/courses/:cid/modules/:mid"], tone: "yellow" },
+      { name: "ModuleDAO.ts", lines: ["deleteModule()"], tone: "yellow" },
+      { name: "MongoDB", lines: ["$pull"], tone: "red" },
+    ],
+  },
+  "emb-modules-update": {
+    title: "PUT /api/courses/:cid/modules/:mid",
+    boxWidth: 260,
+    large: true,
+    boxes: [
+      { name: "Modules.tsx", lines: ["updateModule"], tone: "blue" },
+      { name: "client.ts", lines: ["updateModule()"], tone: "blue" },
+      { name: "ModuleRoutes.ts", lines: ["PUT /api/courses/:cid/modules/:mid"], tone: "yellow" },
+      { name: "ModuleDAO.ts", lines: ["updateModule()"], tone: "yellow" },
+      { name: "MongoDB", lines: ["modules.id() + save()"], tone: "red" },
+    ],
+  },
   "enroll-stack": {
     title: "Enrollments from People to MongoDB",
     boxWidth: 440,

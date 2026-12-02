@@ -11,6 +11,7 @@ import {
   type LectureSlideDensity,
   type SlideKind,
   type LectureCover,
+  type LecturePath,
 } from "./types";
 import {
   isSlideComponentId,
@@ -75,6 +76,7 @@ export type BlockSlide = {
   kind?: SlideKind;
   blocks: SlideBlock[];
   interactiveHint?: string;
+  carryoverNote?: string;
   diagram?: LectureDiagramId;
   diagramFocus?: LectureDiagramFocus;
   imageSrc?: string;
@@ -90,6 +92,7 @@ export type BlockSlide = {
   cover?: LectureCover;
   /** Clickable route URLs (open in a new tab). */
   links?: string[];
+  paths?: LecturePath[];
 };
 
 export type AuthoredSlide = LectureSlide | BlockSlide;
@@ -155,6 +158,7 @@ export function createBlockSlide(
     kind: partial?.kind ?? "content",
     blocks: partial?.blocks ?? [createBulletsBlock()],
     interactiveHint: partial?.interactiveHint,
+    carryoverNote: partial?.carryoverNote,
     diagram: partial?.diagram,
     imageSrc: partial?.imageSrc,
     imageAlt: partial?.imageAlt,
@@ -204,11 +208,13 @@ export function authoredSlideTextParts(slide: AuthoredSlide): string[] {
       if (block.type === "code") parts.push(block.code);
     }
     if (slide.interactiveHint) parts.push(slide.interactiveHint);
+    if (slide.carryoverNote) parts.push(slide.carryoverNote);
     return parts;
   }
   return [
     ...(slide.bullets ?? []),
     slide.interactiveHint ?? "",
+    slide.carryoverNote ?? "",
     ...lectureSlideCodeBlocks(slide).map((block) => block.code),
   ];
 }
@@ -346,6 +352,7 @@ export function toBlockSlide(slide: AuthoredSlide): BlockSlide {
     interactiveHint: isEditableMark(slide.interactiveHint)
       ? slide.interactiveHint.text
       : slide.interactiveHint,
+    ...(slide.carryoverNote ? { carryoverNote: slide.carryoverNote } : {}),
     ...(hintLoc ? { hintLoc } : {}),
     diagram: slide.diagram,
     ...(slide.diagramFocus ? { diagramFocus: slide.diagramFocus } : {}),
@@ -359,6 +366,7 @@ export function toBlockSlide(slide: AuthoredSlide): BlockSlide {
     layout: slide.layout,
     ...(slide.cover ? { cover: slide.cover } : {}),
     ...(slide.links?.length ? { links: slide.links } : {}),
+    ...(slide.paths?.length ? { paths: slide.paths } : {}),
   };
 }
 

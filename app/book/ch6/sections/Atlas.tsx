@@ -156,18 +156,18 @@ export default function Atlas() {
           </p>
           <p>
             Commit and push your code to a branch called{" "}
-            <code>a6</code>{" "}and deploy the server application to a{" "}
+            <code>ch6</code>{" "}and deploy the server application to a{" "}
             <strong>new</strong>{" "}remote service running on Render,
             Heroku, or AWS. Make sure not to deploy to the server for
             prior chapters since TAs might still be grading it. Do not
-            overwrite the Chapter 5 <code>a5</code>{" "}Render URL. In
+            overwrite the Chapter 5 <code>ch5</code>{" "}Render URL. In
             the new remote server, configure an environment variable
             called <code>DATABASE_CONNECTION_STRING</code>{" "}with the
             URL value above. For instance, in the Render dashboard
             click on Environment, type{" "}
             <code>DATABASE_CONNECTION_STRING</code>{" "}in the Key field
             and the URL in the Value field. Commit and deploy the
-            React application to a new <code>a6</code>{" "}branch on{" "}
+            React application to a new <code>ch6</code>{" "}branch on{" "}
             <OfficialLink href="https://vercel.com/">
               Vercel
             </OfficialLink>
@@ -213,11 +213,11 @@ SERVER_ENV=production
 SESSION_SECRET=a long random phrase`}</CodeBlock>
         <p>
           <code>CLIENT_URL</code>{" "}must be the Vercel origin of the{" "}
-          <code>a6</code>{" "}deployment so CORS and the session cookie{" "}
+          <code>ch6</code>{" "}deployment so CORS and the session cookie{" "}
           <code>sameSite</code>{" "}settings you configured in Chapter
           5 accept the browser. <code>SERVER_ENV=production</code>{" "}
           is what turns on secure cookies. After Render finishes the
-          manual deploy, open the Vercel <code>a6</code>{" "}URL, sign
+          manual deploy, open the Vercel <code>ch6</code>{" "}URL, sign
           in, and confirm Dashboard lists courses from Atlas. If Sign
           in fails with a network error, check that{" "}
           <code>NEXT_PUBLIC_HTTP_SERVER</code>{" "}on Vercel matches the

@@ -38,7 +38,7 @@ export default function Programming() {
           Render
         </OfficialLink>{" "}
         deployment at that remote URI. Do all your work in a new
-        GitHub branch called <code>a6</code>{" "}in both the React and
+        GitHub branch called <code>ch6</code>{" "}in both the React and
         Node.js projects — <code>webdev-client</code>{" "}and the sibling{" "}
         <code>webdev-server</code>.
       </p>

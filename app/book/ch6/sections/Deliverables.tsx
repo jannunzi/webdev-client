@@ -14,7 +14,7 @@ export default function Deliverables() {
         exercises, Mongoose schemas, models, DAOs, React components,
         and that they behave as described. For both the React and Node
         repositories, all your work should be done in a branch called{" "}
-        <code>a6</code>. When done, add, commit, and push both
+        <code>ch6</code>. When done, add, commit, and push both
         branches to their respective GitHub repositories. Deploy the
         new branches to{" "}
         <OfficialLink href="https://vercel.com/">
@@ -30,28 +30,28 @@ export default function Deliverables() {
         Web service so that you do not trample the previous assignment
         while the TAs are still grading. Do not overwrite the{" "}
         <ChapterLink to={5} />{" "}
-        <code>a5</code>{" "}API URL. The Node server application running
+        <code>ch5</code>{" "}API URL. The Node server application running
         on Render will need to be configured to interact with the{" "}
-        <code>a6</code>{" "}Vercel branch deployment and with the Atlas
+        <code>ch6</code>{" "}Vercel branch deployment and with the Atlas
         cluster from <SectionLink to="6.3" />. All the exercises
         should work remotely just as well as locally. The Kambaz
         Dashboard should display the courses and modules from the
         database. As the deliverable, submit the URL of the{" "}
-        <code>a6</code>{" "}branch deployment of your React application
+        <code>ch6</code>{" "}branch deployment of your React application
         running on Vercel. Hand it in on <HandInLink id="a6" />{" "}(not
         in Canvas).
       </p>
       <CodeBlock language="shell">{`# in webdev-client
-git checkout -b a6
+git checkout -b ch6
 git add .
-git commit -am "a6 MongoDB"
-git push -u origin a6
+git commit -am "ch6 MongoDB"
+git push -u origin ch6
 
 # in webdev-server
-git checkout -b a6
+git checkout -b ch6
 git add .
-git commit -am "a6 MongoDB"
-git push -u origin a6`}</CodeBlock>
+git commit -am "ch6 MongoDB"
+git push -u origin ch6`}</CodeBlock>
       <p>
         After both branches are on GitHub, work through this
         checklist before you submit. Graders will open the Vercel URL
@@ -92,7 +92,7 @@ git push -u origin a6`}</CodeBlock>
         </li>
         <li>
           Deploy a <strong>new</strong>{" "}Render (or Heroku) service
-          from the Node <code>a6</code>{" "}branch. On Render, set{" "}
+          from the Node <code>ch6</code>{" "}branch. On Render, set{" "}
           <code>DATABASE_CONNECTION_STRING</code>{" "}to the Atlas URI
           with <code>kambaz</code>{" "}in the path (
           <SectionLink to="6.3.1.2" />) and the session env vars from{" "}
@@ -103,12 +103,12 @@ git push -u origin a6`}</CodeBlock>
           environment variables.
         </li>
         <li>
-          Deploy the Next.js <code>a6</code>{" "}branch to Vercel. Set{" "}
+          Deploy the Next.js <code>ch6</code>{" "}branch to Vercel. Set{" "}
           <code>NEXT_PUBLIC_HTTP_SERVER</code>{" "}to the new Express
           origin with no trailing slash, then redeploy so the public
           env var is baked into the client. Disable Vercel Deployment
           Protection so graders can open the{" "}
-          <code>a6</code>{" "}preview without signing in (
+          <code>ch6</code>{" "}preview without signing in (
           <SectionLink to="1.6" />).
         </li>
         <li>
@@ -120,7 +120,7 @@ git push -u origin a6`}</CodeBlock>
         </li>
         <li>
           On <HandInLink id="a6" />{" "}(not in Canvas), submit the Vercel URL
-          for the <code>a6</code>{" "}branch deployment.
+          for the <code>ch6</code>{" "}branch deployment.
         </li>
       </ol>
       <p>
