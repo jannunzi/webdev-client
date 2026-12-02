@@ -259,8 +259,7 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-2",
-    title: "Name through activity columns (Chapter 5)",
-    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
+    title: "Name through activity columns",
     kind: "demo",
     code: `  return (
     <div id="wd-people-table" className="overflow-x-auto">
@@ -281,8 +280,7 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-3",
-    title: "One row for each user (Chapter 5)",
-    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
+    title: "One row for each user",
     kind: "demo",
     code: `          {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
