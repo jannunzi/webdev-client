@@ -298,15 +298,17 @@ describe("A6 helpers", () => {
   });
 });
 
-describe("A6 wiring (not public yet)", () => {
-  it("is registered but URL submit and the checklist stay closed", () => {
+describe("A6 wiring", () => {
+  it("is published for URL submit, with the due date still unset", () => {
     assert.equal(getChecker("a6"), A6_CHECKER);
     assert.equal(criterionCoverage("a6", "a6-kambaz-course-crud"), "auto");
     assert.equal(criterionCoverage("a6", "a6-kambaz-assignments-oyo"), "auto");
-    assert.equal(supportsUrlSubmission("a6"), false);
-    assert.equal(getAssignment("a6")?.status, "coming_soon");
-    assert.equal(getAssignment("a6")?.rubric, undefined);
+    assert.equal(supportsUrlSubmission("a6"), true);
+    assert.equal(getAssignment("a6")?.status, "ready");
+    assert.equal(getAssignment("a6")?.rubric?.assignmentId, "a6");
     assert.equal(getAssignment("a6")?.dueDate, undefined);
+    const points = getAssignment("a6")?.rubric?.groups.flatMap((group) => group.criteria).reduce((sum, row) => sum + row.points, 0);
+    assert.equal(points, 100);
   });
 
   it("verifies every rubric item at a seeded path", () => {

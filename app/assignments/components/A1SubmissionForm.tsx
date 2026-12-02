@@ -209,7 +209,9 @@ export default function A1SubmissionForm({
         </p>
       )}
       <p className="mt-0 text-neutral-800">
-        {assignmentId === "a5"
+        {assignmentId === "a6"
+          ? "Paste the Vercel address for your a6 branch — the one Vercel made when you pushed a6 (§6.5), which looks like https://webdev-client-git-a6-yourname.vercel.app — and your repository’s GitHub URL (the repository page or any branch page works). Checks open that address signed out, then Labs and Lab 6, and the server those links point to. A Mongo check may create one kambaz-a6-check- record and then delete it."
+          : assignmentId === "a5"
           ? "Paste the Vercel address for your a5 branch — the one Vercel made when you pushed a5 (§5.7), which looks like https://webdev-client-git-a5-yourname.vercel.app — and your repository’s GitHub URL (the repository page or any branch page works). Checks open that address signed out, then Labs and Lab 5, and the read-only routes on the server those Lab 5 links point to."
           : assignmentId === "a4"
           ? "Paste the Vercel address for your a4 branch — the one Vercel made when you pushed a4 (§4.12), which looks like https://webdev-client-git-a4-yourname.vercel.app — and your repository’s GitHub URL (the repository page or any branch page works). Checks open that address signed out, then Labs, Lab 4 (and two path-parameter pages), the Dashboard, the Modules screens, and Sign in and Profile."
@@ -266,7 +268,7 @@ export default function A1SubmissionForm({
               htmlFor={`${assignmentId}-github-url`}
               className="font-sans text-sm font-semibold"
             >
-              {assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5"
+              {assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5" || assignmentId === "a6"
                 ? "GitHub repository URL"
                 : "Public GitHub repository URL (optional)"}
             </label>
@@ -276,9 +278,9 @@ export default function A1SubmissionForm({
               type="url"
               inputMode="url"
               autoComplete="url"
-              required={assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5"}
+              required={assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5" || assignmentId === "a6"}
               placeholder={
-                assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5"
+                assignmentId === "a2" || assignmentId === "a3" || assignmentId === "a4" || assignmentId === "a5" || assignmentId === "a6"
                   ? `https://github.com/yourname/webdev-client/tree/${assignmentId}`
                   : "https://github.com/yourname/webdev-client"
               }

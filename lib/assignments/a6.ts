@@ -1,13 +1,9 @@
 import type { AssignmentRubric } from "./types";
 
 /**
- * Student checklist for A6 (Chapter 6: MongoDB and Mongoose). Not published:
- * catalog.ts does not register this rubric, and access.ts does not list "a6",
- * so the assignment page stays "coming soon" and URL submit stays closed.
- *
- * To turn it on later: add `a6: A6_RUBRIC` in catalog.ts and `"a6"` in
- * ASSIGNMENT_SUBMISSION_IDS (access.ts). Do not invent a due date here;
- * the syllabus keeps A6's date in Canvas.
+ * Student checklist for A6 (Chapter 6: MongoDB and Mongoose). Published for
+ * URL submit (Jose, Dec 2, 2026). The due date stays in Canvas; this file
+ * does not set one.
  *
  * The checker grades behavior. It never requires a wd-* id or a particular
  * sentence. Writes happen only after /lab6/status reports Mongo, and only

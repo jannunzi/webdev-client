@@ -68,8 +68,10 @@ export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
  *       links, or the Labs server-root link) graded on /lab6/status and on
  *       read-only collection queries. Writes run only after status reports
  *       Mongo, and only for a `kambaz-a6-check-` record that is deleted
- *       before the item returns. Registered but not public: catalog and
- *       URL submit stay unchanged until A6 is turned on.
+ *       before the item returns. A 5xx or a dropped connection during a
+ *       create, update, or delete keeps the points as a re-check and still
+ *       tries to delete the probe record. Turned on for URL submit
+ *       (Jose, Dec 2, 2026).
  */
 export const A6_CHECKER_RULES_VERSION = "a6-rules-v1";
 

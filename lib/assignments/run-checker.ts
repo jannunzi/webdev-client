@@ -15,6 +15,7 @@ import type { AssignmentChecker, AutoVerdict, FetchTextResult, RemoteReply } fro
 import type {
   AssignmentCheckProbes,
   AssignmentCheckResult,
+  HtmlFetchResult,
 } from "./check-types";
 import { crawlDeploy, submittedUrlOpens } from "./crawl";
 import {
@@ -437,7 +438,11 @@ function remoteRequester(
       ? probes.request(url, { method, json: init?.json })
       : method === "GET"
         ? probes.getHtml(url)
-        : Promise.resolve({ ok: false as const, code: "network" as const, message: "This check has no write probe." });
+        : Promise.resolve<HtmlFetchResult>({
+            ok: false,
+            code: "network",
+            message: "This check has no write probe.",
+          });
     try {
       const result = await send;
       if (result.ok) return { ok: true, status: result.status, text: result.html, missing: false };

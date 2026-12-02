@@ -7,6 +7,7 @@ import { A2_RUBRIC } from "./a2";
 import { A3_RUBRIC } from "./a3";
 import { A4_RUBRIC } from "./a4";
 import { A5_RUBRIC } from "./a5";
+import { A6_RUBRIC } from "./a6";
 import type {
   AssignmentHubItem,
   AssignmentId,
@@ -20,7 +21,7 @@ const RUBRICS: Partial<Record<AssignmentId, AssignmentRubric>> = {
   a3: A3_RUBRIC,
   a4: A4_RUBRIC,
   a5: A5_RUBRIC,
-  // A6_RUBRIC stays out until the assignment is turned on (see a6.ts).
+  a6: A6_RUBRIC,
 };
 
 export { COURSE_SITE_ORIGIN };
