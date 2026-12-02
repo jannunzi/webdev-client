@@ -36,60 +36,31 @@ export const MONGO_APIS_SLIDES: LectureSlide[] = [
     title: "Users from the Page to Mongo",
     kind: "demo",
     bullets: [
-      "The Users page asks the account client for users.",
-      "The client calls the Express routes, and each route calls the Users DAO.",
-      "The DAO reads and writes the users collection.",
+      "The account screens still call the same Express routes.",
+      "Each route calls the Users DAO, and the DAO is the only code that talks to MongoDB.",
+      "A route never imports Mongoose. Each action still needs a DAO function, a route, and an axios call.",
     ],
     diagram: "users-stack",
   },
+  sectionSlide("section-signin", "Sign In"),
 {
-    id: "purpose",
-    title: "Implementing MongoDB APIs",
+    id: "dao-signin",
+    title: "Users DAO finds by credentials",
     kind: "demo",
     bullets: [
-      "The DAO is the only code that talks to MongoDB, so a route never imports Mongoose.",
-      "The React page still sends JSON to the same sign-in URL.",
-      "Each action needs a DAO function, an Express route, and an axios call in the client.",
-    ],
-    diagram: "users-read-all",
-  },
-{
-    id: "dao-open",
-    title: "Users DAO finds users",
-    kind: "demo",
-    bullets: [
-      "`model.find()` returns every document in `users`",
-      "`findUserByUsername` returns the document with that `username`",
-      "`findUserByCredentials` matches `username` and `password`",
+      "`findUserByCredentials` returns the document whose `username` and `password` match.",
     ],
     code: `import model from "./model";
 
-const findAllUsers = () => model.find();
-const findUserByUsername = (username) =>
-  model.findOne({ username });
 const findUserByCredentials = (username, password) =>
-  model.findOne({ username, password });`,
-    codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    diagram: "users-read-all",
-    diagramFocus: "dao",
-  },
-{
-    id: "dao-create",
-    title: "Users DAO creates a user",
-    kind: "demo",
-    bullets: [
-      "`createUser` copies the user, sets `_id` with `uuidv4()`, and inserts it",
-    ],
-    code: `import { v4 as uuidv4 } from "uuid";
+  model.findOne({ username, password });
 
-const createUser = (user) => {
-  const newUser = { ...user, _id: uuidv4() };
-  return model.create(newUser);
-};`,
+export default function UsersDao() {
+  return { findUserByCredentials };
+}`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
-    diagram: "users-dao-account",
+    diagram: "users-signin",
     diagramFocus: "dao",
   },
 {
@@ -110,6 +81,29 @@ export default function UserRoutes(app) {
     diagramFocus: "routes",
   },
 {
+    id: "signin",
+    title: "Signin checks the password",
+    kind: "demo",
+    bullets: [
+      "`await` `findUserByCredentials` before the session is set",
+    ],
+    code: `  const signin = async (req, res) => {
+    const { username, password } = req.body;
+    const currentUser = await dao.findUserByCredentials(username, password);
+    if (!currentUser) {
+      res.status(401).json({ message: "Unable to login. Try again later." });
+      return;
+    }
+    req.session["currentUser"] = currentUser;
+    res.json(currentUser);
+  };
+  app.post("/api/users/signin", signin);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/routes.ts",
+    diagram: "users-signin",
+    diagramFocus: "routes",
+  },
+{
     id: "index-wire",
     title: "Register the user routes",
     kind: "demo",
@@ -123,11 +117,92 @@ UserRoutes(app);`,
     codeFile: "webdev-server/index.ts",
   },
 {
+    id: "signin-client",
+    title: "Client posts sign-in (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
+    kind: "demo",
+    bullets: [
+      "`axiosWithCredentials` sends the session cookie with the username and password.",
+    ],
+    code: `import axios from "axios";
+
+const axiosWithCredentials = axios.create({ withCredentials: true });
+const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+const USERS_API = \`\${HTTP_SERVER}/api/users\`;
+
+export const signin = async (credentials: { username: string; password: string }) => {
+  const response = await axiosWithCredentials.post(
+    \`\${USERS_API}/signin\`,
+    credentials,
+  );
+  return response.data;
+};`,
+    codeLanguage: "ts",
+    codeFile: "app/(kambaz)/account/client.ts",
+    diagram: "users-signin",
+    diagramFocus: "client",
+  },
+{
+    id: "signin-ui",
+    title: "Storing the signed-in user (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
+    kind: "demo",
+    bullets: [
+      "`setCurrentUser(user)` then navigate to Dashboard",
+    ],
+    code: `import * as client from "../client";
+
+const { setCurrentUser } = useAccountContext();
+const signin = async () => {
+  const user = await client.signin(credentials);
+  if (!user) return;
+  setCurrentUser(user);
+  router.push("/dashboard");
+};`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/signin/page.tsx",
+    diagram: "users-signin",
+    diagramFocus: "ui",
+  },
+{
+    id: "signin-live",
+    title: "Sign-in reads a user document",
+    kind: "demo",
+    bullets: [
+      "Sign in with a username and password stored in MongoDB.",
+      "Submit stores the user on the session and opens the Dashboard.",
+    ],
+    embed: "kambaz-styled-signin",
+  },
+  sectionSlide("section-signup", "Sign Up"),
+{
+    id: "dao-create",
+    title: "Users DAO creates a user",
+    kind: "demo",
+    bullets: [
+      "`createUser` copies the user, sets `_id` with `uuidv4()`, and inserts it",
+      "`findUserByUsername` returns the document with that `username`",
+    ],
+    code: `import { v4 as uuidv4 } from "uuid";
+
+const createUser = (user) => {
+  const newUser = { ...user, _id: uuidv4() };
+  return model.create(newUser);
+};
+const findUserByUsername = (username) =>
+  model.findOne({ username });
+return { findUserByCredentials, createUser, findUserByUsername };`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/dao.ts",
+    diagram: "users-dao-account",
+    diagramFocus: "dao",
+  },
+{
     id: "signup",
     title: "Signup creates the account",
     kind: "demo",
     bullets: [
-      '`findUserByUsername` rejects a name that already exists',
+      "`findUserByUsername` rejects a name that already exists",
     ],
     code: `  const signup = async (req, res) => {
     const existing = await dao.findUserByUsername(req.body.username);
@@ -138,35 +213,86 @@ UserRoutes(app);`,
     const currentUser = await dao.createUser(req.body);
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
-  };`,
+  };
+  app.post("/api/users/signup", signup);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-signup",
     diagramFocus: "routes",
   },
 {
-    id: "signin",
-    title: "Signin checks the password",
+    id: "signup-client",
+    title: "Client posts sign-up (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
-      '`await` `findUserByCredentials` before the session is set',
+      "Add signup beside signin. `USERS_API` and `axiosWithCredentials` are already declared there.",
     ],
-    code: `  const signin = async (req, res) => {
-    const { username, password } = req.body;
-    const currentUser = await dao.findUserByCredentials(username, password);
-    if (!currentUser) {
-      res.status(401).json({ message: "Unable to login. Try again later." });
-      return;
-    }
-    req.session["currentUser"] = currentUser;
-    res.json(currentUser);
-  };`,
+    code: `export const signup = async (user: { username: string; password: string }) => {
+  const response = await axiosWithCredentials.post(
+    \`\${USERS_API}/signup\`,
+    user,
+  );
+  return response.data;
+};`,
     codeLanguage: "ts",
-    codeFile: "webdev-server/Kambaz/Users/routes.ts",
-    diagram: "users-signin",
-    diagramFocus: "routes",
+    codeFile: "app/(kambaz)/account/client.ts",
+    diagram: "users-signup",
+    diagramFocus: "client",
   },
-sectionSlide("section-finding", "Finding Users"),
+{
+    id: "signup-ui",
+    title: "Storing the signed-up user (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
+    kind: "demo",
+    bullets: [
+      "Same pattern as sign in, then go to Profile",
+    ],
+    code: `const { setCurrentUser } = useAccountContext();
+const signup = async () => {
+  const current = await client.signup(user);
+  setCurrentUser(current);
+  router.push("/account/profile");
+};`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/account/signup/page.tsx",
+    diagram: "users-signup",
+    diagramFocus: "ui",
+  },
+{
+    id: "signup-live",
+    title: "Sign-up inserts a user document",
+    kind: "demo",
+    bullets: [
+      "Fill in a new username and password.",
+      "Submit inserts a user document and opens Profile.",
+    ],
+    embed: "kambaz-ch4-signup",
+  },
+  sectionSlide("section-finding", "Finding Users"),
+{
+    id: "purpose",
+    title: "Reading every user",
+    kind: "demo",
+    bullets: [
+      "`GET /api/users` returns every document in the `users` collection.",
+      "The Users page asks the account client, the client calls the route, and the route calls the DAO.",
+    ],
+    diagram: "users-read-all",
+  },
+{
+    id: "dao-open",
+    title: "Users DAO finds every user",
+    kind: "demo",
+    bullets: [
+      "`model.find()` returns every document in `users`",
+    ],
+    code: `const findAllUsers = () => model.find();`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Users/dao.ts",
+    diagram: "users-read-all",
+    diagramFocus: "dao",
+  },
 {
     id: "find-all-route",
     title: "The route sends every user",
@@ -183,19 +309,6 @@ app.get("/api/users", findAllUsers);`,
     codeFile: "webdev-server/Kambaz/Users/routes.ts",
     diagram: "users-read-all",
     diagramFocus: "routes",
-  },
-{
-    id: "client-open",
-    title: "Client names the users URL (Chapter 5)",
-    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
-    kind: "demo",
-    code: `import axios from "axios";
-
-const axiosWithCredentials = axios.create({ withCredentials: true });
-export const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
-export const USERS_API = \`\${HTTP_SERVER}/api/users\`;`,
-    codeLanguage: "ts",
-    codeFile: "app/(kambaz)/account/client.ts",
   },
 {
     id: "find-all-client",
