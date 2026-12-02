@@ -191,6 +191,8 @@ function parseBlockSlide(raw: unknown): BlockSlide | null {
     blocks,
     interactiveHint:
       typeof row.interactiveHint === "string" ? row.interactiveHint : undefined,
+    carryoverNote:
+      typeof row.carryoverNote === "string" ? row.carryoverNote : undefined,
     diagram: typeof row.diagram === "string" ? (row.diagram as BlockSlide["diagram"]) : undefined,
     imageSrc: typeof row.imageSrc === "string" ? row.imageSrc : undefined,
     imageAlt: typeof row.imageAlt === "string" ? row.imageAlt : undefined,

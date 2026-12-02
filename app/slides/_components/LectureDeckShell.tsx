@@ -689,6 +689,11 @@ export default function LectureDeckShell({
           <SlideText text={slide.title} bare />
         </h2>
       )}
+      {slide.carryoverNote ? (
+        <p className="lecture-slide-carryover">
+          <SlideText text={slide.carryoverNote} density={density} />
+        </p>
+      ) : null}
       {editMode && onSlideChange ? (
         <SlideBlockEditor
           slide={slide}

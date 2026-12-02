@@ -1,5 +1,5 @@
 import { COVER_KAMBAZ } from "../cover-colors";
-import type { LectureSlide } from "../types";
+import { CHAPTER_5_CARRYOVER_NOTE, type LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
   return {
@@ -172,7 +172,8 @@ app.get("/api/courses", findAllCourses);`,
   },
   {
     id: "read-all-client",
-    title: "Fetching Every Course",
+    title: "Fetching Every Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const fetchAllCourses = async () => {
   const { data } = await axios.get(COURSES_API);
@@ -355,7 +356,8 @@ app.post("/api/courses", createCourse);`,
   },
   {
     id: "create-ui",
-    title: "Adding the Server Course",
+    title: "Adding the Server Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const addCourse = useCoursesStore((state) => state.addCourse);
 ...
@@ -422,7 +424,8 @@ app.delete("/api/courses/:courseId", deleteCourse);`,
   },
   {
     id: "delete-client",
-    title: "Deleting a Course from the Client",
+    title: "Delete Course from Client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const deleteCourse = async (courseId: string) => {
   const { data } = await axios.delete(\`\${COURSES_API}/\${courseId}\`);
@@ -435,7 +438,8 @@ app.delete("/api/courses/:courseId", deleteCourse);`,
   },
   {
     id: "delete-ui",
-    title: "Removing the Deleted Course",
+    title: "Removing the Deleted Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const deleteCourse = useCoursesStore((state) => state.deleteCourse);
 ...
@@ -503,7 +507,8 @@ app.put("/api/courses/:courseId", updateCourse);`,
   },
   {
     id: "update-client",
-    title: "Updating a Course from the Client",
+    title: "Update Course from Client (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `export const updateCourse = async (course: { _id: string }) => {
   const { data } = await axios.put(
@@ -519,7 +524,8 @@ app.put("/api/courses/:courseId", updateCourse);`,
   },
   {
     id: "update-ui",
-    title: "Updating the Cached Course",
+    title: "Updating the Cached Course (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `const updateCourse = useCoursesStore((state) => state.updateCourse);
 ...
