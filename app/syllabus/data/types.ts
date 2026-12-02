@@ -56,6 +56,12 @@ export type Deadline = {
    * Sunday lock date.
    */
   date?: IsoDate;
+  /** Last day of a multi-day window (for example the X2 take-home window). */
+  endDate?: IsoDate;
+  /** Show the date as “Week of …” (an all-week event such as project demos). */
+  weekOf?: boolean;
+  /** Only these sections (by id) see this entry. Omitted means every section. */
+  sectionIds?: string[];
   kind: DeadlineKind;
   label: string;
 };

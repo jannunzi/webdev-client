@@ -7,8 +7,9 @@ import type { Deadline, IsoDate } from "./types";
  *
  * Assignment dues are Canvas Sunday 23:59 ET (`all_day_date`). Keep the
  * published A1–A3 Sundays. A5 is due Sunday, November 29, 2026 at
- * 11:59pm America/New_York (Jose, Nov 20). Exact A4 and A6 due dates are
- * in Canvas; do not invent Sunday dues for them here.
+ * 11:59pm America/New_York (Jose, Nov 20). A6 and the project are both due
+ * Sunday, December 6. The exact A4 due date is in Canvas; do not invent a
+ * Sunday due for it here.
  *
  * Quizzes (Piazza Post 33) are the week after that chapter’s assignment is
  * due. The quiz `date` is the shared Monday of that week. Student-facing
@@ -20,8 +21,12 @@ import type { Deadline, IsoDate } from "./types";
  *
  * Q1 is the week of Sep 28 (the Monday after A1 due Sun Sep 27). Q3 stays in
  * the week of Oct 26. X1 moved to the week of Nov 2 (Jose, Oct 19); it is the
- * second half of lecture that week. X2 is finals week (week of Dec 14) and locks Sunday
- * Dec 20. Project due is 2026-12-06; grading begins the week of Dec 7.
+ * second half of lecture that week. Q6 is take-home on Canvas. Project due is
+ * 2026-12-06; project demos run all week of Dec 7 (remote, TA signup).
+ *
+ * X2 is take-home and open book on Canvas, and its window is per section
+ * (`sectionIds`): Monday section Dec 7–14, Wednesday section Dec 9–16, online
+ * section Dec 7–13 (from Canvas).
  */
 
 function quizLabel(title: string, date: IsoDate): string {
@@ -86,18 +91,45 @@ export const deadlines: Deadline[] = [
     kind: "assignment",
     label: "A5 due — RESTful Web APIs",
   },
+  { date: "2026-12-06", kind: "assignment", label: "A6 due" },
   { date: "2026-12-06", kind: "project", label: "Project due" },
   {
     date: "2026-12-07",
-    kind: "quiz",
-    label: quizLabel("Q6 — MongoDB", "2026-12-07"),
+    kind: "project",
+    weekOf: true,
+    label:
+      "Project demos all week — remote on Zoom or Teams. Sign up for a TA slot on the signup spreadsheet (up to 1 hour).",
   },
   {
-    date: "2026-12-20",
+    date: "2026-12-07",
+    kind: "quiz",
+    label: quizLabel("Q6 — MongoDB (take-home on Canvas)", "2026-12-07"),
+  },
+  {
+    date: "2026-12-07",
+    endDate: "2026-12-14",
     kind: "exam",
-    label: "X2 due",
+    sectionIds: ["cs5610-02"],
+    label:
+      "X2 final · CS 5610-02 (Mondays) — take-home, open book, on Canvas, Dec 7–14. Optional in person: second half of the Dec 7 lecture (the first half is required). Optional online sync Dec 14.",
+  },
+  {
+    date: "2026-12-07",
+    endDate: "2026-12-13",
+    kind: "exam",
+    sectionIds: ["cs5610-09"],
+    label:
+      "X2 final · CS 5610-09 (online) — take-home, open book, on Canvas, Dec 7–13 (closes Sunday 11:59pm ET).",
+  },
+  {
+    date: "2026-12-09",
+    endDate: "2026-12-16",
+    kind: "exam",
+    sectionIds: ["cs4550-01"],
+    label:
+      "X2 final · CS 4550-01 (Wednesdays) — take-home, open book, on Canvas, Dec 9–16. Optional in person: second half of the Dec 9 lecture (the first half is required). If you take it on Canvas on your own time, you may leave after the first half.",
   },
 ];
 
 export const deadlinesNote =
-  "Assignment, exam, and project dates are one Canvas calendar for every section. Assignments are due Sunday 11:59pm ET. A5 is due Sunday, November 29, 2026 at 11:59pm ET. Quizzes (Q1–Q6) are the week after each chapter’s assignment is due. X1 is taken in the second half of lecture the week of November 2. The project is due Sunday, December 6; grading begins the week of December 7. X2 is due Sunday 11:59pm ET the week of December 14 (finals week). Exact assignment due dates are in Canvas.";
+  "Assignment, quiz, and project dates are one Canvas calendar for every section. Assignments are due Sunday 11:59pm ET. A5 is due Sunday, November 29, 2026 at 11:59pm ET. A6 and the project are both due Sunday, December 6. Quizzes (Q1–Q6) are the week after each chapter’s assignment is due; Q6 is take-home on Canvas the week of December 7. X1 is taken in the second half of lecture the week of November 2. Project demos run all week of December 7, remotely on Zoom or Teams. X2 is a take-home, open-book exam on Canvas, and its window depends on your section: CS 5610-02 (Mondays) December 7–14, CS 4550-01 (Wednesdays) December 9–16, CS 5610-09 (online) December 7–13. Exact assignment due dates are in Canvas.";

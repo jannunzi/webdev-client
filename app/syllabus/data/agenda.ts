@@ -1,5 +1,6 @@
 import {
   addDays,
+  formatAgendaDate,
   compareIso,
   dateInInclusiveRange,
   eachDateInclusive,
@@ -36,10 +37,33 @@ function holidayOn(iso: IsoDate, list: Holiday[]): Holiday | undefined {
   );
 }
 
-function deadlinesInWeek(iso: IsoDate): Deadline[] {
+function appliesToSection(deadline: Deadline, sectionId: string): boolean {
+  return !deadline.sectionIds || deadline.sectionIds.includes(sectionId);
+}
+
+/**
+ * Deadlines for one section in the Monday-week of `iso`. A multi-day window
+ * (`endDate`) shows in the week it opens and the week it closes.
+ */
+function deadlinesInWeek(iso: IsoDate, sectionId: string): Deadline[] {
   const monday = mondayOfWeek(iso);
   return deadlines.filter(
-    (deadline) => deadline.date && mondayOfWeek(deadline.date) === monday,
+    (deadline) =>
+      appliesToSection(deadline, sectionId) &&
+      deadline.date &&
+      (mondayOfWeek(deadline.date) === monday ||
+        (deadline.endDate !== undefined &&
+          mondayOfWeek(deadline.endDate) === monday)),
+  );
+}
+
+/** This section’s X2 window, if the deadlines list one. */
+function x2WindowFor(sectionId: string): Deadline | undefined {
+  return deadlines.find(
+    (deadline) =>
+      deadline.kind === "exam" &&
+      deadline.endDate !== undefined &&
+      deadline.sectionIds?.includes(sectionId),
   );
 }
 
@@ -93,7 +117,7 @@ export function buildAgenda(section: CourseSection): AgendaRow[] {
         date,
         kind: "orientation",
         topic: ORIENTATION_TOPIC,
-        deadlines: deadlinesInWeek(date),
+        deadlines: deadlinesInWeek(date, section.id),
         onlineNote,
       });
       continue;
@@ -105,13 +129,22 @@ export function buildAgenda(section: CourseSection): AgendaRow[] {
     );
     const topic = lectureTopics[topicIndex];
 
+    // X2 week for a section whose take-home window already closed (online
+    // section closes Dec 13): do not present the exam as still open.
+    const x2Window = topic?.exam === "X2" ? x2WindowFor(section.id) : undefined;
+    const x2Closed =
+      x2Window?.endDate !== undefined &&
+      compareIso(x2Window.endDate, mondayOfWeek(date)) < 0;
+
     rows.push({
       date,
       kind: "lecture",
       lectureNumber: topicIndex + 1,
-      topic: topic?.topic ?? "Project workshop / catch-up",
+      topic: x2Closed
+        ? `X2 final — closed ${formatAgendaDate(x2Window!.endDate!)} (see shared deadlines)`
+        : (topic?.topic ?? "Project workshop / catch-up"),
       href: topic?.href,
-      deadlines: deadlinesInWeek(date),
+      deadlines: deadlinesInWeek(date, section.id),
       onlineNote,
     });
   }

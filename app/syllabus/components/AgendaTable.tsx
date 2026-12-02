@@ -48,21 +48,24 @@ export default function AgendaTable({
         Midterm/X1” — covering the weeks of Oct 26 and Nov 2. X1 is taken
         in the second half of lecture the week of Nov 2, not a separate
         midterm module. Chapter 5 is Nov 9 and Nov
-        16; Chapter 6 is Nov 23 and Nov 30. Project grading is the week of
-        Dec 7 (project due Dec 6), with room for the{" "}
+        16; Chapter 6 is Nov 23 and Nov 30. Project grading and demos are the
+        week of Dec 7 (A6 and the project are due Sunday, Dec 6; demos are
+        remote, all week), with room for the{" "}
         <Link href="/2026/fall/webdev/slides">Project — Integrating with External APIs</Link>{" "}
         lecture slides (
         <Link href="/2026/fall/webdev/slides/youtube-api">YouTube API</Link>,{" "}
         <Link href="/2026/fall/webdev/slides/chatgpt-api">ChatGPT API</Link>, and{" "}
         <Link href="/2026/fall/webdev/slides/grok-api">Grok API</Link>
-        ). X2 is the week of Dec 14, even though the last
-        day of classes is Dec 13. Quizzes are the week after each chapter’s
-        assignment is due.
+        ). Quizzes are the week after each chapter’s
+        assignment is due; Q6 is take-home on Canvas the week of Dec 7. X2 is
+        a take-home, open-book exam on Canvas. Your section’s window is in the
+        last column: CS 5610-02 Dec 7–14, CS 4550-01 Dec 9–16, CS 5610-09
+        Dec 7–13.
       </p>
       <p>{holidayMeetingNote}</p>
       <p className="font-sans text-sm text-neutral-600">
-        Showing {section.tabLabel}. Due dates in the last column are the shared Canvas
-        dates when they fall in that week.
+        Showing {section.tabLabel}. The last column lists the Canvas dates (and your
+        section’s X2 window) that fall in that week.
       </p>
       <p>{CANVAS_QUIZ_WINDOWS_NOTE}</p>
       <div
@@ -75,7 +78,7 @@ export default function AgendaTable({
               <th className="px-3 py-2 font-semibold">Date</th>
               <th className="px-3 py-2 font-semibold">#</th>
               <th className="px-3 py-2 font-semibold">Topic</th>
-              <th className="px-3 py-2 font-semibold">Shared due that week</th>
+              <th className="px-3 py-2 font-semibold">Due that week</th>
             </tr>
           </thead>
           {groups.map((group) => (
