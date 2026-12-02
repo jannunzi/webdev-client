@@ -103,6 +103,7 @@ import { ATLAS_NODE_SLIDES } from "./decks/atlas-node";
 import { ATLAS_SESSIONS_SLIDES } from "./decks/atlas-sessions";
 import { KAMBAZ_COURSES_DB_SLIDES } from "./decks/kambaz-courses-db";
 import { KAMBAZ_MODULES_DB_SLIDES } from "./decks/kambaz-modules-db";
+import { KAMBAZ_MODULES_EMBEDDED_DB_SLIDES } from "./decks/kambaz-modules-embedded-db";
 import { KAMBAZ_ENROLLMENTS_DB_SLIDES } from "./decks/kambaz-enrollments-db";
 import { YOUTUBE_API_SLIDES } from "./decks/youtube-api";
 import { YOUTUBE_SEARCH_SLIDES } from "./decks/youtube-search";
@@ -1211,6 +1212,16 @@ const LECTURE_SUMMARIES: Record<
     canvasLecture: 24,
     slides: KAMBAZ_MODULES_DB_SLIDES,
   },
+  "kambaz-modules-embedded-db": {
+    title: "Kambaz Embedded Modules",
+    summary:
+      "One course, many modules — a modules array inside each course document, then CRUD.",
+    chapter: 6,
+    topicId: "kambaz-db",
+    bookSectionId: "sec-6-4-2",
+    canvasLecture: 24,
+    slides: KAMBAZ_MODULES_EMBEDDED_DB_SLIDES,
+  },
   "kambaz-enrollments-db": {
     title: "Kambaz Enrollments M:N",
     summary:
@@ -1461,14 +1472,31 @@ export function listLectureChapters(): LectureNavChapter[] {
   return chapters.sort((a, b) => a.chapter - b.chapter);
 }
 
+/**
+ * Alternate paths: Kambaz Courses DB ends with a fork into either modules deck,
+ * and both modules decks continue to Enrollments.
+ */
+const ADJACENT_OVERRIDES: Partial<
+  Record<LectureSlug, { prev?: LectureSlug; next?: LectureSlug }>
+> = {
+  "kambaz-modules-db": { next: "kambaz-enrollments-db" },
+  "kambaz-modules-embedded-db": { prev: "kambaz-courses-db" },
+  "kambaz-enrollments-db": { prev: "kambaz-modules-db" },
+};
+
 export function adjacentLectureSlugs(slug: LectureSlug): {
   prev?: LectureHubItem;
   next?: LectureHubItem;
 } {
   const slugs = listLectureSlugs();
   const index = slugs.indexOf(slug);
+  const override = ADJACENT_OVERRIDES[slug];
   return {
-    prev: index > 0 ? getLecture(slugs[index - 1]) : undefined,
-    next: index >= 0 && index < slugs.length - 1 ? getLecture(slugs[index + 1]) : undefined,
+    prev: override?.prev
+      ? getLecture(override.prev)
+      : index > 0 ? getLecture(slugs[index - 1]) : undefined,
+    next: override?.next
+      ? getLecture(override.next)
+      : index >= 0 && index < slugs.length - 1 ? getLecture(slugs[index + 1]) : undefined,
   };
 }

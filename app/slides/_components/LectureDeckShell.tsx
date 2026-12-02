@@ -722,6 +722,19 @@ export default function LectureDeckShell({
           ))}
         </p>
       ) : null}
+      {slide.paths?.length ? (
+        <p className="lecture-slide-paths">
+          {slide.paths.map((path) => (
+            <Link
+              key={path.slug}
+              href={toPublicCourseHref(`/2026/fall/webdev/slides/${path.slug}`)}
+              className="lecture-slide-path"
+            >
+              {path.label} →
+            </Link>
+          ))}
+        </p>
+      ) : null}
       {slide.imageSrc && !flowDiagram ? (
         <LectureSlideImage
           src={slide.imageSrc}
