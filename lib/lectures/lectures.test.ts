@@ -1384,7 +1384,7 @@ describe("lecture decks", () => {
     assert.equal(counts["deploy-api"], 7);
     assert.equal(counts["local-mongo"], 12);
     assert.equal(counts["mongoose"], 13);
-    assert.equal(counts["mongo-apis"], 76);
+    assert.equal(counts["mongo-apis"], 84);
     assert.equal(counts["atlas"], 9);
     assert.equal(counts["atlas-compass"], 9);
     assert.equal(counts["atlas-node"], 10);
@@ -1966,6 +1966,8 @@ describe("lecture decks", () => {
       "kambaz-account-rest": { "signin-live": "kambaz-styled-signin" },
       "kambaz-courses-api": { client: "kambaz-styled-dashboard" },
       "mongo-apis": {
+        "signin-live": "kambaz-styled-signin",
+        "signup-live": "kambaz-ch4-signup",
         "people-table": "kambaz-people-table-file",
         "users-create": "lab6-users",
       },
@@ -3352,6 +3354,13 @@ describe("lecture decks", () => {
     assert.equal(apiIds.includes("from-people-table"), false);
     assert.equal(apiIds.includes("users-screen"), true);
     assert.equal(apiIds.includes("people-details"), false);
+    assert.ok(apiIds.indexOf("section-signin") < apiIds.indexOf("signin"));
+    assert.ok(apiIds.indexOf("signin-live") < apiIds.indexOf("section-signup"));
+    assert.ok(apiIds.indexOf("section-signup") < apiIds.indexOf("signup"));
+    assert.ok(apiIds.indexOf("signup-live") < apiIds.indexOf("section-finding"));
+    assert.ok(apiIds.indexOf("section-finding") < apiIds.indexOf("purpose"));
+    assert.ok(apiIds.indexOf("purpose") < apiIds.indexOf("dao-open"));
+    assert.ok(apiIds.indexOf("dao-open") < apiIds.indexOf("find-all-route"));
     assert.ok(apiIds.indexOf("find-all-client") < apiIds.indexOf("users-screen"));
     assert.ok(apiIds.indexOf("users-screen") < apiIds.indexOf("read-one-client"));
     assert.ok(apiIds.indexOf("read-one-client") < apiIds.indexOf("details-show"));
