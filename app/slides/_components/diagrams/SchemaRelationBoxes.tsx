@@ -108,6 +108,7 @@ export function Caption({ x, y, width, text }: { x: number; y: number; width: nu
       fontSize={20}
       fontWeight={700}
       fill="#171717"
+      data-diagram-peer="caption"
     >
       {text}
     </text>

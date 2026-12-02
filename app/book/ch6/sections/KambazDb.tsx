@@ -1605,10 +1605,7 @@ export default function CourseCard({
           <button
             type="button"
             id="wd-edit-course-click"
-            className={
-              "ms-2 inline-flex items-center justify-center rounded " +
-              "bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            }
+            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
             onClick={(event) => {
               event.preventDefault();
               onEdit();

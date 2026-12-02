@@ -225,7 +225,7 @@ useEffect(() => {
     ],
     diagram: "enroll-read-result",
   },
-  sectionSlide("section-joins", "Deleting Joins"),
+  sectionSlide("section-joins", "Deleting Enrollments"),
   {
     id: "joins-path",
     title: "`DELETE` a course and its joins",
@@ -885,10 +885,7 @@ import type { Course } from "../store/coursesStore";
     code: `          <button
             type="button"
             id="wd-edit-course-click"
-            className={
-              "ms-2 inline-flex items-center justify-center rounded " +
-              "bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            }
+            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
             onClick={(event) => {
               event.preventDefault();
               onEdit();
@@ -898,7 +895,7 @@ import type { Course } from "../store/coursesStore";
           </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [3, [5, 6], [8, 11], 13],
+    codeAddedLines: [[3, 8], 10],
     codeStartLine: 81,
   },
   {
@@ -925,7 +922,7 @@ import type { Course } from "../store/coursesStore";
           </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [3, 6, 10, 13],
+    codeAddedLines: [3, [5, 6], 10, 13],
     codeStartLine: 95,
   },
   {
