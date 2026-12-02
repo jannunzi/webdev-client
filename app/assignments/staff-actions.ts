@@ -3,7 +3,7 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { canViewStaffGrader, supportsUrlSubmission } from "@/lib/assignments/access";
 import { runConfiguredChecks } from "@/lib/assignments/checks";
-import { fetchDeployHtml, probeGithubRepo } from "@/lib/assignments/fetch-deploy";
+import { fetchDeployHtml, fetchDeployRequest, probeGithubRepo } from "@/lib/assignments/fetch-deploy";
 import type { AssignmentCheckResult } from "@/lib/assignments/check-types";
 import {
   gradeViewFromStaffGrade,
@@ -155,6 +155,7 @@ export async function runStaffAssignmentChecks(input: {
     probes: {
       getHtml: fetchDeployHtml,
       probeUrl: probeGithubRepo,
+      request: fetchDeployRequest,
     },
   });
 
@@ -374,7 +375,7 @@ export async function rerunAssignmentChecksBatch(input: {
         githubUrl: doc.githubUrl ?? "",
         vercelUrl: doc.vercelUrl,
         nameQuery: resolveNameQuery({ rosterName: doc.name }),
-        probes: { getHtml: fetchDeployHtml, probeUrl: probeGithubRepo },
+        probes: { getHtml: fetchDeployHtml, probeUrl: probeGithubRepo, request: fetchDeployRequest },
         previousResults: doc.checkResults,
       }),
   });

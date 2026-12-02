@@ -7,7 +7,7 @@ import {
   supportsUrlSubmission,
 } from "@/lib/assignments/access";
 import { runConfiguredChecks, type AssignmentCheckResult } from "@/lib/assignments/checks";
-import { fetchDeployHtml, probeGithubRepo } from "@/lib/assignments/fetch-deploy";
+import { fetchDeployHtml, fetchDeployRequest, probeGithubRepo } from "@/lib/assignments/fetch-deploy";
 import { resolveNameQuery, type NameSource } from "@/lib/assignments/names";
 import {
   readAssignmentSubmission,
@@ -204,6 +204,7 @@ async function runChecksForAssignment(input: {
     probes: {
       getHtml: fetchDeployHtml,
       probeUrl: probeGithubRepo,
+      request: fetchDeployRequest,
     },
   });
 }

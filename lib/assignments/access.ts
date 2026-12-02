@@ -1,5 +1,6 @@
 import type { RosterLookupResult } from "../roster/types";
 
+/** URL submit is open for these ids. "a6" stays off until A6 is turned on (see a6.ts). */
 export const ASSIGNMENT_SUBMISSION_IDS = ["a1", "a2", "a3", "a4", "a5"] as const;
 
 export type AssignmentSubmitGate =

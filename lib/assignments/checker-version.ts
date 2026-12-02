@@ -62,6 +62,16 @@ export const A4_CHECKER_RULES_VERSION = "a4-rules-v3";
  *       November 29, 2026 at 11:59pm ET.
  */
 export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
+/**
+ * A6 history:
+ *   v1: Lab 6 page on structure; the Node server (from Lab 6 links, Lab 5
+ *       links, or the Labs server-root link) graded on /lab6/status and on
+ *       read-only collection queries. Writes run only after status reports
+ *       Mongo, and only for a `kambaz-a6-check-` record that is deleted
+ *       before the item returns. Registered but not public: catalog and
+ *       URL submit stay unchanged until A6 is turned on.
+ */
+export const A6_CHECKER_RULES_VERSION = "a6-rules-v1";
 
 /** Short commit of the running deployment, when Vercel provides it. */
 export function deployedCommit(env: Record<string, string | undefined> = process.env): string {

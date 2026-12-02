@@ -40,9 +40,19 @@ export type AutoVerdict =
   | { kind: "unreachable"; message: string };
 
 export type FetchTextResult =
-  | { ok: true; text: string }
+  | { ok: true; text: string; status?: number }
   /** `missing`: a definite not-found (404/410). Otherwise it couldn't be opened. */
-  | { ok: false; status?: number; missing: boolean };
+  | { ok: false; status?: number; missing: boolean; text?: string };
+
+export type RemoteMethod = "GET" | "POST" | "PUT" | "DELETE";
+
+/** One request to the student's Node server, including writes. Not cached. */
+export type RemoteReply = {
+  ok: boolean;
+  status?: number;
+  text: string;
+  missing: boolean;
+};
 
 export type AutoJudgeContext = {
   /** Successfully fetched pages and the joined Lab / site HTML. */
@@ -60,6 +70,15 @@ export type AutoJudgeContext = {
    * deploy fetcher's blocked-host rules still apply. Cached and capped per run.
    */
   fetchRemote?: (url: string) => Promise<FetchTextResult>;
+  /**
+   * Uncached https request (GET, POST, PUT, DELETE) to the student's
+   * server. A6 writes only after /lab6/status reports Mongo, and deletes
+   * what it created. Cached GET stays on fetchRemote.
+   */
+  requestRemote?: (
+    url: string,
+    init?: { method?: RemoteMethod; json?: unknown },
+  ) => Promise<RemoteReply>;
 };
 
 /**

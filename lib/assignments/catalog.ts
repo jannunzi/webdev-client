@@ -20,6 +20,7 @@ const RUBRICS: Partial<Record<AssignmentId, AssignmentRubric>> = {
   a3: A3_RUBRIC,
   a4: A4_RUBRIC,
   a5: A5_RUBRIC,
+  // A6_RUBRIC stays out until the assignment is turned on (see a6.ts).
 };
 
 export { COURSE_SITE_ORIGIN };
