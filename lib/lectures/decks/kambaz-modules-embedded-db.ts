@@ -495,6 +495,9 @@ return { findModulesForCourse, createModule, deleteModule };`,
     id: "delete-route",
     title: "`DELETE` module route",
     kind: "demo",
+    bullets: [
+      "The route now needs `courseId` because the module is embedded in its course document, not in a separate `modules` collection.",
+    ],
     code: `const deleteModule = async (req, res) => {
   const { courseId, moduleId } = req.params;
   const status = await dao.deleteModule(courseId, moduleId);
