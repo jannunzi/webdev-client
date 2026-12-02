@@ -1,4 +1,5 @@
 import { formatLongDate, formatMeetingPattern } from "../data/dates";
+import { deadlines } from "../data/deadlines";
 import { holidayMeetingNote, lectureRecordingNote } from "../data/holidays";
 import { isBannerMeetingLabelNote } from "../data/sections";
 import type { CourseSection, SemesterDates } from "../data/types";
@@ -11,6 +12,12 @@ export default function MeetingInfo({
   section: CourseSection;
   semester: SemesterDates;
 }) {
+  const x2 = deadlines.find(
+    (deadline) =>
+      deadline.kind === "exam" &&
+      deadline.endDate !== undefined &&
+      deadline.sectionIds?.includes(section.id),
+  );
   return (
     <SyllabusSection id="meetings" title="Meeting information">
       <p className="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm">
@@ -69,11 +76,22 @@ export default function MeetingInfo({
         </div>
         <div>
           <dt className="font-sans text-sm font-semibold uppercase tracking-wide text-neutral-500">
-            Final exam window
+            {x2 ? "X2 final window (take-home on Canvas)" : "Final exam window"}
           </dt>
           <dd>
-            {formatLongDate(semester.finalExamPeriod.start)} —{" "}
-            {formatLongDate(semester.finalExamPeriod.end)}{" "}
+            {x2?.date && x2.endDate ? (
+              <>
+                {formatLongDate(x2.date)} — {formatLongDate(x2.endDate)}. The
+                university final exam period is{" "}
+                {formatLongDate(semester.finalExamPeriod.start)} —{" "}
+                {formatLongDate(semester.finalExamPeriod.end)}.{" "}
+              </>
+            ) : (
+              <>
+                {formatLongDate(semester.finalExamPeriod.start)} —{" "}
+                {formatLongDate(semester.finalExamPeriod.end)}{" "}
+              </>
+            )}
             <a href="#academic-calendar" className="font-sans text-sm">
               Academic calendar
             </a>
