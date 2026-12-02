@@ -1,7 +1,10 @@
 import type { A1RubricAutoSpec } from "./a1-rubric-types";
 import type { AttemptedPage, StructureContext, StructureFallback } from "./a1-structure";
+import type { RemoteMethod } from "./check-types";
 import type { IdElement } from "./html";
 import type { AssignmentId, RubricGroupId } from "./types";
+
+export type { RemoteMethod };
 
 export type CheckerManualRow = {
   id: string;
@@ -43,8 +46,6 @@ export type FetchTextResult =
   | { ok: true; text: string; status?: number }
   /** `missing`: a definite not-found (404/410). Otherwise it couldn't be opened. */
   | { ok: false; status?: number; missing: boolean; text?: string };
-
-export type RemoteMethod = "GET" | "POST" | "PUT" | "DELETE";
 
 /** One request to the student's Node server, including writes. Not cached. */
 export type RemoteReply = {

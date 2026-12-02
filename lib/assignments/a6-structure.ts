@@ -376,7 +376,6 @@ async function usersRead(ask: Ask, server: string): Promise<Round> {
   if (byRole.step.kind === "down") return { state: "down" };
   if (byRole.step.kind !== "ok" || byRole.docs.length === 0) return { state: "fail" };
   if (byRole.docs.some((doc) => fieldOf(doc, "role") !== role)) return { state: "fail" };
-  if (!byRole.docs.some((doc) => docKey(doc) === key || fieldOf(doc, "role") === role)) return { state: "fail" };
   const outsider = people.find((doc) => fieldOf(doc, "role") !== role);
   if (outsider && byRole.docs.some((doc) => docKey(doc) === docKey(outsider))) return { state: "fail" };
   const named = people.find((doc) => fieldOf(doc, "firstName").length >= 4 || fieldOf(doc, "lastName").length >= 4);
