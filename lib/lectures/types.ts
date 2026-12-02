@@ -105,6 +105,7 @@ export const CHAPTER_6_SLUGS = [
   "mongo-apis",
   "kambaz-courses-db",
   "kambaz-modules-db",
+  "kambaz-modules-embedded-db",
   "kambaz-enrollments-db",
   "atlas",
   "atlas-compass",
@@ -763,6 +764,11 @@ export const LECTURE_DIAGRAM_IDS = [
   "modules-create-result",
   "modules-delete-result",
   "modules-update-result",
+  "emb-modules-stack",
+  "emb-modules-read",
+  "emb-modules-create",
+  "emb-modules-delete",
+  "emb-modules-update",
   "enroll-stack",
   "enroll-read",
   "enroll-people",
@@ -885,7 +891,12 @@ export type LectureSlide = {
   cover?: LectureCover;
   /** Server routes to try, e.g. `http://localhost:4000/hello`. Open in a new tab. */
   links?: string[];
+  /** Branch buttons that continue into another deck in the same tab. */
+  paths?: LecturePath[];
 };
+
+/** One branch on a fork slide: a button label and the deck it opens. */
+export type LecturePath = { label: string; slug: string };
 
 /**
  * Thumbnail-style cover (G2 video thumbs: solid topic color, one white icon

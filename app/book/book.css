@@ -1160,6 +1160,27 @@ html.lecture-presenting body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Fork buttons: continue into one of two decks in the same tab. */
+.book-shell .lecture-slide-paths {
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.book-shell .lecture-slide-path {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border-radius: 0.5rem;
+  background: #dc2626;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.book-shell .lecture-slide-path:hover {
+  background: #b91c1c;
+}
 .book-shell .lecture-slide-links-stack {
   flex-direction: column;
   align-items: flex-start;

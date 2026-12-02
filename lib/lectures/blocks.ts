@@ -11,6 +11,7 @@ import {
   type LectureSlideDensity,
   type SlideKind,
   type LectureCover,
+  type LecturePath,
 } from "./types";
 import {
   isSlideComponentId,
@@ -91,6 +92,7 @@ export type BlockSlide = {
   cover?: LectureCover;
   /** Clickable route URLs (open in a new tab). */
   links?: string[];
+  paths?: LecturePath[];
 };
 
 export type AuthoredSlide = LectureSlide | BlockSlide;
@@ -364,6 +366,7 @@ export function toBlockSlide(slide: AuthoredSlide): BlockSlide {
     layout: slide.layout,
     ...(slide.cover ? { cover: slide.cover } : {}),
     ...(slide.links?.length ? { links: slide.links } : {}),
+    ...(slide.paths?.length ? { paths: slide.paths } : {}),
   };
 }
 
