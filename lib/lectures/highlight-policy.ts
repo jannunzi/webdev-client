@@ -62,6 +62,44 @@ export function addedLinesForSnippet(
   return marks.length ? marks : undefined;
 }
 
+
+/** Lines that are slide ellipses, not source. */
+function isEllipsis(line: string): boolean {
+  return /^\.{3}|^…$/.test(line.trim());
+}
+
+/**
+ * Green marks for a snippet compared with a predecessor baseline (and any
+ * earlier snippets of the same file already shown in this deck).
+ *
+ * Unlike `addedLinesForSnippet`, context lines may sit anywhere in the
+ * snippet, not only at the first or last line. That lets a Chapter 6
+ * alternate path mark the lines that changed from Chapter 5 (or from an
+ * earlier Chapter 6 file) even when the function signature also changed.
+ *
+ * Returns undefined when every real line is new (a brand-new file or
+ * function, which stays plain) or when no line is new (identical code, or
+ * a deletion-only edit). Ellipsis lines (`...`) are ignored.
+ */
+export function addedLinesAgainstBaseline(
+  code: string,
+  previousSnippets: readonly string[],
+): HighlightMark[] | undefined {
+  const lines = code.split("\n");
+  const real = lines.flatMap((line, index) =>
+    !line.trim() || isEllipsis(line) ? [] : [index + 1],
+  );
+  if (real.length === 0) return undefined;
+  const trim = (line: string) => line.trim();
+  const shown = new Set(
+    previousSnippets.flatMap((previous) => previous.split("\n").map(trim)),
+  );
+  const fresh = real.filter((n) => !shown.has(trim(lines[n - 1] ?? "")));
+  if (fresh.length === 0 || fresh.length >= real.length) return undefined;
+  const marks = ranges(fresh);
+  return marks.length ? marks : undefined;
+}
+
 export function marksCoverEveryLine(code: string, marks: CodeLineMarks | undefined): boolean {
   const highlighted = expandLineMarks(marks);
   if (highlighted.size === 0) return false;
