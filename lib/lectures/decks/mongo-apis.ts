@@ -55,14 +55,20 @@ export const MONGO_APIS_SLIDES: LectureSlide[] = [
   },
 {
     id: "dao-open",
-    title: "Users DAO finds every user",
+    title: "Users DAO finds users",
     kind: "demo",
     bullets: [
       "`model.find()` returns every document in `users`",
+      "`findUserByUsername` returns the document with that `username`",
+      "`findUserByCredentials` matches `username` and `password`",
     ],
     code: `import model from "./model";
 
-const findAllUsers = () => model.find();`,
+const findAllUsers = () => model.find();
+const findUserByUsername = (username) =>
+  model.findOne({ username });
+const findUserByCredentials = (username, password) =>
+  model.findOne({ username, password });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-read-all",
@@ -70,23 +76,17 @@ const findAllUsers = () => model.find();`,
   },
 {
     id: "dao-create",
-    title: "Create a user and look one up",
+    title: "Users DAO creates a user",
     kind: "demo",
     bullets: [
       "`createUser` copies the user, sets `_id` with `uuidv4()`, and inserts it",
-      "`findUserByUsername` returns the document with that `username`",
-      "`findUserByCredentials` matches `username` and `password`",
     ],
     code: `import { v4 as uuidv4 } from "uuid";
 
 const createUser = (user) => {
   const newUser = { ...user, _id: uuidv4() };
   return model.create(newUser);
-};
-const findUserByUsername = (username) =>
-  model.findOne({ username });
-const findUserByCredentials = (username, password) =>
-  model.findOne({ username, password });`,
+};`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Users/dao.ts",
     diagram: "users-dao-account",
