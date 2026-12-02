@@ -1,5 +1,5 @@
 import { COVER_MONGO } from "../cover-colors";
-import type { LectureSlide } from "../types";
+import { CHAPTER_5_CARRYOVER_NOTE, type LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
   return {
@@ -186,7 +186,8 @@ app.get("/api/users", findAllUsers);`,
   },
 {
     id: "client-open",
-    title: "The client names the users URL",
+    title: "Client names the users URL (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `import axios from "axios";
 
@@ -258,7 +259,8 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-2",
-    title: "Name through activity columns",
+    title: "Name through activity columns (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `  return (
     <div id="wd-people-table" className="overflow-x-auto">
@@ -279,7 +281,8 @@ export default function PeopleTable({
   },
 {
     id: "list-table-part-3",
-    title: "One row for each user",
+    title: "One row for each user (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `          {users.map((user) => (
             <tr key={user._id} className="odd:bg-neutral-50">
@@ -368,7 +371,8 @@ export default function Users() {
   },
 {
     id: "admin-link",
-    title: "Account nav reads the user",
+    title: "Account nav reads the user (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `"use client";
 
@@ -385,7 +389,8 @@ export default function AccountNavigation() {
   },
 {
     id: "admin-link-part-2",
-    title: "Sign-in and profile links",
+    title: "Sign-in and profile links (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     code: `  return (
     <div id="wd-account-navigation">
@@ -690,7 +695,8 @@ app.put("/api/users/:userId", updateUser);`,
   },
 {
     id: "update-client",
-    title: "Client saves the edited user",
+    title: "Client saves the edited user (Chapter 5)",
+    carryoverNote: CHAPTER_5_CARRYOVER_NOTE,
     kind: "demo",
     bullets: [
       '`updateUser` sends `PUT` with the user object',

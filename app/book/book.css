@@ -534,6 +534,20 @@ code.quiz-prompt-code {
   text-align: center;
 }
 
+/* Compact Chapter 5 carryover banner: under the title, smaller than bullets. */
+.lecture-slide-carryover {
+  flex: 0 0 auto;
+  margin: 0 0 0.55rem;
+  padding: 0.3rem 0.7rem;
+  border-left: 3px solid #737373;
+  background: #f5f5f5;
+  color: #404040;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
 .lecture-slide-spacious .lecture-slide-title {
   font-size: min(clamp(1.35rem, 6.2cqi, 3.75rem), max(0.95rem, calc(100cqi / 24)));
 }
@@ -784,7 +798,8 @@ code.quiz-prompt-code {
    live embed covers the heading. Keep the heading at its own size; the embed
    uses the room that remains. */
 .lecture-slide[data-demo-stage="true"] > .lecture-slide-kicker,
-.lecture-slide[data-demo-stage="true"] > .lecture-slide-title {
+.lecture-slide[data-demo-stage="true"] > .lecture-slide-title,
+.lecture-slide[data-demo-stage="true"] > .lecture-slide-carryover {
   flex: 0 0 auto;
 }
 

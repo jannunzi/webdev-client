@@ -75,6 +75,7 @@ export type BlockSlide = {
   kind?: SlideKind;
   blocks: SlideBlock[];
   interactiveHint?: string;
+  carryoverNote?: string;
   diagram?: LectureDiagramId;
   diagramFocus?: LectureDiagramFocus;
   imageSrc?: string;
@@ -155,6 +156,7 @@ export function createBlockSlide(
     kind: partial?.kind ?? "content",
     blocks: partial?.blocks ?? [createBulletsBlock()],
     interactiveHint: partial?.interactiveHint,
+    carryoverNote: partial?.carryoverNote,
     diagram: partial?.diagram,
     imageSrc: partial?.imageSrc,
     imageAlt: partial?.imageAlt,
@@ -204,11 +206,13 @@ export function authoredSlideTextParts(slide: AuthoredSlide): string[] {
       if (block.type === "code") parts.push(block.code);
     }
     if (slide.interactiveHint) parts.push(slide.interactiveHint);
+    if (slide.carryoverNote) parts.push(slide.carryoverNote);
     return parts;
   }
   return [
     ...(slide.bullets ?? []),
     slide.interactiveHint ?? "",
+    slide.carryoverNote ?? "",
     ...lectureSlideCodeBlocks(slide).map((block) => block.code),
   ];
 }
@@ -346,6 +350,7 @@ export function toBlockSlide(slide: AuthoredSlide): BlockSlide {
     interactiveHint: isEditableMark(slide.interactiveHint)
       ? slide.interactiveHint.text
       : slide.interactiveHint,
+    ...(slide.carryoverNote ? { carryoverNote: slide.carryoverNote } : {}),
     ...(hintLoc ? { hintLoc } : {}),
     diagram: slide.diagram,
     ...(slide.diagramFocus ? { diagramFocus: slide.diagramFocus } : {}),
