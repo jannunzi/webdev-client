@@ -552,10 +552,8 @@ const onUpdateCourse = async () => {
     title: "Choose how to store modules",
     kind: "content",
     bullets: [
-      "A course has many modules, and MongoDB can store them in two ways.",
-      "Foreign key: modules stay in their own `modules` collection, and each module stores its course's `_id` in a `course` field.",
-      "Embedded: each course document holds its modules in a `modules` array, and there is no `modules` collection.",
-      "Both paths build the same Modules page and continue to Enrollments.",
+      "Foreign key: modules stay in their own `modules` collection, each with a `course` field.",
+      "Embedded: each course document holds its modules in a `modules` array. Both paths continue to Enrollments.",
     ],
     paths: [
       { label: "Foreign-key modules", slug: "kambaz-modules-db" },
