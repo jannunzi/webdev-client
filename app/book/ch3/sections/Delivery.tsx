@@ -22,23 +22,23 @@ export default function Delivery() {
           and <ChapterLink to={2} />.
         </li>
         <li>
-          Create a branch named <code>a3</code>, then add, commit, and push
+          Create a branch named <code>ch3</code>, then add, commit, and push
           it to the same GitHub repository from <SectionLink to="1.5" />:
         </li>
       </ol>
-      <CodeBlock language="shell">{`git checkout -b a3
+      <CodeBlock language="shell">{`git checkout -b ch3
 git add .
-git commit -am "a3 JavaScript"
-git push -u origin a3`}</CodeBlock>
+git commit -am "ch3 JavaScript"
+git push -u origin ch3`}</CodeBlock>
       <ol start={3}>
         <li>
           In Vercel, configure the project to deploy every branch to its own
           URL: open the project&apos;s <strong>Settings → Git</strong>{" "}and
           enable deployments for all branches (some Vercel plans expose this
           under <strong>Build & Deployment → Branches</strong>). From then on,
-          each push to <code>a3</code>{" "}gets its own preview URL that
+          each push to <code>ch3</code>{" "}gets its own preview URL that
           contains the branch name, separate from your <ChapterLink to={2} />{" "}
-          <code>a2</code>{" "}deployment.
+          <code>ch2</code>{" "}deployment.
         </li>
         <li>
           Confirm <code>app/labs/TOC.tsx</code>{" "}and{" "}
@@ -54,13 +54,13 @@ git push -u origin a3`}</CodeBlock>
           Vercel deployment fails too.
         </li>
         <li>
-          Push any remaining changes to the <code>a3</code>{" "}branch and
+          Push any remaining changes to the <code>ch3</code>{" "}branch and
           confirm the branch deployment on Vercel reflects them.
         </li>
         <li>
           On <HandInLink id="a3" />{" "}(not in Canvas), submit both the GitHub
           repository URL (pointed at the{" "}
-          <code>a3</code>{" "}branch) and the Vercel deployment URL for that
+          <code>ch3</code>{" "}branch) and the Vercel deployment URL for that
           branch. Disable Vercel&apos;s Deployment Protection on that
           deployment, as in <SectionLink to="1.6" />, so graders can open it without signing in.
         </li>

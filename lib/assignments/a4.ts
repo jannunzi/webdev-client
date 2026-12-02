@@ -15,13 +15,13 @@ export const A4_RUBRIC: AssignmentRubric = {
       id: "delivery",
       title: "Delivery",
       intro:
-        "Push an a4 branch on the same webdev-client repo and submit that branch’s Vercel URL. Run npm run build before you push.",
+        "Push a ch4 branch on the same webdev-client repo and submit that branch’s Vercel URL. Run npm run build before you push.",
       criteria: [
         {
           id: "a4-delivery-branch",
-          label: "a4 GitHub branch",
+          label: "GitHub repository",
           description:
-            "Create, commit, and push a branch named a4 on the same public repository. Submit your repository’s GitHub URL (the repository root or the …/tree/a4 branch URL both work). The URL must load.",
+            "Create, commit, and push a branch named ch4 on the same public repository. Submit your repository’s GitHub URL (the repository root or the …/tree/ch4 branch URL both work). The URL must load.",
           points: 3,
           bookHref: "/book/ch4#sec-4-12",
           bookLabel: "§4.12",
@@ -30,7 +30,7 @@ export const A4_RUBRIC: AssignmentRubric = {
           id: "a4-delivery-vercel",
           label: "Vercel branch deployment",
           description:
-            "Submit the Vercel address made for your a4 branch (§4.12: each push to a4 gets its own address that contains the branch name). It looks like https://webdev-client-git-a4-yourname.vercel.app — the part before .vercel.app includes -git-a4. Deployment Protection must be off so anyone can open it.",
+            "Submit the Vercel address made for your ch4 branch (§4.12: each push to ch4 gets its own address that contains the branch name). It looks like https://webdev-client-git-ch4-yourname.vercel.app — the part before .vercel.app contains -git- and your branch name (any branch name works). Deployment Protection must be off so anyone can open it.",
           points: 3,
           bookHref: "/book/ch4#sec-4-12",
           bookLabel: "§4.12",

@@ -460,7 +460,7 @@ describe("A3 student copy stays in plain terms", () => {
     const vercel = CRITERIA.find((row) => row.id === "a3-delivery-vercel")!;
     for (const text of [vercel.description, A3_CHECKER.delivery.previewHostMessage ?? ""]) {
       assert.doesNotMatch(text, /hostname|preview url/i);
-      assert.match(text, /webdev-client-git-a3-yourname\.vercel\.app/);
+      assert.match(text, /webdev-client-git-ch3-yourname\.vercel\.app/);
     }
   });
 });

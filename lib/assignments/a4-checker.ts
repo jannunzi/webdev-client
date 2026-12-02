@@ -113,7 +113,7 @@ export const A4_CHECKER: AssignmentChecker = {
     vercelCriterionId: "a4-delivery-vercel",
     previewBranch: "a4",
     previewHostMessage:
-      "Submit the Vercel address made for your a4 branch, for example https://webdev-client-git-a4-yourname.vercel.app: the part before .vercel.app must include -git-a4 (Vercel may cut a long address right after it). Find it in Vercel under Deployments, on the deployment for the a4 branch. Staff can override this at grading.",
+      "Submit the Vercel address made for your ch4 branch, for example https://webdev-client-git-ch4-yourname.vercel.app. Any branch name works (ch4, a4, …) as long as it is a branch preview: the part before .vercel.app contains -git-. Find it in Vercel under Deployments, on the deployment for the ch4 branch. Staff can override this at grading.",
     labsNav: {
       criterionId: "a4-delivery-labs-nav",
       groupId: "delivery",
@@ -136,13 +136,13 @@ export const A4_CHECKER: AssignmentChecker = {
     branch: {
       criterionId: "a4-delivery-branch",
       groupId: "delivery",
-      label: "a4 GitHub branch",
+      label: "GitHub repository",
       branch: "a4",
       missingMessage:
-        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the a4 branch URL …/tree/a4 is fine too).",
+        "Submit the GitHub URL of your repository, for example https://github.com/you/webdev-client (the ch4 branch URL …/tree/ch4 is fine too).",
       notFoundMessage:
         "GitHub returned HTTP 404 for that URL. Make sure the repository is public and the URL points to it (for example https://github.com/you/webdev-client).",
-      passMessage: "GitHub /tree/a4 loaded (HTTP 200).",
+      passMessage: "GitHub /tree/ch4 loaded (HTTP 200).",
       repoPassMessage: "Your GitHub repository URL loaded (HTTP 200).",
     },
   },

@@ -44,7 +44,7 @@ export default function Conclusion() {
           server, as well as the client and component refactoring on the
           React project. For both the React and Node repositories, all
           your work should be done in a branch called{" "}
-          <code>a5</code>. When done, add, commit, and push both
+          <code>ch5</code>. When done, add, commit, and push both
           branches to their respective GitHub repositories. Deploy the
           new branches to Vercel and Render (or Heroku) and confirm they
           integrate. All the lab exercises should work remotely just as
@@ -53,16 +53,16 @@ export default function Conclusion() {
           assignments.
         </p>
         <CodeBlock language="shell">{`# in webdev-client
-git checkout -b a5
+git checkout -b ch5
 git add .
-git commit -am "a5 HTTP APIs"
-git push -u origin a5
+git commit -am "ch5 HTTP APIs"
+git push -u origin ch5
 
 # in webdev-server
-git checkout -b a5
+git checkout -b ch5
 git add .
-git commit -am "a5 HTTP APIs"
-git push -u origin a5`}</CodeBlock>
+git commit -am "ch5 HTTP APIs"
+git push -u origin ch5`}</CodeBlock>
         <ol>
           <li>
             Complete every Lab 5 exercise in{" "}
@@ -81,7 +81,7 @@ git push -u origin a5`}</CodeBlock>
           </li>
           <li>
             Work on branch{" "}
-            <code>a5</code>{" "}in <em>both</em>{" "}repositories — the
+            <code>ch5</code>{" "}in <em>both</em>{" "}repositories — the
             Next.js app and <code>webdev-server</code>.
           </li>
           <li>
@@ -98,14 +98,14 @@ git push -u origin a5`}</CodeBlock>
           </li>
           <li>
             Disable Vercel Deployment Protection so graders can open
-            the <code>a5</code>{" "}preview without signing in (
+            the <code>ch5</code>{" "}preview without signing in (
             <SectionLink to="1.6" />).
           </li>
           <li>
             On <HandInLink id="a5" />{" "}(not in Canvas), submit the Vercel
-            URL for the <code>a5</code>{" "}branch deployment. Graders will also use
+            URL for the <code>ch5</code>{" "}branch deployment. Graders will also use
             the Render API and both GitHub{" "}
-            <code>a5</code>{" "}branches.
+            <code>ch5</code>{" "}branches.
           </li>
         </ol>
         <p>

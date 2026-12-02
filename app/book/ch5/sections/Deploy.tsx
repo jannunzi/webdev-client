@@ -95,12 +95,12 @@ git remote add origin https://github.com/<you>/webdev-server.git
 git push -u origin main`}</CodeBlock>
         <p>
           Work on branch{" "}
-          <code>a5</code>{" "}in <em>both</em>{" "}repos — the Next.js
+          <code>ch5</code>{" "}in <em>both</em>{" "}repos — the Next.js
           client and this new server repository. Creating{" "}
-          <code>a5</code>{" "}now means Render and Vercel can track the
+          <code>ch5</code>{" "}now means Render and Vercel can track the
           assignment branch instead of mixing earlier chapters into the
           same history. After the first push,{" "}
-          <code>git checkout -b a5</code>{" "}and push that branch as
+          <code>git checkout -b ch5</code>{" "}and push that branch as
           well so <SectionLink to="5.7" />{" "}can point graders at a
           stable pair of URLs.
         </p>
