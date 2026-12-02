@@ -1260,6 +1260,11 @@ describe("lecture catalog", () => {
     const afterLocal = adjacentLectureSlugs("local-mongo");
     assert.equal(afterLocal.next?.slug, "mongoose");
     assert.equal(afterLocal.prev?.slug, "deploy-api");
+    assert.equal(adjacentLectureSlugs("mongoose").next?.slug, "mongo-apis");
+    assert.equal(adjacentLectureSlugs("mongo-apis").next?.slug, "kambaz-courses-db");
+    const courses = adjacentLectureSlugs("kambaz-courses-db");
+    assert.equal(courses.prev?.slug, "mongo-apis");
+    assert.equal(courses.next?.slug, "kambaz-modules-db");
     const fkModules = adjacentLectureSlugs("kambaz-modules-db");
     assert.equal(fkModules.prev?.slug, "kambaz-courses-db");
     assert.equal(fkModules.next?.slug, "kambaz-enrollments-db");
@@ -1384,7 +1389,7 @@ describe("lecture decks", () => {
     assert.equal(counts["atlas-compass"], 9);
     assert.equal(counts["atlas-node"], 10);
     assert.equal(counts["atlas-sessions"], 11);
-    assert.equal(counts["kambaz-courses-db"], 45);
+    assert.equal(counts["kambaz-courses-db"], 44);
     assert.equal(counts["kambaz-modules-db"], 39);
     assert.equal(counts["kambaz-modules-embedded-db"], 50);
     assert.equal(counts["kambaz-enrollments-db"], 69);
@@ -4926,13 +4931,22 @@ describe("restored chapter 6 closing slides", () => {
     for (const slug of restored) {
       const slides = getLectureDeck(slug)!.slides;
       const recap = slides.at(-2)!;
-      const nextUp = slides.at(-1)!;
+      const last = slides.at(-1)!;
       assert.equal(recap.id, "recap", slug);
       assert.match(recap.title, /recap/i, slug);
-      assert.equal(nextUp.id, "next-up", slug);
-      const nextSlug = adjacentLectureSlugs(slug).next?.slug;
-      const headline = getLectureDeck(nextSlug!)!.slides[0]!.cover!.headline;
-      assert.equal(nextUp.title, `Next: ${headline}`, slug);
+      if (slug === "kambaz-courses-db") {
+        // The closing slide is the A/B modules path choice, not a single Next cover.
+        assert.equal(last.id, "choose-modules", slug);
+        assert.deepEqual(
+          last.paths?.map((path) => path.slug),
+          ["kambaz-modules-db", "kambaz-modules-embedded-db"],
+        );
+      } else {
+        assert.equal(last.id, "next-up", slug);
+        const nextSlug = adjacentLectureSlugs(slug).next?.slug;
+        const headline = getLectureDeck(nextSlug!)!.slides[0]!.cover!.headline;
+        assert.equal(last.title, `Next: ${headline}`, slug);
+      }
       assert.doesNotMatch(slideText(slug), /redux/i, slug);
       assert.doesNotMatch(slideText(slug), /\bseed\b/i, slug);
       if (slug !== "mongo-apis") assert.doesNotMatch(slideText(slug), /fury123/, slug);

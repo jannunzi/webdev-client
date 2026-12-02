@@ -1205,7 +1205,7 @@ const LECTURE_SUMMARIES: Record<
   "kambaz-modules-db": {
     title: "Kambaz Modules 1:N",
     summary:
-      "One course, many modules — collection plus course foreign key, then CRUD.",
+      "Path A: one course, many modules — collection plus course foreign key, then CRUD.",
     chapter: 6,
     topicId: "kambaz-db",
     bookSectionId: "sec-6-4-2",
@@ -1213,9 +1213,9 @@ const LECTURE_SUMMARIES: Record<
     slides: KAMBAZ_MODULES_DB_SLIDES,
   },
   "kambaz-modules-embedded-db": {
-    title: "Kambaz Embedded Modules",
+    title: "Kambaz Embedded Modules (Path B)",
     summary:
-      "One course, many modules — a modules array inside each course document, then CRUD.",
+      "Path B: one course, many modules — a modules array inside each course document, then CRUD.",
     chapter: 6,
     topicId: "kambaz-db",
     bookSectionId: "sec-6-4-2",

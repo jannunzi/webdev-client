@@ -548,19 +548,6 @@ const onUpdateCourse = async () => {
     diagram: "courses-update-result",
   },
   {
-    id: "choose-modules",
-    title: "Choose how to store modules",
-    kind: "content",
-    bullets: [
-      "Foreign key: modules stay in their own `modules` collection, each with a `course` field.",
-      "Embedded: each course document holds its modules in a `modules` array. Both paths continue to Enrollments.",
-    ],
-    paths: [
-      { label: "Foreign-key modules", slug: "kambaz-modules-db" },
-      { label: "Embedded modules", slug: "kambaz-modules-embedded-db" },
-    ],
-  },
-  {
     id: "recap",
     title: "Courses DB recap",
     kind: "content",
@@ -571,12 +558,16 @@ const onUpdateCourse = async () => {
     ],
   },
   {
-    id: "next-up",
-    title: "Next: Modules 1:N",
-    kind: "title",
+    id: "choose-modules",
+    title: "Choose how to store modules",
+    kind: "content",
     bullets: [
-      "A course has many modules — foreign key, id array, or embed",
-      "Keep a `modules` collection with `course`",
+      "A) Modules 1:N — a `modules` collection, each module with a `course` field.",
+      "B) Embedded Modules — a `modules` array inside each course. Both paths continue to Enrollments.",
+    ],
+    paths: [
+      { label: "A) Modules 1:N", slug: "kambaz-modules-db" },
+      { label: "B) Embedded Modules", slug: "kambaz-modules-embedded-db" },
     ],
   },
 ];
