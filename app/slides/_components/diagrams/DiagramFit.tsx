@@ -174,6 +174,21 @@ function raiseDiagramText(inner: HTMLElement, zoom: number, slideWidth: number) 
     const uniform = Math.min(...group.map((item) => item.next));
     for (const item of group) item.next = uniform;
   }
+  // Peer group captions share the larger size, so a longer label is not
+  // shrunk to the gap between boxes while its neighbor stays large.
+  const captionPeers = new Map<string, typeof planned>();
+  for (const item of planned) {
+    if (item.text.dataset.diagramPeer !== "caption") continue;
+    const y = String(Math.round(Number.parseFloat(item.text.getAttribute("y") || "0")));
+    const group = captionPeers.get(y) ?? [];
+    group.push(item);
+    captionPeers.set(y, group);
+  }
+  for (const group of captionPeers.values()) {
+    if (group.length < 2) continue;
+    const uniform = Math.max(...group.map((item) => item.next));
+    for (const item of group) item.next = uniform;
+  }
   for (const item of planned) {
     item.text.setAttribute("font-size", String(Math.round(item.next * 10) / 10));
   }

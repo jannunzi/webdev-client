@@ -225,7 +225,7 @@ useEffect(() => {
     ],
     diagram: "enroll-read-result",
   },
-  sectionSlide("section-joins", "Deleting Joins"),
+  sectionSlide("section-joins", "Deleting Enrollments"),
   {
     id: "joins-path",
     title: "`DELETE` a course and its joins",
@@ -807,10 +807,7 @@ import type { Course } from "../store/coursesStore";
       "`Link` opens this course's home screen",
     ],
     code: `  return (
-    <div className={
-      "wd-dashboard-course w-[300px] max-w-full overflow-hidden " +
-      "rounded-lg border border-neutral-200 bg-white shadow-sm"
-    }>
+    <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
       <Link
         href={\`/courses/\${course._id}/home\`}
         className="wd-dashboard-course-link block text-neutral-900 no-underline"
@@ -836,21 +833,15 @@ import type { Course } from "../store/coursesStore";
       "The paragraph shows `course.description`",
     ],
     code: `        <div className="p-4">
-          <h5 className={
-            "wd-dashboard-course-title m-0 mb-2 truncate " +
-            "text-lg font-semibold whitespace-nowrap"
-          }>
+          <h5 className="wd-dashboard-course-title m-0 mb-2 truncate text-lg font-semibold whitespace-nowrap">
             {course.name}
           </h5>
-          <p className={
-            "wd-dashboard-course-description m-0 mb-3 h-[100px] " +
-            "overflow-hidden text-sm text-neutral-600"
-          }>
+          <p className="wd-dashboard-course-description m-0 mb-3 h-[100px] overflow-hidden text-sm text-neutral-600">
             {course.description}
           </p>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeStartLine: 59,
+    codeStartLine: 56,
   },
   {
     id: "card-go",
@@ -860,18 +851,12 @@ import type { Course } from "../store/coursesStore";
     bullets: [
       "Go sits inside the `Link`, so it opens the course",
     ],
-    code: `          <button
-            type="button"
-            className={
-              "inline-flex items-center justify-center rounded " +
-              "bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-            }
-          >
+    code: `          <button type="button" className="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white">
             Go
           </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeStartLine: 72,
+    codeStartLine: 63,
   },
   {
     id: "card-edit",
@@ -885,10 +870,7 @@ import type { Course } from "../store/coursesStore";
     code: `          <button
             type="button"
             id="wd-edit-course-click"
-            className={
-              "ms-2 inline-flex items-center justify-center rounded " +
-              "bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            }
+            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
             onClick={(event) => {
               event.preventDefault();
               onEdit();
@@ -898,8 +880,8 @@ import type { Course } from "../store/coursesStore";
           </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [3, [5, 6], [8, 11], 13],
-    codeStartLine: 81,
+    codeAddedLines: [[1, 8], 10],
+    codeStartLine: 66,
   },
   {
     id: "card-delete",
@@ -912,10 +894,7 @@ import type { Course } from "../store/coursesStore";
     code: `          <button
             type="button"
             id="wd-delete-course-click"
-            className={
-              "ms-2 inline-flex items-center justify-center rounded " +
-              "bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            }
+            className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
             onClick={(event) => {
               event.preventDefault();
               onDelete();
@@ -925,8 +904,8 @@ import type { Course } from "../store/coursesStore";
           </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [3, 6, 10, 13],
-    codeStartLine: 95,
+    codeAddedLines: [[3, 4], 7, 10],
+    codeStartLine: 77,
   },
   {
     id: "card-enroll",
@@ -939,14 +918,10 @@ import type { Course } from "../store/coursesStore";
             <button
               type="button"
               id="wd-enrollment-click"
-              className={
-                "ms-2 inline-flex items-center justify-center rounded " +
-                "px-3 py-1.5 text-sm font-medium text-white " +
-                (enrolled ? "bg-red-600" : "bg-green-600")
-              }`,
+              className={"ms-2 inline-flex items-center justify-center rounded px-3 py-1.5 text-sm font-medium text-white " + (enrolled ? "bg-red-600" : "bg-green-600")}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeStartLine: 109,
+    codeStartLine: 88,
   },
   {
     id: "card-click",
@@ -967,8 +942,8 @@ import type { Course } from "../store/coursesStore";
               }}`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeAddedLines: [[3, 6]],
-    codeStartLine: 118,
+    codeAddedLines: [[3, 7]],
+    codeStartLine: 93,
   },
   {
     id: "card-close",
@@ -988,7 +963,7 @@ import type { Course } from "../store/coursesStore";
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/CourseCard.tsx",
-    codeStartLine: 126,
+    codeStartLine: 101,
   },
   {
     id: "enroll-result",
@@ -1008,7 +983,7 @@ import type { Course } from "../store/coursesStore";
     ],
     diagram: "enroll-unenroll-result",
   },
-  sectionSlide("section-people", "Listing People"),
+  sectionSlide("section-people", "Listing Enrolled People"),
   {
     id: "people-path",
     title: "Listing people in a course",
