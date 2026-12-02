@@ -21,14 +21,14 @@ export default function Delivery() {
           <code>webdev-client</code>{" "}project used in <ChapterLink to={1} />.
         </li>
         <li>
-          Create a branch named <code>a2</code>, then add, commit, and push
+          Create a branch named <code>ch2</code>, then add, commit, and push
           it to the same GitHub repository from <SectionLink to="1.5" />:
         </li>
       </ol>
-      <CodeBlock language="shell">{`git checkout -b a2
+      <CodeBlock language="shell">{`git checkout -b ch2
 git add .
-git commit -am "a2 CSS and Tailwind"
-git push -u origin a2`}</CodeBlock>
+git commit -am "ch2 CSS and Tailwind"
+git push -u origin ch2`}</CodeBlock>
       <ol start={3}>
         <li>
           Vercel builds every branch you push as a <strong>Preview</strong>{" "}
@@ -36,16 +36,16 @@ git push -u origin a2`}</CodeBlock>
           <code>main</code>{" "}(Production) deployment; you don&apos;t need to
           change any setting. Open your project on Vercel, go to{" "}
           <strong>Deployments</strong>, and click the newest deployment of the{" "}
-          <code>a2</code>{" "}branch. Its <strong>Domains</strong>{" "}list shows a{" "}
+          <code>ch2</code>{" "}branch. Its <strong>Domains</strong>{" "}list shows a{" "}
           <strong>branch URL</strong>{" "}like{" "}
-          <code>webdev-client-git-a2-&lt;your-vercel-team&gt;.vercel.app</code>
-          , with <code>-git-a2-</code>{" "}in the name. <strong>That branch URL
+          <code>webdev-client-git-ch2-&lt;your-vercel-team&gt;.vercel.app</code>
+          , with <code>-git-ch2-</code>{" "}in the name. <strong>That branch URL
           is the one to submit for A2.</strong>{" "}It always shows the latest
-          push to <code>a2</code>. Don&apos;t submit your production URL (that
+          push to <code>ch2</code>. Don&apos;t submit your production URL (that
           is your A1 site from <code>main</code>) or a per-deployment URL with
           a random code, such as{" "}
           <code>webdev-client-8f3k2j1x9-&lt;your-vercel-team&gt;.vercel.app</code>
-          ; neither one contains <code>-git-a2-</code>.
+          ; neither one contains <code>-git-ch2-</code>.
         </li>
         <li>
           Confirm <code>app/labs/TOC.tsx</code>{" "}and{" "}
@@ -56,13 +56,13 @@ git push -u origin a2`}</CodeBlock>
           requirements from <SectionLink to="1.8" />, now revisited for this chapter.
         </li>
         <li>
-          Push any remaining changes to the <code>a2</code>{" "}branch and
+          Push any remaining changes to the <code>ch2</code>{" "}branch and
           confirm the branch deployment on Vercel reflects them.
         </li>
         <li>
           On <HandInLink id="a2" />{" "}(not in Canvas), submit both the GitHub
           repository URL (pointed at the{" "}
-          <code>a2</code>{" "}branch) and the Vercel deployment URL for that
+          <code>ch2</code>{" "}branch) and the Vercel deployment URL for that
           branch. Disable Vercel&apos;s Deployment Protection on that
           deployment, as in <SectionLink to="1.6" />, so graders can open it without signing in.
         </li>

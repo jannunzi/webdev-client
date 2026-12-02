@@ -11,13 +11,13 @@ export const A2_RUBRIC: AssignmentRubric = {
       id: "delivery",
       title: "Delivery",
       intro:
-        "Push an a2 branch on the same webdev-client repo and submit that branch’s Vercel URL.",
+        "Push a ch2 branch on the same webdev-client repo and submit that branch’s Vercel URL.",
       criteria: [
         {
           id: "a2-delivery-branch",
-          label: "a2 GitHub branch",
+          label: "GitHub repository",
           description:
-            "Create, commit, and push a branch named a2 on the same public repository from A1. Submit your repository’s GitHub URL (the repository root or the …/tree/a2 branch URL both work). The URL must load.",
+            "Create, commit, and push a branch named ch2 on the same public repository from A1. Submit your repository’s GitHub URL (the repository root or the …/tree/ch2 branch URL both work). The URL must load.",
           points: 3,
           bookHref: "/book/ch2#sec-2-5",
           bookLabel: "§2.5",
@@ -26,7 +26,7 @@ export const A2_RUBRIC: AssignmentRubric = {
           id: "a2-delivery-vercel",
           label: "Vercel branch deployment",
           description:
-            "Enable branch deployments so a2 has its own preview URL whose hostname contains -git-a2-, with Deployment Protection off.",
+            "Enable branch deployments so your branch has its own preview URL whose hostname contains -git- (any branch name works), with Deployment Protection off.",
           points: 3,
           bookHref: "/book/ch2#sec-2-5",
           bookLabel: "§2.5",

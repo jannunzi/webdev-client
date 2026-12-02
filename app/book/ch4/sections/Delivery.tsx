@@ -18,8 +18,8 @@ export default function Delivery() {
         data-driven screens against this chapter&apos;s client state side
         by side. Do not open a second repository and do not deploy to a
         different host. The preview URL for branch{" "}
-        <code>a4</code>{" "}should sit next to your{" "}
-        <code>a3</code>{" "}deployment so a grader can open both.
+        <code>ch4</code>{" "}should sit next to your{" "}
+        <code>ch3</code>{" "}deployment so a grader can open both.
       </p>
       <ol>
         <li>
@@ -33,31 +33,31 @@ export default function Delivery() {
           localhost before you branch.
         </li>
         <li>
-          Create a branch named <code>a4</code>, then add, commit, and
+          Create a branch named <code>ch4</code>, then add, commit, and
           push it to the same GitHub repository from{" "}
           <SectionLink to="1.5" />. Work on{" "}
-          <code>a4</code>{" "}for the rest of the chapter so the{" "}
-          <code>a3</code>{" "}branch stays a snapshot of the data-driven
+          <code>ch4</code>{" "}for the rest of the chapter so the{" "}
+          <code>ch3</code>{" "}branch stays a snapshot of the data-driven
           screens. Here is an example of how to add, commit, and push
           your code:
         </li>
       </ol>
-      <CodeBlock language="shell">{`git checkout -b a4
+      <CodeBlock language="shell">{`git checkout -b ch4
 git add .
-git commit -am "a4 client state"
-git push -u origin a4`}</CodeBlock>
+git commit -am "ch4 client state"
+git push -u origin ch4`}</CodeBlock>
       <ol start={3}>
         <li>
-          Deploy the <code>a4</code>{" "}branch to the same Vercel project
+          Deploy the <code>ch4</code>{" "}branch to the same Vercel project
           created in an earlier chapter. Configure the project to deploy
           every branch to its own URL: open the project&apos;s{" "}
           <strong>Settings → Git</strong>{" "}and enable deployments for
           all branches (some Vercel plans expose this under{" "}
           <strong>Build & Deployment → Branches</strong>). From then on,
-          each push to <code>a4</code>{" "}gets its own preview URL that
+          each push to <code>ch4</code>{" "}gets its own preview URL that
           contains the branch name, separate from your{" "}
           <ChapterLink to={3} />{" "}
-          <code>a3</code>{" "}deployment. Confirm the preview loads and
+          <code>ch3</code>{" "}deployment. Confirm the preview loads and
           that you can sign in, add a course, and add a module on that
           URL — not only on localhost.
         </li>
@@ -73,14 +73,14 @@ git push -u origin a4`}</CodeBlock>
           to a different CSS framework for this deliverable.
         </li>
         <li>
-          Push any remaining changes to the <code>a4</code>{" "}branch and
+          Push any remaining changes to the <code>ch4</code>{" "}branch and
           confirm the branch deployment on Vercel reflects them. If you
           fixed a store or a button after the first push, wait for the
           new preview to finish building before you copy the URL.
         </li>
         <li>
           On <HandInLink id="a4" />{" "}(not in Canvas), submit both the
-          GitHub repository URL (pointed at the <code>a4</code>{" "}branch)
+          GitHub repository URL (pointed at the <code>ch4</code>{" "}branch)
           and the Vercel deployment URL for that branch. Disable Vercel&apos;s Deployment Protection
           on that deployment, as in <SectionLink to="1.6" />, so graders
           can open it without signing in. A protected preview that

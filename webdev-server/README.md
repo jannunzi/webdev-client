@@ -11,7 +11,7 @@ repository**:
 ```bash
 cd webdev-server
 git init
-# push to a public GitHub repo named webdev-server (branch a6)
+# push to a public GitHub repo named webdev-server (branch ch6)
 ```
 
 Do **not** nest this server inside `app/` or submit it only as files inside

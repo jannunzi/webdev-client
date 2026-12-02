@@ -16,13 +16,13 @@ export const A5_RUBRIC: AssignmentRubric = {
       id: "delivery",
       title: "Delivery",
       intro:
-        "Push an a5 branch in both repositories (webdev-client and webdev-server), deploy the client to Vercel and the server to Render (or Heroku), and submit the client’s a5 Vercel URL.",
+        "Push a ch5 branch in both repositories (webdev-client and webdev-server), deploy the client to Vercel and the server to Render (or Heroku), and submit the client’s branch preview Vercel URL.",
       criteria: [
         {
           id: "a5-delivery-branch",
-          label: "a5 GitHub branch",
+          label: "GitHub repository",
           description:
-            "Create, commit, and push a branch named a5 on the same webdev-client repository. Submit your repository’s GitHub URL (the repository root or the …/tree/a5 branch URL both work). The URL must load.",
+            "Create, commit, and push a branch named ch5 on the same webdev-client repository. Submit your repository’s GitHub URL (the repository root or the …/tree/ch5 branch URL both work). The URL must load.",
           points: 3,
           bookHref: "/book/ch5#sec-5-7",
           bookLabel: "§5.7",
@@ -31,7 +31,7 @@ export const A5_RUBRIC: AssignmentRubric = {
           id: "a5-delivery-vercel",
           label: "Vercel branch deployment",
           description:
-            "Submit the Vercel address made for your a5 branch (§5.7: each push to a5 gets its own address that contains the branch name). It looks like https://webdev-client-git-a5-yourname.vercel.app — the part before .vercel.app includes -git-a5. Deployment Protection must be off so anyone can open it.",
+            "Submit the Vercel address made for your ch5 branch (§5.7: each push to ch5 gets its own address that contains the branch name). It looks like https://webdev-client-git-ch5-yourname.vercel.app — the part before .vercel.app contains -git- and your branch name (any branch name works). Deployment Protection must be off so anyone can open it.",
           points: 3,
           bookHref: "/book/ch5#sec-5-7",
           bookLabel: "§5.7",

@@ -201,6 +201,18 @@ export function isVercelBranchPreviewHost(hostname: string, branch: string): boo
 }
 
 /**
+ * Any Vercel branch preview: the first DNS label has `-git-<branch>` for some
+ * branch, and the host ends in `.vercel.app`. The branch name is not checked,
+ * so ch6, a6, or any other branch passes (Jose, Dec 2, 2026).
+ */
+export function isAnyVercelBranchPreviewHost(hostname: string): boolean {
+  const host = hostnameOf(hostname);
+  if (!host.endsWith(".vercel.app")) return false;
+  const label = host.split(".")[0] ?? "";
+  return /-git-[a-z0-9]/.test(label);
+}
+
+/**
  * A2-only hint for http:// and schemeless GitHub URLs. Null for other inputs
  * so A1 keeps ASSIGNMENT_STUDENT_COPY.githubFormat.
  */
