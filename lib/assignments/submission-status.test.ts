@@ -97,7 +97,11 @@ describe("student submission status", () => {
     );
     assert.equal(
       statusForAssignment({ assignmentId: "a6", hasSubmission: true }),
-      null,
+      "submitted",
+    );
+    assert.equal(
+      statusForAssignment({ assignmentId: "a6", hasSubmission: false }),
+      "not_submitted",
     );
   });
 

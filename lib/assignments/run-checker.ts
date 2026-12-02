@@ -11,10 +11,11 @@ import {
   type TargetPages,
 } from "./a1-structure";
 import { isTemplatePage } from "./a2-structure";
-import type { AssignmentChecker, AutoVerdict, FetchTextResult } from "./checker-types";
+import type { AssignmentChecker, AutoVerdict, FetchTextResult, RemoteReply } from "./checker-types";
 import type {
   AssignmentCheckProbes,
   AssignmentCheckResult,
+  HtmlFetchResult,
 } from "./check-types";
 import { crawlDeploy, submittedUrlOpens } from "./crawl";
 import {
@@ -377,8 +378,15 @@ function resolveVerdicts(
  * Same-origin fetches for resources a page links (stylesheets), through the
  * checker's probes, cached per run. Only paths on the deploy are fetched.
  */
-/** Remote fetches per run (A5 server probes); more are treated as unreachable. */
+/** Cached remote GETs per run (A5 server probes); more are treated as unreachable. */
 export const REMOTE_FETCH_CAP = 40;
+
+/**
+ * Uncached remote requests per run (A6 reads and the throwaway write).
+ * A full Mongo round-trip is several dozen calls; the cap leaves room
+ * to delete the probe record.
+ */
+export const REMOTE_REQUEST_CAP = 100;
 
 function remoteFetcher(probes: AssignmentCheckProbes): (url: string) => Promise<FetchTextResult> {
   const cache = new Map<string, Promise<FetchTextResult>>();
@@ -404,6 +412,45 @@ function remoteFetcher(probes: AssignmentCheckProbes): (url: string) => Promise<
       .catch((): FetchTextResult => ({ ok: false, missing: false }));
     cache.set(url, pending);
     return pending;
+  };
+}
+
+function remoteRequester(
+  probes: AssignmentCheckProbes,
+): (url: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; json?: unknown }) => Promise<RemoteReply> {
+  let count = 0;
+  return async (raw, init) => {
+    const method = init?.method ?? "GET";
+    if (method !== "GET" && method !== "POST" && method !== "PUT" && method !== "DELETE") {
+      return { ok: false, missing: false, text: "" };
+    }
+    let url: string;
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== "https:") return { ok: false, missing: false, text: "" };
+      url = parsed.href;
+    } catch {
+      return { ok: false, missing: false, text: "" };
+    }
+    if (count >= REMOTE_REQUEST_CAP) return { ok: false, missing: false, text: "" };
+    count += 1;
+    const send = probes.request
+      ? probes.request(url, { method, json: init?.json })
+      : method === "GET"
+        ? probes.getHtml(url)
+        : Promise.resolve<HtmlFetchResult>({
+            ok: false,
+            code: "network",
+            message: "This check has no write probe.",
+          });
+    try {
+      const result = await send;
+      if (result.ok) return { ok: true, status: result.status, text: result.html, missing: false };
+      const missing = isDefiniteNotFound({ path: url, ok: false, status: result.status, code: result.code });
+      return { ok: false, status: result.status, text: result.html ?? "", missing };
+    } catch {
+      return { ok: false, missing: false, text: "" };
+    }
   };
 }
 
@@ -813,6 +860,7 @@ export async function runChecker(
           attempted,
           fetchText: textFetcher(crawled.origin, input.probes),
           fetchRemote: remoteFetcher(input.probes),
+          requestRemote: remoteRequester(input.probes),
         })
       : {};
     const verdicts = config.autoSpecs.map((spec) => ({

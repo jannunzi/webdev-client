@@ -430,7 +430,7 @@ describe("A1 submission form visibility", () => {
       false,
     );
     const otherAssignment = preparePublicAssignmentCheck({
-      assignmentId: "a6",
+      assignmentId: "a9",
       githubUrl: "",
       vercelUrl: "https://jane-a1.vercel.app",
     });
@@ -473,6 +473,8 @@ describe("A3 submission form", () => {
     assert.equal(missingA2GithubMessage("a4", ""), ASSIGNMENT_STUDENT_COPY.a4GithubRequired);
     assert.equal(missingA2GithubMessage("a5", ""), ASSIGNMENT_STUDENT_COPY.a5GithubRequired);
     assert.equal(missingA2GithubMessage("a5", "https://github.com/jane/webdev-client"), null);
+    assert.equal(missingA2GithubMessage("a6", ""), ASSIGNMENT_STUDENT_COPY.a6GithubRequired);
+    assert.equal(missingA2GithubMessage("a6", "https://github.com/jane/webdev-client"), null);
     assert.equal(missingA2GithubMessage("a1", ""), null);
   });
 });

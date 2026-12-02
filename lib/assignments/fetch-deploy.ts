@@ -61,14 +61,31 @@ function rejectIfBlockedFinalUrl(finalUrl: string): HtmlFetchResult | null {
   return null;
 }
 
-export async function fetchDeployHtml(url: string): Promise<HtmlFetchResult> {
+type DeployExchange = {
+  method?: "GET" | "POST" | "PUT" | "DELETE";
+  json?: unknown;
+};
+
+/**
+ * GET stays the default. POST and PUT send JSON. A6 uses this for a
+ * throwaway record after /lab6/status reports Mongo, then deletes it.
+ * The host checks are the same ones GET uses.
+ */
+async function fetchDeployExchange(url: string, init: DeployExchange = {}): Promise<HtmlFetchResult> {
   const parsed = looksLikeDeployUrl(url);
   if (!parsed.ok) {
     return { ok: false, code: "network", message: parsed.message };
   }
+  const method = init.method ?? "GET";
+  const sendJson = init.json !== undefined && (method === "POST" || method === "PUT");
 
   try {
-    const res = await fetchWithTimeout(parsed.href, { method: "GET" });
+    const res = await fetchWithTimeout(parsed.href, {
+      method,
+      ...(sendJson
+        ? { body: JSON.stringify(init.json), headers: { "Content-Type": "application/json" } }
+        : {}),
+    });
     const finalUrl = res.url || parsed.href;
     const blocked = rejectIfBlockedFinalUrl(finalUrl);
     if (blocked) return blocked;
@@ -111,6 +128,22 @@ export async function fetchDeployHtml(url: string): Promise<HtmlFetchResult> {
         : ASSIGNMENT_STUDENT_COPY.vercelUnreachable,
     };
   }
+}
+
+export async function fetchDeployHtml(url: string): Promise<HtmlFetchResult> {
+  return fetchDeployExchange(url, { method: "GET" });
+}
+
+/** JSON GET, POST, PUT, or DELETE. Same blocked-host rules as {@link fetchDeployHtml}. */
+export async function fetchDeployRequest(
+  url: string,
+  init?: DeployExchange,
+): Promise<HtmlFetchResult> {
+  const method = init?.method ?? "GET";
+  if (method !== "GET" && method !== "POST" && method !== "PUT" && method !== "DELETE") {
+    return { ok: false, code: "network", message: "Unsupported method." };
+  }
+  return fetchDeployExchange(url, { method, json: init?.json });
 }
 
 /** Public-repo probe; rate limits and other transient errors never fail a check. */

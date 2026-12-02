@@ -47,7 +47,18 @@ export type UrlProbeResult =
       transient?: boolean;
     };
 
+export type RemoteMethod = "GET" | "POST" | "PUT" | "DELETE";
+
 export type AssignmentCheckProbes = {
   getHtml: (url: string) => Promise<HtmlFetchResult>;
   probeUrl?: (url: string) => Promise<UrlProbeResult>;
+  /**
+   * JSON request to another origin. A6 uses it for one throwaway record
+   * after the server reports Mongo, then deletes that record. Pages still
+   * use getHtml.
+   */
+  request?: (
+    url: string,
+    init?: { method?: RemoteMethod; json?: unknown },
+  ) => Promise<HtmlFetchResult>;
 };
