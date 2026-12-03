@@ -244,6 +244,20 @@ describe("A6 checker (Lab 6 + Mongo routes)", () => {
     });
   }
 
+  it("accepts a todo update sent as PUT /lab6/todos with the id in the body", async () => {
+    const graded = await grade({ todoPutInBody: true });
+    assert.deepEqual(graded.failed, []);
+    assert.equal(graded.points, TOTAL);
+    assert.deepEqual(graded.server.residue(), []);
+  });
+
+  it("still fails the todo item when neither update route exists", async () => {
+    const graded = await grade({ noTodoUpdate: true });
+    assert.deepEqual(graded.failed, ordered(["a6-lab-todos"]));
+    assert.equal(graded.points, TOTAL - pointsOf(["a6-lab-todos"]));
+    assert.deepEqual(graded.server.residue(), []);
+  });
+
   it("still deletes the probe course when update answers 500", async () => {
     const graded = await grade({ coursePutFails: true });
     assert.deepEqual(graded.recheck, ["a6-kambaz-course-crud"]);
@@ -316,6 +330,16 @@ describe("A6 wiring", () => {
       assert.ok(A6_VERIFY_PATHS[row.id], row.id);
       assert.ok((A6_SEED_PATHS as readonly string[]).includes(A6_VERIFY_PATHS[row.id]), row.id);
     }
+  });
+
+  it("gives a sleeping server a long first request", async () => {
+    const timeouts: (number | undefined)[] = [];
+    await wakeA6(`https://${A6_SERVER_HOST}`, async (_url, init) => {
+      timeouts.push(init?.timeoutMs);
+      return { ok: true, missing: false, text: "hi", status: 200 };
+    });
+    assert.deepEqual(timeouts, [A6_WAKE.timeoutMs]);
+    assert.ok(A6_WAKE.timeoutMs >= 40_000);
   });
 
   it("keeps knocking on a sleeping server before probing", async () => {

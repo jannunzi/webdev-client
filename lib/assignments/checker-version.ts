@@ -72,8 +72,12 @@ export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
  *       create, update, or delete keeps the points as a re-check and still
  *       tries to delete the probe record. Turned on for URL submit
  *       (Jose, Dec 2, 2026).
+ *   v2: a sleeping server gets a longer wake (40 s per try, 90 s, all linked
+ *       hosts at once) and a timeout or 502/503/504 is asked again before
+ *       it counts. A todo update may be PUT /lab6/todos/:id or PUT
+ *       /lab6/todos with the id in the body (Piazza @149, Dec 3, 2026).
  */
-export const A6_CHECKER_RULES_VERSION = "a6-rules-v1";
+export const A6_CHECKER_RULES_VERSION = "a6-rules-v2";
 
 /** Short commit of the running deployment, when Vercel provides it. */
 export function deployedCommit(env: Record<string, string | undefined> = process.env): string {

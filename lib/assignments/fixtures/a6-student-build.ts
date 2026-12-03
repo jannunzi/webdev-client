@@ -31,6 +31,10 @@ export type A6ServerOptions = {
   coursePutFails?: boolean;
   /** Sign in always answers 401. */
   signinFails?: boolean;
+  /** Todos update with PUT /lab6/todos and the _id in the body; PUT /:id is 404. */
+  todoPutInBody?: boolean;
+  /** No todo update route at all. */
+  noTodoUpdate?: boolean;
 };
 
 type Doc = Record<string, unknown> & { _id: string };
@@ -123,6 +127,12 @@ export function createA6BookServer(options: A6ServerOptions = {}): A6BookServer 
         });
         return send(201, doc);
       }
+      if (verb === "PUT" && options.todoPutInBody) {
+        const index = todos.findIndex((todo) => todo._id === String(body._id ?? ""));
+        if (index < 0) return send(404, { message: "Todo not found" });
+        if (!options.forgetWrites) todos[index] = { ...todos[index], ...body, _id: todos[index]._id };
+        return send(200, todos[index]);
+      }
     }
 
     const todoOne = /^\/lab6\/todos\/([^/]+)$/.exec(path);
@@ -130,6 +140,7 @@ export function createA6BookServer(options: A6ServerOptions = {}): A6BookServer 
       const id = decodeURIComponent(todoOne[1]);
       const index = todos.findIndex((todo) => todo._id === id);
       if (verb === "GET") return index < 0 ? send(404, { message: "Todo not found" }) : send(200, todos[index]);
+      if (verb === "PUT" && (options.todoPutInBody || options.noTodoUpdate)) return send(404, { message: "Cannot PUT" });
       if (verb === "PUT") {
         if (index < 0) return send(404, { message: "Todo not found" });
         if (!options.forgetWrites) todos[index] = { ...todos[index], ...body, _id: id };

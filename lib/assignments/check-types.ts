@@ -35,6 +35,8 @@ export type HtmlFetchResult =
       html?: string;
       code: "auth_wall" | "http_error" | "network";
       message: string;
+      /** A timeout or dropped connection (not a blocked host): asking again may work. */
+      transient?: boolean;
     };
 
 export type UrlProbeResult =
@@ -59,6 +61,6 @@ export type AssignmentCheckProbes = {
    */
   request?: (
     url: string,
-    init?: { method?: RemoteMethod; json?: unknown },
+    init?: { method?: RemoteMethod; json?: unknown; timeoutMs?: number },
   ) => Promise<HtmlFetchResult>;
 };

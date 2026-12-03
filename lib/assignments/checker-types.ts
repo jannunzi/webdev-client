@@ -78,7 +78,7 @@ export type AutoJudgeContext = {
    */
   requestRemote?: (
     url: string,
-    init?: { method?: RemoteMethod; json?: unknown },
+    init?: { method?: RemoteMethod; json?: unknown; timeoutMs?: number },
   ) => Promise<RemoteReply>;
 };
 
