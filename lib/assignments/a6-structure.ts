@@ -344,8 +344,11 @@ async function todosRound(ask: Ask, server: string): Promise<Round> {
     if (!isObject(body) || fieldOf(body, "title") !== edited || body.completed !== true) return { state: "fail" };
     const done = await readList(ask, server, "/lab6/todos?completed=true");
     if (done.step.kind !== "ok" || !findNamed(done.docs, "title", edited)) return { state: "fail" };
+    // The book never teaches a ?completed= filter. ?completed=true is checked above
+    // (absent before the update, present after). ?completed=false only has to answer.
     const open = await readList(ask, server, "/lab6/todos?completed=false");
-    if (open.step.kind !== "ok" || findNamed(open.docs, "title", edited)) return { state: "fail" };
+    if (open.step.kind === "down") return { state: "down" };
+    if (open.step.kind !== "ok") return { state: "fail" };
     const removed = await call(ask, server, "DELETE", `/lab6/todos/${encodeURIComponent(key)}`);
     if (removed.kind === "down") return { state: "down" };
     if (removed.kind !== "ok") return { state: "fail" };

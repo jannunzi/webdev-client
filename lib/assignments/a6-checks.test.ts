@@ -251,6 +251,12 @@ describe("A6 checker (Lab 6 + Mongo routes)", () => {
     assert.deepEqual(graded.server.residue(), []);
   });
 
+  it("does not require ?completed=false to filter when ?completed=true does", async () => {
+    const graded = await grade({ ignoreCompletedFalse: true });
+    assert.deepEqual(graded.failed, []);
+    assert.equal(graded.points, TOTAL);
+  });
+
   it("still fails the todo item when neither update route exists", async () => {
     const graded = await grade({ noTodoUpdate: true });
     assert.deepEqual(graded.failed, ordered(["a6-lab-todos"]));
@@ -313,14 +319,14 @@ describe("A6 helpers", () => {
 });
 
 describe("A6 wiring", () => {
-  it("is published for URL submit, with the due date still unset", () => {
+  it("is published for URL submit, with its syllabus due date", () => {
     assert.equal(getChecker("a6"), A6_CHECKER);
     assert.equal(criterionCoverage("a6", "a6-kambaz-course-crud"), "auto");
     assert.equal(criterionCoverage("a6", "a6-kambaz-assignments-oyo"), "auto");
     assert.equal(supportsUrlSubmission("a6"), true);
     assert.equal(getAssignment("a6")?.status, "ready");
     assert.equal(getAssignment("a6")?.rubric?.assignmentId, "a6");
-    assert.equal(getAssignment("a6")?.dueDate, undefined);
+    assert.equal(getAssignment("a6")?.dueDate, "2026-12-06");
     const points = getAssignment("a6")?.rubric?.groups.flatMap((group) => group.criteria).reduce((sum, row) => sum + row.points, 0);
     assert.equal(points, 100);
   });
