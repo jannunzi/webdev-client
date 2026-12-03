@@ -183,7 +183,7 @@ function classify(reply: RemoteReply): Step {
   return { kind: "down", status, text: reply.text };
 }
 
-type Ask = (url: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; json?: unknown }) => Promise<RemoteReply>;
+type Ask = (url: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; json?: unknown; timeoutMs?: number }) => Promise<RemoteReply>;
 
 async function call(ask: Ask, server: string, method: "GET" | "POST" | "PUT" | "DELETE", path: string, json?: unknown): Promise<Step> {
   return classify(await ask(`${server}${path}`, { method, json }));
@@ -191,16 +191,18 @@ async function call(ask: Ask, server: string, method: "GET" | "POST" | "PUT" | "
 
 /** Wake-up before the server probes. Tests shrink the pauses. */
 export const A6_WAKE = {
-  attempts: 5,
-  pauseMs: 5_000,
-  budgetMs: 60_000,
+  attempts: 4,
+  pauseMs: 3_000,
+  /** Free Render servers take 20-40 s to answer the first request after a nap. */
+  timeoutMs: 40_000,
+  budgetMs: 90_000,
   sleep: (ms: number) => new Promise<void>((done) => setTimeout(done, ms)),
 };
 
 export async function wakeA6(server: string, ask: Ask): Promise<boolean> {
   const started = Date.now();
   for (let attempt = 0; attempt < A6_WAKE.attempts; attempt += 1) {
-    const step = classify(await ask(attempt === 0 ? `${server}/` : `${server}/?wake=${attempt}`));
+    const step = classify(await ask(attempt === 0 ? `${server}/` : `${server}/?wake=${attempt}`, { method: "GET", timeoutMs: A6_WAKE.timeoutMs }));
     if (step.kind === "ok" || step.kind === "missing" || step.kind === "refused" || step.kind === "rejected") return true;
     if (Date.now() - started + A6_WAKE.pauseMs >= A6_WAKE.budgetMs) break;
     await A6_WAKE.sleep(A6_WAKE.pauseMs);
@@ -218,8 +220,11 @@ async function chooseServer(origins: string[], ask: Ask): Promise<Chosen> {
   let sawDown = false;
   let sawMissing = false;
   let idle: { server: string } | null = null;
-  for (const server of origins.slice(0, 3)) {
-    const woke = await wakeA6(server, ask);
+  const candidates = origins.slice(0, 3);
+  // Wake every candidate at once; a sleeping host should not delay the others.
+  const wakes = candidates.map((server) => wakeA6(server, ask));
+  for (const [index, server] of candidates.entries()) {
+    const woke = await wakes[index];
     if (!woke) {
       sawDown = true;
       continue;
@@ -325,7 +330,12 @@ async function todosRound(ask: Ask, server: string): Promise<Round> {
     const hidden = await readList(ask, server, "/lab6/todos?completed=true");
     if (hidden.step.kind === "down") return { state: "down" };
     if (hidden.step.kind !== "ok" || findNamed(hidden.docs, "title", title)) return { state: "fail" };
-    const updated = await call(ask, server, "PUT", `/lab6/todos/${encodeURIComponent(key)}`, { title: edited, completed: true });
+    let updated = await call(ask, server, "PUT", `/lab6/todos/${encodeURIComponent(key)}`, { title: edited, completed: true });
+    // The book never fixes the update route. A server that takes the id in the
+    // body (PUT /lab6/todos) is as valid as one with :id in the path.
+    if (updated.kind === "missing") {
+      updated = await call(ask, server, "PUT", "/lab6/todos", { _id: key, id: key, title: edited, completed: true });
+    }
     if (updated.kind === "down") return { state: "down" };
     if (updated.kind !== "ok") return { state: "fail" };
     const one = await call(ask, server, "GET", `/lab6/todos/${encodeURIComponent(key)}`);

@@ -417,7 +417,7 @@ function remoteFetcher(probes: AssignmentCheckProbes): (url: string) => Promise<
 
 function remoteRequester(
   probes: AssignmentCheckProbes,
-): (url: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; json?: unknown }) => Promise<RemoteReply> {
+): (url: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; json?: unknown; timeoutMs?: number }) => Promise<RemoteReply> {
   let count = 0;
   return async (raw, init) => {
     const method = init?.method ?? "GET";
@@ -435,7 +435,7 @@ function remoteRequester(
     if (count >= REMOTE_REQUEST_CAP) return { ok: false, missing: false, text: "" };
     count += 1;
     const send = probes.request
-      ? probes.request(url, { method, json: init?.json })
+      ? probes.request(url, { method, json: init?.json, timeoutMs: init?.timeoutMs })
       : method === "GET"
         ? probes.getHtml(url)
         : Promise.resolve<HtmlFetchResult>({
