@@ -33,6 +33,8 @@ export type A6ServerOptions = {
   signinFails?: boolean;
   /** Todos update with PUT /lab6/todos and the _id in the body; PUT /:id is 404. */
   todoPutInBody?: boolean;
+  /** ?completed=false returns every todo (only ?completed=true filters). */
+  ignoreCompletedFalse?: boolean;
   /** No todo update route at all. */
   noTodoUpdate?: boolean;
 };
@@ -115,7 +117,7 @@ export function createA6BookServer(options: A6ServerOptions = {}): A6BookServer 
     if (path === "/lab6/todos") {
       if (verb === "GET") {
         const flag = url.searchParams.get("completed");
-        const list = flag == null ? todos : todos.filter((todo) => String(todo.completed) === flag);
+        const list = flag == null || (flag === "false" && options.ignoreCompletedFalse) ? todos : todos.filter((todo) => String(todo.completed) === flag);
         return send(200, list);
       }
       if (verb === "POST") {

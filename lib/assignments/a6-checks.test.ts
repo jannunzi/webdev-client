@@ -251,6 +251,12 @@ describe("A6 checker (Lab 6 + Mongo routes)", () => {
     assert.deepEqual(graded.server.residue(), []);
   });
 
+  it("does not require ?completed=false to filter when ?completed=true does", async () => {
+    const graded = await grade({ ignoreCompletedFalse: true });
+    assert.deepEqual(graded.failed, []);
+    assert.equal(graded.points, TOTAL);
+  });
+
   it("still fails the todo item when neither update route exists", async () => {
     const graded = await grade({ noTodoUpdate: true });
     assert.deepEqual(graded.failed, ordered(["a6-lab-todos"]));

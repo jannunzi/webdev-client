@@ -75,7 +75,9 @@ export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
  *   v2: a sleeping server gets a longer wake (40 s per try, 90 s, all linked
  *       hosts at once) and a timeout or 502/503/504 is asked again before
  *       it counts. A todo update may be PUT /lab6/todos/:id or PUT
- *       /lab6/todos with the id in the body (Piazza @149, Dec 3, 2026).
+ *       /lab6/todos with the id in the body, and ?completed=false only has to
+ *       answer (the book teaches no filter; ?completed=true is still checked)
+ *       (Piazza @149, Dec 3, 2026).
  */
 export const A6_CHECKER_RULES_VERSION = "a6-rules-v2";
 
