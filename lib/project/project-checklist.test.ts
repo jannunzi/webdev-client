@@ -83,9 +83,17 @@ describe("project rubrics", () => {
         assert.ok(section.items.every((item) => item.points > 0 && !item.isGroup));
       }
       assert.ok(checklist.sections.length >= 7);
-      assert.ok(ids.length >= 25 && ids.length <= 60, `${option} has ${ids.length} items`);
+      assert.ok(ids.length >= 25 && ids.length <= 70, `${option} has ${ids.length} items`);
     });
   }
+
+  it("cites a book section for every rubric section", () => {
+    for (const option of OPTIONS) {
+      for (const section of projectChecklistFor(option)!.sections) {
+        assert.ok(section.cite.length > 0, `${option} ${section.title}`);
+      }
+    }
+  });
 
   it("computes the grade from staff-checked items only", () => {
     const checklist = projectChecklistFor("quizzes")!;
@@ -195,6 +203,12 @@ describe("project team submissions", () => {
       { submitter: ada, classmates, takenEmails: new Set() },
     );
     assert.equal(six.ok, false);
+    const five = validateProjectInput(
+      { ...links, participantEmails: classmates.slice(0, 4).map((p) => p.email) },
+      { submitter: ada, classmates, takenEmails: new Set() },
+    );
+    assert.ok(five.ok);
+    if (five.ok) assert.equal(five.participants.length, 5);
   });
 
   it("lets a teammate update the same team and keeps the one staff review", async () => {

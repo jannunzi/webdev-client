@@ -29,6 +29,7 @@ export function buildProjectChecklist(
     return {
       id: `${rubric.option}.${section.id}`,
       title: section.title,
+      cite: section.cite,
       points: items.reduce((sum, item) => sum + item.points, 0),
       items,
     };

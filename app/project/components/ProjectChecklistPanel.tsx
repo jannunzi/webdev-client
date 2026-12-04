@@ -584,6 +584,10 @@ export default function ProjectChecklistPanel({
               /{section.items.filter((item) => !item.isGroup).length} checked)
             </span>
           </summary>
+          <p className="m-0 px-3 text-xs text-neutral-600">
+            Requirements:{" "}
+            <a href={`/2026/fall/webdev/project/${checklist.option}`}>{section.cite}</a>
+          </p>
           <ul className="m-0 list-none space-y-2 px-3 pb-3 pt-1">
             {section.items.map((item) => (
               <li

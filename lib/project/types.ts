@@ -33,6 +33,8 @@ export type ProjectChecklistSection = {
   title: string;
   /** Sum of the section's item points. */
   points: number;
+  /** Book requirements section(s) this rubric section comes from. */
+  cite: string;
   items: ProjectChecklistItem[];
 };
 
