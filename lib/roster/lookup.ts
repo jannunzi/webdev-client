@@ -2,9 +2,7 @@ import "server-only";
 
 import { isMongoConfigured } from "../config";
 import { getCollection } from "../mongo";
-import { DEMO_ROSTER_STUDENTS, isDemoRosterEmail } from "./demo-students";
-import { normalizeEmail, parseRosterEmailsEnv } from "./emails";
-import { upsertDemoRosterStudents } from "./ensure-demo";
+import { parseRosterEmailsEnv } from "./emails";
 import { matchRoster, rosterIdentityMatchFilter } from "./match";
 import type { CanvasRosterEntry, RosterLookupResult } from "./types";
 import { impersonationRosterMatch } from "./view-mode";
@@ -37,10 +35,9 @@ export async function getRosterCollection() {
  * / Canvas id). find({}) is only a fallback. `$expr` is not used — it can
  * miss or fail on Atlas and hide the Submit URLs fields.
  *
- * Ada Lovelace (`ada@ada.com`) and Bob Marley (`bob@bob.com`) are built-in
- * demo rows. They match even when Atlas is empty or the `find` throws, so
- * staff testing is not blocked on a prior seed. A successful Ada/Bob lookup
- * also upserts those rows when Mongo is reachable.
+ * Every student, including the Ada / Bob test students, is an ordinary
+ * `canvas_roster` row. Only the `CANVAS_ROSTER_EMAILS` env allowlist matches
+ * without an Atlas read.
  */
 function matchBuiltInAllowlists(input: {
   emails: string[];
@@ -56,16 +53,6 @@ function matchBuiltInAllowlists(input: {
   return result.status === "matched" ? result : null;
 }
 
-async function persistDemoRosterIfConfigured(): Promise<void> {
-  if (!isMongoConfigured()) return;
-  try {
-    const collection = await getRosterCollection();
-    await upsertDemoRosterStudents(collection);
-  } catch (error) {
-    console.error("demo roster upsert during lookup failed", error);
-  }
-}
-
 export async function lookupCanvasRoster(input: {
   emails: string[];
   canvasUserIds?: string[];
@@ -75,15 +62,10 @@ export async function lookupCanvasRoster(input: {
   const dummy = impersonationRosterMatch(Boolean(input.impersonating));
   if (dummy) return dummy;
 
-  // Ada / Bob (and CANVAS_ROSTER_EMAILS) match before any Atlas read so a
-  // find({}) failure cannot relabel them as not_configured.
+  // CANVAS_ROSTER_EMAILS matches before any Atlas read so a find({}) failure
+  // cannot relabel an allowlisted tester as not_configured.
   const builtIn = matchBuiltInAllowlists(input);
-  if (builtIn) {
-    if (input.emails.some((email) => isDemoRosterEmail(email))) {
-      await persistDemoRosterIfConfigured();
-    }
-    return builtIn;
-  }
+  if (builtIn) return builtIn;
 
   if (!isMongoConfigured()) {
     return { status: "not_configured" };
@@ -95,8 +77,7 @@ export async function lookupCanvasRoster(input: {
     const collection = await getRosterCollection();
 
     // Targeted read first. find({}) can time out or fail on Atlas and then
-    // relabel a rostered student (chen.rya@…) as not_configured. Ada/Bob
-    // already returned above; real students need this query to succeed.
+    // relabel a rostered student (chen.rya@…) as not_configured.
     const identityFilter = rosterIdentityMatchFilter({
       emails: input.emails,
       canvasUserIds: input.canvasUserIds,
@@ -134,21 +115,6 @@ export async function lookupCanvasRoster(input: {
       .find({})
       .project<CanvasRosterEntry>(ROSTER_MATCH_PROJECTION)
       .toArray();
-    const missingDemo = DEMO_ROSTER_STUDENTS.some(
-      (demo) =>
-        !mongoEntries.some(
-          (row) =>
-            normalizeEmail(row.email) === normalizeEmail(demo.email),
-        ),
-    );
-    if (missingDemo) {
-      try {
-        await upsertDemoRosterStudents(collection);
-      } catch (error) {
-        console.error("demo roster upsert during lookup failed", error);
-      }
-    }
-
     return matchRoster({
       emails: input.emails,
       canvasUserIds: input.canvasUserIds,

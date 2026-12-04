@@ -58,11 +58,11 @@ describe("A1 submit diagnostics", () => {
     assert.equal(a1SubmissionFormState(diagnostics).mode, "fields");
   });
 
-  it("keeps Ada fields when Mongo is off, and labels a real student not_configured", () => {
+  it("keeps env-allowlisted fields when Mongo is off, and labels a real student not_configured", () => {
     const ada = matchRoster({
       emails: ["ada@ada.com"],
       mongoEntries: [],
-      envEmails: [],
+      envEmails: ["ada@ada.com"],
       mongoCount: 0,
     });
     const adaAccess = assignmentSubmitAccess({

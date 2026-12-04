@@ -119,40 +119,15 @@ account emails are all considered.
 While testing a single account, you can set `CANVAS_ROSTER_EMAILS` instead of
 importing.
 
-### Demo students (staff A1 testing)
+### Test students (Ada Lovelace, Bob Marley)
 
-Two fake `canvas_roster` rows exist so staff can Sign up / Sign in and see
-the A1 GitHub + Vercel fields without using real student PII. Roster
-matching is the email string only — these are **not** `@northeastern.edu`
-addresses.
-
-| Name | Email | Section |
-| --- | --- | --- |
-| Ada Lovelace | ada@ada.com | CS4550 CRN 11464 |
-| Bob Marley | bob@bob.com | CS4550 CRN 11464 |
-
-A1 URL submit matches these emails in memory (same path as
-`CANVAS_ROSTER_EMAILS`). Staff do **not** have to seed Atlas before Ada or
-Bob can see the GitHub / Vercel fields. Opening `/assignments/a1` while
-signed in as either address also upserts the rows when Mongo is reachable.
-
-They can still be written to Atlas (`canvas_roster`) so they appear on
-People like imported students:
-
-```bash
-# Local or CI machine that can reach the same Atlas cluster as Vercel:
-npm run roster:seed-demo
-```
-
-Or, signed in as staff on `/people`, click **Ensure demo students**.
-Then create course-website accounts with those exact emails (`ada@ada.com`
-/ `bob@bob.com`) and open `/assignments/a1`. JSON fixture:
-`scripts/fixtures/demo-roster.json`.
-
-If Atlas already has the old `ada.lovelace@northeastern.edu` /
-`bob.marley@northeastern.edu` demo rows, run the seed (or the People
-button) again — it upserts `ada@ada.com` and `bob@bob.com`. Delete the
-old Northeastern demo docs in Atlas if they are still listed on People.
+`ada@ada.com` and `bob@bob.com` are ordinary `canvas_roster` rows in
+`CS4550 CRN 11464`, so staff can sign in as a student and exercise the
+site the way a real student would. They have no special code path: same
+roster match, same teammate picker, same staff queues and grade exports as
+everyone else. Their Canvas and SIS ids are placeholders (`placeholder-…`)
+that cannot collide with real Canvas ids. Canvas roster syncs must leave
+these two emails alone.
 
 A signed-in visitor who is **not** on the roster sees
 “Your account isn’t on the Canvas roster for this course” and **no** graded
@@ -237,7 +212,7 @@ Syllabus unlock/due dates are **display only**. A graded quiz does **not**
 open because “now” is inside that window. Staff (`INSTRUCTOR_EMAILS` /
 `TA_EMAILS`) enable or disable each quiz **per section** on `/quizzes/take`
 (Enable / Disable / Off). While disabled, students see the dates and cannot
-start or submit. Enable CS4550 to test with `ada@ada.com` / `bob@bob.com`,
+start or submit. Enable CS4550 to test with the Ada / Bob test students,
 then Disable again.
 
 ### Answers visible to students (staff only)

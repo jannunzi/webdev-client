@@ -1,4 +1,3 @@
-import { isDemoRosterEmail } from "../roster/demo-students";
 import { emailMatchKeys, normalizeEmail, rosterDocumentEmails } from "../roster/emails";
 import { isStaff } from "../roster/instructors";
 import {
@@ -170,12 +169,6 @@ function emailKeys(emails: readonly string[]): Set<string> {
   return keys;
 }
 
-function isDemoIdentity(emails: readonly string[], canvasUserId?: string): boolean {
-  if (emails.some((email) => isDemoRosterEmail(email))) return true;
-  const id = canvasUserId?.trim();
-  return id === "demo-ada-lovelace" || id === "demo-bob-marley";
-}
-
 function isStaffIdentity(
   emails: readonly string[],
   options?: StaffQueueOptions,
@@ -192,11 +185,7 @@ function excludedRosterEntry(
   options?: StaffQueueOptions,
 ): boolean {
   const emails = rosterDocumentEmails(entry);
-  return (
-    entry.source === "demo" ||
-    isDemoIdentity(emails, entry.canvasUserId) ||
-    isStaffIdentity(emails, options)
-  );
+  return isStaffIdentity(emails, options);
 }
 
 function excludedSubmission(
@@ -204,7 +193,7 @@ function excludedSubmission(
   options?: StaffQueueOptions,
 ): boolean {
   const emails = submissionEmails(doc);
-  return isDemoIdentity(emails, doc.canvasUserId) || isStaffIdentity(emails, options);
+  return isStaffIdentity(emails, options);
 }
 
 /** Every roster mailbox (primary, SIS, aliases) or Canvas user id. */
@@ -248,7 +237,7 @@ function priorNote(doc: AssignmentSubmissionDoc): PriorSubmissionNote {
 /**
  * Newest submission for one canvas_roster student across every linked
  * Clerk account. A document matches any roster email (or Canvas id).
- * Staff and demo accounts are skipped. When `clerkUserId` is set, that
+ * Staff accounts are skipped. When `clerkUserId` is set, that
  * signed-in account's own document matches too, so an older dev-Clerk
  * submission found by `rosterEmail` and a newer production account agree.
  * Staff grading omits `clerkUserId` and still collapses every roster match
@@ -326,7 +315,7 @@ function rowFromSubmission(
 /**
  * Active roster students first. Each student keeps the newest matching
  * submission (`updatedAt`, then `createdAt`). Older matches stay on the row
- * as prior notes and are not extra queue rows. Staff and demo students are
+ * as prior notes and are not extra queue rows. Staff are
  * omitted. Submissions that match nobody else are `unmatched`.
  * Nothing is deleted from the database.
  */
@@ -553,7 +542,7 @@ function countsTowardRoster(row: StaffStudentRow): boolean {
  * Counts for the status dropdown. Call this on the section-filtered queue
  * so the counts follow the section filter.
  * All / Submitted / Not submitted / Graded / Ungraded are roster students only.
- * Staff, demo students, and unmatched submissions are outside those counts.
+ * Staff and unmatched submissions are outside those counts.
  * Unmatched is its own option.
  */
 export function countStaffGradeFilters(
