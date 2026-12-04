@@ -8,7 +8,10 @@ import {
   projectChecklistFor,
   sanitizeStaffReview,
 } from "@/lib/project/checklist";
+import { previewProjectSubmission, type ProjectPreviewResult } from "@/lib/project/preview";
 import { loadSectionClassmates } from "@/lib/project/roster";
+import { listCanvasRoster } from "@/lib/roster/list";
+import { normalizeEmail } from "@/lib/roster/emails";
 import {
   emailsOnOtherTeams,
   saveProjectSubmission,
@@ -132,6 +135,50 @@ export async function saveProjectTeamSubmission(
     const message = error instanceof Error ? error.message : "Could not save.";
     console.error("project submission persist failed", message);
     return { ok: false, message: "Could not save the submission. Try again." };
+  }
+}
+
+/**
+ * Staff "preview as this student". Runs the student's submit checks for the
+ * chosen student (same-section classmates, 5-person cap, one team each) and
+ * returns what would be saved. It never writes: it reads the roster and the
+ * existing teams and calls a pure function.
+ */
+export async function previewProjectTeamSubmission(
+  input: ProjectSubmissionInput & { asEmail: string },
+): Promise<ProjectPreviewResult> {
+  if (!isProjectOption(input.option)) {
+    return { ok: false, message: "Pick a project: Quizzes, Pazza or Open-ended." };
+  }
+  const actor = await resolveProjectActor();
+  if (actor.kind !== "staff") return { ok: false, message: STAFF_ONLY_MESSAGE };
+  const checklist = projectChecklistFor(input.option);
+  if (!checklist) return { ok: false, message: "Unknown project option." };
+  try {
+    const roster = await listCanvasRoster();
+    const wanted = normalizeEmail(input.asEmail);
+    const entry =
+      roster.status === "ok"
+        ? roster.entries.find((row) => row.email && normalizeEmail(row.email) === wanted)
+        : undefined;
+    if (!entry?.email) return { ok: false, message: "That student is not on the course roster." };
+    const email = normalizeEmail(entry.email);
+    const classmates = await loadSectionClassmates({ email, section: entry.section });
+    const docs = await (await projectSubmissionStore()).list();
+    return previewProjectSubmission({
+      input,
+      student: {
+        name: entry.name?.trim() || email,
+        email,
+        canvasUserId: entry.canvasUserId,
+      },
+      classmates,
+      docs,
+      validItemIds: new Set(leafItems(checklist).map((item) => item.id)),
+    });
+  } catch (error) {
+    console.error("project preview failed", error instanceof Error ? error.message : error);
+    return { ok: false, message: "Could not run the preview. Try again." };
   }
 }
 
