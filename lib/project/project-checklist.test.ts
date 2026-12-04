@@ -142,18 +142,28 @@ describe("project rubrics", () => {
 });
 
 describe("classmate picker", () => {
-  it("lists same-section students only, without the submitter or demo rows", () => {
+  it("lists same-section students only, without the submitter, and includes Ada and Bob like anyone else", () => {
     const people = sectionClassmatesFrom(
       [
         { email: "ada.s@northeastern.edu", name: "Ada Student", section: "CS5610-02 CRN 1" },
         { email: "bob.s@northeastern.edu", name: "Bob Student", section: "CS5610-02 CRN 1" },
         { email: "zed@northeastern.edu", name: "Zed", section: "CS5610-09 CRN 2" },
-        { email: "ada@ada.com", name: "Ada Lovelace", section: "CS5610-02", source: "demo" },
+        { email: "ada@ada.com", name: "Ada Lovelace", section: "CS5610-02" },
         { email: "amy@northeastern.edu", name: "Amy", section: "CS5610-02" },
       ],
       { email: "ada.s@northeastern.edu", section: "CS5610-02" },
     );
-    assert.deepEqual(people.map((p) => p.name), ["Amy", "Bob Student"]);
+    assert.deepEqual(people.map((p) => p.name), ["Ada Lovelace", "Amy", "Bob Student"]);
+    const asAda = sectionClassmatesFrom(
+      [
+        { email: "ada@ada.com", name: "Ada Lovelace", section: "CS4550 CRN 11464" },
+        { email: "bob@bob.com", name: "Bob Marley", section: "CS4550 CRN 11464" },
+        { email: "amy@northeastern.edu", name: "Amy", section: "CS4550 CRN 11464" },
+        { email: "zed@northeastern.edu", name: "Zed", section: "CS5610-09 CRN 2" },
+      ],
+      { email: "ada@ada.com", section: "CS4550 CRN 11464" },
+    );
+    assert.deepEqual(asAda.map((p) => p.name), ["Amy", "Bob Marley"]);
     assert.deepEqual(sectionClassmatesFrom([], { email: "x@y.edu" }), []);
   });
 });

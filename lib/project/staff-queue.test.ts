@@ -27,7 +27,7 @@ const roster: CanvasRosterEntry[] = [
   { email: "cat@northeastern.edu", name: "Cat", section: "CS4550 CRN 11464" },
   { email: "dan@northeastern.edu", name: "Dan", section: "CS5610-02" },
   { email: "eve@northeastern.edu", name: "Eve", section: "CS5610-09" },
-  { email: "ada@ada.com", name: "Ada Lovelace", section: "CS4550 CRN 11464", source: "demo" },
+  { email: "ada@ada.com", name: "Ada Lovelace", section: "CS4550 CRN 11464" },
 ];
 
 const teamAB: ProjectStaffTeam = {
@@ -88,7 +88,7 @@ describe("project staff queue", () => {
     const zoe = queue.find((row) => row.key === "zoe@northeastern.edu");
     assert.equal(zoe?.unmatched, true);
     assert.equal(zoe?.teamId, "t2");
-    assert.equal(queue.find((row) => row.email === "ada@ada.com")?.demo, true);
+    assert.equal(queue.find((row) => row.email === "ada@ada.com")?.unmatched, undefined);
   });
 
   it("lists the same section labels as the roster, then filters like the assignment grader", () => {
@@ -163,7 +163,7 @@ describe("project staff queue", () => {
     assert.equal(label("amy@northeastern.edu"), "Amy · Quizzes · graded (82%)");
     assert.equal(label("dan@northeastern.edu"), "Dan · Pazza · ungraded");
     assert.equal(label("cat@northeastern.edu"), "Cat · not submitted");
-    assert.equal(label("ada@ada.com"), "Ada Lovelace (demo) · not submitted");
+    assert.equal(label("ada@ada.com"), "Ada Lovelace · not submitted");
     assert.equal(label("zoe@northeastern.edu"), "Zoe Outsider · unmatched");
   });
 });

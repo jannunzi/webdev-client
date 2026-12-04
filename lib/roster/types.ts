@@ -8,7 +8,7 @@ export type CanvasRosterEntry = {
   emails?: string[];
   name?: string;
   section?: string;
-  source?: "mongo" | "env" | "csv" | "json" | "impersonation" | "demo";
+  source?: "mongo" | "env" | "csv" | "json" | "impersonation";
   importedAt?: Date;
 };
 

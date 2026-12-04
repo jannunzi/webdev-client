@@ -1,6 +1,5 @@
 import { courseOfferings, termSortKey, type CourseOffering, type CourseTerm } from "../courses/offerings";
 import { staffRowSectionLabel, resolveStaffSectionFilter } from "../assignments/staff";
-import { isDemoRosterEmail } from "../roster/demo-students";
 import { compareSectionLabels } from "../roster/sections";
 import type { CanvasRosterEntry } from "../roster/types";
 import { normalizeProjectEmail } from "./submission";
@@ -103,8 +102,6 @@ export type ProjectStaffRow = {
   email: string;
   name: string;
   section?: string;
-  /** Built-in demo student (Ada, Bob). */
-  demo?: boolean;
   /** On a team but not on the course roster. */
   unmatched?: boolean;
   hasSubmission: boolean;
@@ -117,7 +114,7 @@ export type ProjectStaffRow = {
 };
 
 function rowFor(
-  person: { name: string; email: string; section?: string; demo?: boolean; unmatched?: boolean },
+  person: { name: string; email: string; section?: string; unmatched?: boolean },
   team: ProjectStaffTeam | undefined,
 ): ProjectStaffRow {
   return {
@@ -125,7 +122,6 @@ function rowFor(
     email: normalizeProjectEmail(person.email),
     name: person.name,
     ...(person.section?.trim() ? { section: person.section.trim() } : {}),
-    ...(person.demo ? { demo: true } : {}),
     ...(person.unmatched ? { unmatched: true } : {}),
     hasSubmission: Boolean(team),
     graded: Boolean(team?.graded),
@@ -161,7 +157,6 @@ export function buildProjectStaffQueue(
           name: entry.name?.trim() || email,
           email,
           section: entry.section,
-          demo: isDemoRosterEmail(email),
         },
         teamByEmail.get(email),
       ),
@@ -354,7 +349,7 @@ export function projectStudentOptionLabel(row: ProjectStaffRow): string {
     pazza: "Pazza",
     "open-ended": "Open-ended",
   };
-  const name = row.demo ? `${row.name} (demo)` : row.name;
+  const name = row.name;
   if (row.unmatched) return `${name} · unmatched`;
   if (!row.hasSubmission || !row.option) return `${name} · not submitted`;
   const status = row.graded

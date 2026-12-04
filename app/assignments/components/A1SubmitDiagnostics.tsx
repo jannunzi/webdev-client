@@ -6,8 +6,8 @@ function yn(value: boolean): string {
 
 /**
  * Staff-only A1 gate dump. Students never see this. Use it to tell
- * “Ada works because demo match skips Atlas” from “this session cannot
- * read canvas_roster” vs “signed-in email is not on the roster.”
+ * “this session cannot read canvas_roster” from “signed-in email is not
+ * on the roster.”
  */
 export default function A1SubmitDiagnostics({
   data,
@@ -56,8 +56,7 @@ export default function A1SubmitDiagnostics({
         <dd className="m-0">{yn(data.hasNortheasternEmail)}</dd>
       </dl>
       <p className="mb-0 mt-3 text-neutral-700">
-        Ada/Bob can show URL fields when Mongo is off (built-in demo match).
-        A real student needs this page to read the Atlas target above. If
+        Every student needs this page to read the Atlas target above. If
         People is empty or the count is unreadable while Compass has rows,
         the app is on a different database or <code>MONGODB_URI</code> is
         missing on this deployment.

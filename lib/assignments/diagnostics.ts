@@ -34,8 +34,7 @@ function hasNortheasternMailbox(emails: readonly string[]): boolean {
 
 /**
  * Staff-only A1 gate breakdown. Distinguishes “Mongo env missing”
- * (Ada still works via the built-in demo match) from “signed-in email
- * is not on canvas_roster.”
+ * from “signed-in email is not on canvas_roster.”
  */
 export function buildA1GateDiagnostics(input: {
   assignmentId: string;

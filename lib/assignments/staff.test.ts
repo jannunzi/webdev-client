@@ -688,7 +688,7 @@ describe("duplicate submissions, staff, and demo students", () => {
     assert.match(priorSubmissionLabel(queue[0].priorSubmissions), /pat-old.vercel.app/);
   });
 
-  it("drops instructor, TA, and demo students from every count", () => {
+  it("drops instructor and TA from every count", () => {
     const queue = buildStaffStudentQueue(
       [
         {
@@ -700,19 +700,6 @@ describe("duplicate submissions, staff, and demo students", () => {
           email: "jannunzi@gmail.com",
           name: "Jose",
           section: "CS4550 CRN 11464",
-        },
-        {
-          email: "ada@ada.com",
-          name: "Ada Lovelace",
-          section: "CS4550 CRN 11464",
-          source: "demo",
-          canvasUserId: "demo-ada-lovelace",
-        },
-        {
-          email: "bob@bob.com",
-          name: "Bob Marley",
-          section: "CS5610-02 CRN 17395",
-          source: "demo",
         },
       ],
       [
@@ -759,6 +746,42 @@ describe("duplicate submissions, staff, and demo students", () => {
     });
     assert.equal(widened.filter, "unmatched");
     assert.equal(widened.student?.email, "stranger@gmail.com");
+  });
+
+  it("counts Ada and Bob like any other student", () => {
+    const queue = buildStaffStudentQueue(
+      [
+        {
+          email: "ada@ada.com",
+          name: "Ada Lovelace",
+          section: "CS4550 CRN 11464",
+          canvasUserId: "placeholder-ada-lovelace",
+        },
+        {
+          email: "bob@bob.com",
+          name: "Bob Marley",
+          section: "CS4550 CRN 11464",
+          canvasUserId: "placeholder-bob-marley",
+        },
+      ],
+      [
+        submission({
+          clerkUserId: "ada",
+          email: "ada@ada.com",
+          vercelUrl: "https://ada.vercel.app",
+        }),
+      ],
+      options,
+    );
+    assert.deepEqual(
+      queue.map((row) => row.email),
+      ["ada@ada.com", "bob@bob.com"],
+    );
+    const counts = countStaffGradeFilters(queue);
+    assert.deepEqual(
+      [counts.all, counts.submitted, counts["not-submitted"], counts.unmatched],
+      [2, 1, 1, 0],
+    );
   });
 
   it("matches QA count parity for a 136-student roster with 10 duplicate submissions", () => {
@@ -822,30 +845,12 @@ describe("duplicate submissions, staff, and demo students", () => {
         section: "CS4550 CRN 11464",
         canvasUserId: "jose",
       },
-      {
-        email: "ada@ada.com",
-        name: "Ada Lovelace",
-        section: "CS4550 CRN 11464",
-        canvasUserId: "demo-ada-lovelace",
-        sisLoginId: undefined,
-      },
-      {
-        email: "bob@bob.com",
-        name: "Bob Marley",
-        section: "CS5610-02 CRN 17395",
-        canvasUserId: "demo-bob-marley",
-      },
     );
     submissions.push(
       submission({
         clerkUserId: "jose",
         email: "jannunzi@gmail.com",
         vercelUrl: "https://jose.vercel.app",
-      }),
-      submission({
-        clerkUserId: "ada",
-        email: "ada@ada.com",
-        vercelUrl: "https://ada.vercel.app",
       }),
     );
 
@@ -882,7 +887,7 @@ describe("duplicate submissions, staff, and demo students", () => {
     );
     assert.equal(differentUrl.length, 3);
     assert.equal(
-      queue.some((row) => row.email === "jannunzi@gmail.com" || row.email === "ada@ada.com"),
+      queue.some((row) => row.email === "jannunzi@gmail.com"),
       false,
     );
 

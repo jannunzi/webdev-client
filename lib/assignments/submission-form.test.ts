@@ -12,10 +12,29 @@ import {
   submissionGateCopy,
   type SubmissionGateReason,
 } from "./submission-form";
-import { DEMO_ROSTER_STUDENTS } from "../roster/demo-students";
+import type { CanvasRosterEntry } from "../roster/types";
 import { matchRoster } from "../roster/match";
 import { mergeClerkRosterEmailSources, normalizeEmail } from "../roster/emails";
 import type { AssignmentSubmitGate } from "./access";
+
+const TEST_STUDENTS: readonly CanvasRosterEntry[] = [
+  {
+    name: "Ada Lovelace",
+    email: "ada@ada.com",
+    section: "CS4550 CRN 11464",
+    canvasUserId: "placeholder-ada-lovelace",
+    sisUserId: "placeholder-ada-lovelace",
+    source: "manual" as CanvasRosterEntry["source"],
+  },
+  {
+    name: "Bob Marley",
+    email: "bob@bob.com",
+    section: "CS4550 CRN 11464",
+    canvasUserId: "placeholder-bob-marley",
+    sisUserId: "placeholder-bob-marley",
+    source: "manual" as CanvasRosterEntry["source"],
+  },
+];
 
 function deny(code: Exclude<AssignmentSubmitGate, { ok: true }>["code"]) {
   return { ok: false as const, code };
@@ -23,12 +42,12 @@ function deny(code: Exclude<AssignmentSubmitGate, { ok: true }>["code"]) {
 
 describe("A1 submission form visibility", () => {
   it("shows GitHub and Vercel fields for a signed-in rostered student", () => {
-    const ada = DEMO_ROSTER_STUDENTS[0];
+    const ada = TEST_STUDENTS[0];
     const roster = matchRoster({
       emails: ["  ADA@ADA.COM "],
-      mongoEntries: [...DEMO_ROSTER_STUDENTS],
+      mongoEntries: [...TEST_STUDENTS],
       envEmails: [],
-      mongoCount: DEMO_ROSTER_STUDENTS.length,
+      mongoCount: TEST_STUDENTS.length,
     });
     assert.equal(roster.status, "matched");
     if (roster.status === "matched") {
@@ -48,7 +67,7 @@ describe("A1 submission form visibility", () => {
     });
   });
 
-  it("shows URL fields for Ada even when canvas_roster has no demo row", () => {
+  it("treats Ada like any student: not on the roster when canvas_roster has no row", () => {
     const roster = matchRoster({
       emails: ["ada@ada.com"],
       mongoEntries: [
@@ -60,11 +79,7 @@ describe("A1 submission form visibility", () => {
       envEmails: [],
       mongoCount: 1,
     });
-    assert.equal(roster.status, "matched");
-    if (roster.status === "matched") {
-      assert.equal(roster.entry.name, "Ada Lovelace");
-      assert.equal(roster.entry.source, "demo");
-    }
+    assert.equal(roster.status, "not_on_roster");
 
     const access = assignmentSubmitAccess({
       signedIn: true,
@@ -72,19 +87,15 @@ describe("A1 submission form visibility", () => {
       isActualStaff: false,
       roster,
     });
-    assert.equal(access.ok, true);
-    assert.deepEqual(a1SubmissionFormState({ canSubmit: true }), {
-      mode: "fields",
-      gateReason: null,
-    });
+    assert.equal(access.ok, false);
   });
 
-  it("shows URL fields for Ada when Atlas is empty (no seed required)", () => {
+  it("shows URL fields for a student found by a roster document", () => {
     const roster = matchRoster({
       emails: ["  Bob@Bob.com "],
-      mongoEntries: [],
+      mongoEntries: [...TEST_STUDENTS],
       envEmails: [],
-      mongoCount: 0,
+      mongoCount: TEST_STUDENTS.length,
     });
     assert.equal(roster.status, "matched");
 
@@ -223,9 +234,9 @@ describe("A1 submission form visibility", () => {
   it("shows an explicit off-roster message instead of a blank form", () => {
     const roster = matchRoster({
       emails: ["stranger@northeastern.edu"],
-      mongoEntries: [...DEMO_ROSTER_STUDENTS],
+      mongoEntries: [...TEST_STUDENTS],
       envEmails: [],
-      mongoCount: DEMO_ROSTER_STUDENTS.length,
+      mongoCount: TEST_STUDENTS.length,
     });
     assert.equal(roster.status, "not_on_roster");
 
@@ -262,9 +273,9 @@ describe("A1 submission form visibility", () => {
   it("keeps save behind canSubmit while Run checks stays available", () => {
     const ada = matchRoster({
       emails: ["ada@ada.com"],
-      mongoEntries: [],
+      mongoEntries: [...TEST_STUDENTS],
       envEmails: [],
-      mongoCount: 0,
+      mongoCount: TEST_STUDENTS.length,
     });
     const allowed = resolveA1SubmitVisibility({
       assignmentId: "a1",

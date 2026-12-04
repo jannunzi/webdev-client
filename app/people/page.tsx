@@ -16,7 +16,6 @@ import {
   getEffectiveStaffAccess,
   isImpersonatingStudent,
 } from "@/lib/roster/staff-access";
-import EnsureDemoStudents from "./components/EnsureDemoStudents";
 import PeopleAuthBar from "./components/PeopleAuthBar";
 import PeopleRoster from "./components/PeopleRoster";
 
@@ -109,11 +108,9 @@ async function PeoplePageBody({ section }: { section?: string }) {
         <StatusPanel title="Canvas roster has not been loaded" tone="warn">
           <p>
             There are no documents in <code>canvas_roster</code>. Import a
-            Canvas People CSV with <code>npm run roster:import</code>, or
-            add the Ada / Bob test rows below so staff can exercise A1.
+            Canvas People CSV with <code>npm run roster:import</code>.
           </p>
         </StatusPanel>
-        <EnsureDemoStudents />
       </>
     );
   }
@@ -145,7 +142,6 @@ async function PeoplePageBody({ section }: { section?: string }) {
         . If Compass shows a student who is missing here, the app is on a
         different database than the one you imported.
       </p>
-      <EnsureDemoStudents />
       <PeopleRoster groups={groups} selectedSection={selectedSection} />
     </>
   );
