@@ -43,9 +43,12 @@ export type ProjectSubmissionStore = {
   findByParticipantEmails(emails: string[]): Promise<ProjectSubmissionDoc | null>;
   /** Insert or replace by teamId. */
   upsert(doc: ProjectSubmissionDoc): Promise<void>;
-  /** Writes only the staff review. Never touches URLs or the submit time. */
+  /** Writes only the official staff review. Never touches URLs or the submit time. */
   setStaffReview(teamId: string, review: ProjectStaffReview): Promise<boolean>;
-  /** Writes only the team's self-check. */
+  /**
+   * Legacy student self-check field. New writes are rejected in the API;
+   * kept so leftover practice ticks can be read without treating them as a grade.
+   */
   setSelfChecked(teamId: string, selfChecked: string[]): Promise<boolean>;
   list(): Promise<ProjectSubmissionDoc[]>;
 };
@@ -58,6 +61,7 @@ export type ProjectSubmissionInput = {
   backendRepoUrl: string;
   /** Classmates picked from the same section, by roster email. */
   participantEmails: string[];
+  /** Ignored. Practice ticks are local only and are never persisted. */
   selfChecked?: string[];
 };
 
@@ -228,8 +232,9 @@ export function validateProjectInput(
 }
 
 /**
- * Save the team's links, members and self-check. Updating an existing team
- * keeps its id, first submitter, first submit time and the staff review.
+ * Save the team's links and members. Updating an existing team keeps its
+ * id, first submitter, first submit time, leftover self-checks and the
+ * official staff review. Student rubric ticks are never written here.
  */
 export async function saveProjectSubmission(
   store: ProjectSubmissionStore,
@@ -240,7 +245,6 @@ export async function saveProjectSubmission(
     actorEmail?: string;
     option: ProjectOption;
     links: Extract<ValidatedProjectInput, { ok: true }>;
-    selfChecked: string[];
     identity?: ProjectSubmissionIdentity;
     now?: Date;
   },
@@ -257,7 +261,7 @@ export async function saveProjectSubmission(
     frontendRepoUrl: input.links.frontendRepoUrl,
     backendRepoUrl: input.links.backendRepoUrl,
     participants: input.links.participants,
-    selfChecked: input.selfChecked,
+    selfChecked: existing?.selfChecked ?? [],
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
     ...(input.actorEmail ? { updatedByEmail: input.actorEmail } : {}),
@@ -283,7 +287,9 @@ export function toProjectSubmissionView(
     frontendRepoUrl: doc.frontendRepoUrl,
     backendRepoUrl: doc.backendRepoUrl,
     participants: doc.participants,
-    selfChecked: doc.selfChecked ?? [],
+    // Leftover student ticks stay in the database but are not a grade and
+    // are not sent to the client as a pre-filled practice checklist.
+    selfChecked: [],
     submitterName: doc.name,
     submitterEmail: doc.email ?? doc.rosterEmail,
     section: doc.section,

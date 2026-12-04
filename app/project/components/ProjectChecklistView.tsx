@@ -119,7 +119,8 @@ const NOTICE_CLASS =
 
 /**
  * The project submission and rubric page. Students pick their project,
- * submit links and same-section teammates, and self-check. Staff see every
+ * submit links and same-section teammates, and may tick a local practice
+ * checklist. Only staff can save the official grade. Staff see every
  * team and grade one team at a time (open by ?team= or any member's
  * ?student=email); the grade is shared by the whole team.
  */
@@ -281,9 +282,10 @@ export default async function ProjectChecklistView({
           <p className="mt-4 text-[1.05rem] text-neutral-800">
             Pick your project, submit your live demo and GitHub links, and add
             your teammates from your section. Only one team member submits;
-            every teammate sees the same submission. During the demo the TA or
-            instructor checks each rubric item; only their checks count, and
-            the whole team gets the same grade.
+            every teammate sees the same submission. You can tick the practice
+            checklist to see a potential grade; those ticks are not saved.
+            During the demo the TA or instructor fills in the official grade,
+            and the whole team gets the same grade.
           </p>
         }
       />

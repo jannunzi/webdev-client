@@ -235,7 +235,6 @@ describe("project team submissions", () => {
       actorClerkUserId: "user-ada",
       option: "quizzes",
       links: first,
-      selfChecked: [],
       now: new Date("2026-12-04T10:00:00Z"),
     });
     await store.setStaffReview("team-1", { ...emptyStaffReview(), overallComment: "good", released: true });
@@ -259,7 +258,6 @@ describe("project team submissions", () => {
       actorClerkUserId: "user-bob",
       option: "pazza",
       links: update,
-      selfChecked: ["x"],
       now: new Date("2026-12-05T10:00:00Z"),
     });
     assert.equal(updated.teamId, "team-1");

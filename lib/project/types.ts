@@ -81,7 +81,10 @@ export type ProjectSubmissionView = {
   frontendRepoUrl: string;
   backendRepoUrl: string;
   participants: ProjectParticipant[];
-  /** The team's own self-check. Never counts toward the grade. */
+  /**
+   * Unused on the client: practice ticks are local-only. Official checks
+   * live on `staffReview`. Kept empty so leftover DB values are not shown.
+   */
   selfChecked: string[];
   submitterName?: string;
   submitterEmail?: string;

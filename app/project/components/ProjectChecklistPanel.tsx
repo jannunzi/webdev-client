@@ -3,7 +3,6 @@
 import { useMemo, useState, useTransition } from "react";
 import {
   previewProjectTeamSubmission,
-  saveProjectSelfCheck,
   saveProjectStaffReview,
   saveProjectTeamSubmission,
 } from "../checklist-actions";
@@ -12,6 +11,7 @@ import {
   effectivePoints,
   emptyStaffReview,
 } from "@/lib/project/checklist";
+import { PRACTICE_CHECKLIST_LABEL } from "@/lib/project/grade-access";
 import type {
   ProjectChecklist,
   ProjectChecklistItem,
@@ -83,9 +83,7 @@ export default function ProjectChecklistPanel({
   const [backendRepoUrl, setBackendRepoUrl] = useState(
     submission?.backendRepoUrl ?? "",
   );
-  const [selfChecked, setSelfChecked] = useState<string[]>(
-    submission?.selfChecked ?? [],
-  );
+  const [selfChecked, setSelfChecked] = useState<string[]>([]);
   const [hasSubmission, setHasSubmission] = useState(submission !== null);
   const [review, setReview] = useState<ProjectStaffReview>(
     initialReview ?? emptyStaffReview(),
@@ -109,6 +107,11 @@ export default function ProjectChecklistPanel({
     () => (teamReview ? computeProjectGrade(checklist, teamReview) : null),
     [checklist, teamReview],
   );
+  const practiceGrade = useMemo(
+    () => computeProjectGrade(checklist, { ...emptyStaffReview(), checked: selfChecked }),
+    [checklist, selfChecked],
+  );
+  const showPractice = mode === "student" || mode === "readonly";
 
   function updateReview(patch: Partial<ProjectStaffReview>) {
     setReview((current) => ({ ...current, ...patch }));
@@ -143,11 +146,6 @@ export default function ProjectChecklistPanel({
       ? selfChecked.filter((id) => id !== item.id)
       : [...selfChecked, item.id];
     setSelfChecked(next);
-    if (hasSubmission && canPersist) {
-      startTransition(async () => {
-        await saveProjectSelfCheck({ selfChecked: next });
-      });
-    }
   }
 
   function submitTeam(event: React.FormEvent<HTMLFormElement>) {
@@ -165,7 +163,6 @@ export default function ProjectChecklistPanel({
         frontendRepoUrl,
         backendRepoUrl,
         participantEmails: memberEmails,
-        selfChecked,
       };
       const result = previewAs
         ? await previewProjectTeamSubmission({ ...payload, asEmail: previewAs })
@@ -277,7 +274,10 @@ export default function ProjectChecklistPanel({
                     name="project-option"
                     value={value}
                     checked={option === value}
-                    onChange={() => setOption(value)}
+                    onChange={() => {
+                      setOption(value);
+                      setSelfChecked([]);
+                    }}
                   />
                   {OPTION_LABELS[value]}
                 </label>
@@ -533,15 +533,17 @@ export default function ProjectChecklistPanel({
 
       {mode === "student" && teamReview && teamGrade ? (
         <section
-          aria-label="Your project grade"
+          aria-label="Official project grade"
+          data-testid="official-project-grade"
           className="mb-6 rounded-lg border-2 border-green-700 bg-green-50 p-4"
         >
           <h2 className="mt-0 mb-1 text-lg font-semibold">
-            Project grade: {formatPoints(teamGrade.earnedPoints)} /{" "}
+            Official project grade: {formatPoints(teamGrade.earnedPoints)} /{" "}
             {formatPoints(teamGrade.totalPoints)} ({formatPoints(teamGrade.percent)}%)
           </h2>
           <p className="my-1 text-sm">
-            Set by your TA or instructor during the demo.
+            Set by your TA or instructor during the demo. This is the official
+            grade. The practice checklist below is only a preview.
           </p>
           {teamReview.adjustment !== 0 ? (
             <p className="my-1 text-sm">
@@ -558,6 +560,26 @@ export default function ProjectChecklistPanel({
         </section>
       ) : null}
 
+      {showPractice ? (
+        <section
+          aria-label="Practice checklist"
+          data-testid="practice-checklist"
+          className="mb-6 rounded-lg border border-amber-500 bg-amber-50 p-4"
+        >
+          <h2 className="mt-0 mb-1 text-lg font-semibold">{PRACTICE_CHECKLIST_LABEL}</h2>
+          <p className="my-1 text-sm text-neutral-800" data-testid="practice-grade">
+            Potential grade: {formatPoints(practiceGrade.earnedPoints)} /{" "}
+            {formatPoints(practiceGrade.totalPoints)} ({formatPoints(practiceGrade.percent)}%)
+            {" "}— not official
+          </p>
+          <p className="mb-0 mt-1 text-sm text-neutral-700">
+            Tick the items below to see a potential score. These ticks stay in
+            this browser only and are never saved. Only a TA or the instructor
+            can edit and save the official grade during your demo.
+          </p>
+        </section>
+      ) : null}
+
       <h2 className="mb-1 text-xl font-semibold">
         {OPTION_LABELS[checklist.option]} rubric ({formatPoints(checklist.totalPoints)} points)
       </h2>
@@ -568,10 +590,8 @@ export default function ProjectChecklistPanel({
       ) : null}
       <p className="mt-0 mb-4 text-sm text-neutral-700">
         {mode === "staff"
-          ? "Staff checks decide the grade for the whole team. The team's own self-check is shown as a small mark."
-          : mode === "student"
-            ? "Your checks are a self-check to prepare for the demo. They do not count toward the grade. Staff check each requirement during the demo."
-            : "Teams use this list to prepare for the demo."}
+          ? "Staff checks decide the official grade for the whole team. Save the review after the demo."
+          : PRACTICE_CHECKLIST_LABEL + "."}
       </p>
 
       {checklist.sections.map((section) => (
@@ -618,14 +638,6 @@ export default function ProjectChecklistPanel({
                       />
                       <label htmlFor={item.id} className="flex-1">
                         {item.text}
-                        {selfCheckedSet.has(item.id) ? (
-                          <span
-                            className="ml-2 text-xs text-neutral-500"
-                            title="The team checked this themselves"
-                          >
-                            (team ✓)
-                          </span>
-                        ) : null}
                       </label>
                       <label className="flex items-center gap-1 text-xs text-neutral-600">
                         pts
@@ -649,7 +661,7 @@ export default function ProjectChecklistPanel({
                       onChange={(event) => setComment(item, event.target.value)}
                     />
                   </div>
-                ) : mode === "student" ? (
+                ) : (
                   <div>
                     <label className="flex items-start gap-2">
                       <input
@@ -666,26 +678,21 @@ export default function ProjectChecklistPanel({
                         <span
                           className="text-xs text-neutral-700"
                           aria-label={
-                            teamChecked.has(item.id) ? "Staff checked" : "Staff did not check"
+                            teamChecked.has(item.id)
+                              ? "Official staff check"
+                              : "Official staff did not check"
                           }
                         >
-                          {teamChecked.has(item.id) ? "✅ staff" : "⬜ staff"}
+                          {teamChecked.has(item.id) ? "✅ official" : "⬜ official"}
                         </span>
                       ) : null}
                     </label>
                     {teamReview?.comments[item.id] ? (
                       <p className="my-1 ml-6 text-xs text-neutral-700">
-                        Staff: {teamReview.comments[item.id]}
+                        Official: {teamReview.comments[item.id]}
                       </p>
                     ) : null}
                   </div>
-                ) : (
-                  <p className="m-0">
-                    ☐ {item.text}{" "}
-                    <span className="text-xs text-neutral-600">
-                      ({formatPoints(item.points)} pts)
-                    </span>
-                  </p>
                 )}
               </li>
             ))}

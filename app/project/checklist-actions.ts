@@ -23,6 +23,7 @@ import {
 } from "@/lib/project/submission";
 import { projectSubmissionStore } from "@/lib/project/submissions";
 import type { ProjectStaffReview, ProjectSubmissionView } from "@/lib/project/types";
+import { canWriteOfficialGrade, canWriteRubricChecks } from "@/lib/project/grade-access";
 import { resolveProjectActor, type ProjectActor } from "./checklist-auth";
 
 export type ProjectActionResult =
@@ -95,9 +96,6 @@ export async function saveProjectTeamSubmission(
         errors: validated.errors,
       };
     }
-    const validIds = new Set(leafItems(checklist).map((item) => item.id));
-    const selfChecked = [...new Set(input.selfChecked ?? [])].filter((id) => validIds.has(id));
-
     if (!actor.canPersist) {
       return {
         ok: true,
@@ -110,7 +108,7 @@ export async function saveProjectTeamSubmission(
           frontendRepoUrl: validated.frontendRepoUrl,
           backendRepoUrl: validated.backendRepoUrl,
           participants: validated.participants,
-          selfChecked,
+          selfChecked: [],
           updatedAt: new Date().toISOString(),
         },
       };
@@ -123,7 +121,6 @@ export async function saveProjectTeamSubmission(
       actorEmail: submitterEmail,
       option: input.option,
       links: validated,
-      selfChecked,
       identity: actor.identity,
     });
     return {
@@ -182,28 +179,24 @@ export async function previewProjectTeamSubmission(
   }
 }
 
-/** Saves only the team's self-check. It never counts toward the grade. */
-export async function saveProjectSelfCheck(input: {
+/**
+ * Practice checklist ticks are local only. This action always rejects so a
+ * leftover or scripted client cannot write rubric checks.
+ */
+export async function saveProjectSelfCheck(_input: {
   selfChecked: string[];
-}): Promise<{ ok: true } | { ok: false; message: string }> {
+}): Promise<{ ok: false; status: 401 | 403; message: string }> {
   const actor = await resolveProjectActor();
-  if (actor.kind !== "student") {
-    return { ok: false, message: "Sign in as a student to save your self-check." };
+  const access = canWriteRubricChecks(actor.kind);
+  // canWriteRubricChecks always denies: practice ticks are never persisted.
+  if (access.ok) {
+    return {
+      ok: false,
+      status: 403 as const,
+      message: "Practice checklist ticks are not saved. Your TA fills in the official grade during your demo.",
+    };
   }
-  if (!actor.canPersist) return { ok: true };
-  const team = await findStudentTeam(actor);
-  if (!team) {
-    return { ok: false, message: "Submit your project first, then your self-check saves." };
-  }
-  const checklist = projectChecklistFor(team.option);
-  if (!checklist) return { ok: false, message: "Unknown project option." };
-  const validIds = new Set(leafItems(checklist).map((item) => item.id));
-  const store = await projectSubmissionStore();
-  await store.setSelfChecked(
-    team.teamId,
-    [...new Set(input.selfChecked)].filter((id) => validIds.has(id)),
-  );
-  return { ok: true };
+  return { ok: false, status: access.status, message: access.message };
 }
 
 /**
@@ -213,9 +206,19 @@ export async function saveProjectSelfCheck(input: {
 export async function saveProjectStaffReview(input: {
   teamKey: string;
   review: ProjectStaffReview;
-}): Promise<{ ok: true; review: ProjectStaffReview } | { ok: false; message: string }> {
+}): Promise<
+  | { ok: true; review: ProjectStaffReview }
+  | { ok: false; message: string; status?: 401 | 403 }
+> {
   const actor = await resolveProjectActor();
-  if (actor.kind !== "staff") return { ok: false, message: STAFF_ONLY_MESSAGE };
+  const access = canWriteOfficialGrade(actor.kind);
+  if (!access.ok || actor.kind !== "staff") {
+    return {
+      ok: false,
+      status: access.ok ? 403 : access.status,
+      message: access.ok ? STAFF_ONLY_MESSAGE : access.message,
+    };
+  }
   const store = await projectSubmissionStore();
   const doc = await store.findByTeamId(input.teamKey);
   if (!doc) return { ok: false, message: "That team has no submission." };
