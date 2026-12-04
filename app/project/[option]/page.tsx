@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CourseInfoFooter from "@/app/course-info/CourseInfoFooter";
 import CourseInfoHeader from "@/app/course-info/CourseInfoHeader";
+import { projectChecklistHref } from "@/lib/project/links";
 import ProjectDocBody from "../components/ProjectDocBody";
 import ProjectOptionNav from "../components/ProjectOptionNav";
 import { getProjectDoc, isProjectDocSlug, PROJECT_DOC_SLUGS } from "../docs";
@@ -47,6 +48,14 @@ export default async function ProjectOptionPage({ params }: PageProps) {
         }
       />
       <ProjectOptionNav current={doc.slug} />
+      <p className="mb-6 rounded-lg border border-neutral-300 bg-white p-4 font-sans text-sm shadow-sm">
+        <strong>Ready to hand in?</strong> Submit your frontend and backend
+        deployed URLs, both GitHub repositories, and your team on the{" "}
+        <Link href={projectChecklistHref(doc.slug)}>
+          {doc.title} project checklist
+        </Link>
+        , and use it to self-check each requirement before your demo.
+      </p>
       <ProjectDocBody blocks={doc.blocks} />
       <p className="mt-10 font-sans text-sm text-neutral-500">
         Ported from the former course Google Doc so staff can edit these
