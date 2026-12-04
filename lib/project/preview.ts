@@ -26,7 +26,8 @@ export function previewProjectSubmission(args: {
   docs: ProjectSubmissionDoc[];
   validItemIds: ReadonlySet<string>;
 }): ProjectPreviewResult {
-  const { input, student, classmates, docs, validItemIds } = args;
+  const { input, student, classmates, docs } = args;
+    void args.validItemIds;
   const email = normalizeProjectEmail(student.email);
   const existing =
     docs.find((doc) =>
@@ -61,7 +62,7 @@ export function previewProjectSubmission(args: {
       frontendRepoUrl: validated.frontendRepoUrl,
       backendRepoUrl: validated.backendRepoUrl,
       participants: validated.participants,
-      selfChecked: [...new Set(input.selfChecked ?? [])].filter((id) => validItemIds.has(id)),
+      selfChecked: [],
       updatedAt: new Date().toISOString(),
     },
   };

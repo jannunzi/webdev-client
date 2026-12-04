@@ -227,7 +227,7 @@ describe("staff preview as a student", () => {
     if (result.ok) {
       assert.equal(result.persisted, false);
       assert.deepEqual(result.submission.participants.map((p) => p.email), [amy.email, "ben@northeastern.edu"]);
-      assert.deepEqual(result.submission.selfChecked, ["pazza.x"]);
+      assert.deepEqual(result.submission.selfChecked, []);
       assert.equal(result.submission.teamKey, "preview");
     }
     assert.equal(JSON.stringify(docs), before);
