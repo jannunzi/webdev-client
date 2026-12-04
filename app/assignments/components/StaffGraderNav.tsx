@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { staffNavButtonClass, staffNavSectionClass, staffSelectClass } from "./staff-nav-style";
 import { getAssignment } from "@/lib/assignments/catalog";
 import { finalGradeForStaffRow } from "@/lib/assignments/final-grade";
 import { checkRunStatus, needsReviewCriterionIds } from "@/lib/assignments/check-status";
@@ -22,9 +23,6 @@ import {
   type StaffStudentRow,
 } from "@/lib/assignments/staff";
 
-/** Closed dropdown. Tailwind only; no size and no multiple. */
-const staffSelectClass =
-  "mt-1 box-border block h-10 w-full truncate rounded border border-neutral-400 bg-white px-3 font-normal";
 
 function studentStatus(assignmentId: string, row: StaffStudentRow): string {
   if (row.unmatched) return "unmatched";
@@ -134,7 +132,7 @@ export default function StaffGraderNav({
   }
 
   return (
-    <section className="mb-6 rounded-lg border border-sky-300 bg-sky-50 p-4 font-sans shadow-sm">
+    <section className={staffNavSectionClass}>
       <h2 className="mt-0 mb-1 text-lg font-semibold text-sky-950">
         Staff grading
       </h2>
@@ -195,7 +193,7 @@ export default function StaffGraderNav({
         </label>
         <button
           type="button"
-          className="h-10 shrink-0 rounded border border-neutral-800 bg-white px-3 text-sm hover:bg-neutral-50 disabled:opacity-50"
+          className={staffNavButtonClass}
           disabled={!previous}
           onClick={() => go(previous)}
         >
@@ -203,7 +201,7 @@ export default function StaffGraderNav({
         </button>
         <button
           type="button"
-          className="h-10 shrink-0 rounded border border-neutral-800 bg-white px-3 text-sm hover:bg-neutral-50 disabled:opacity-50"
+          className={staffNavButtonClass}
           disabled={!next}
           onClick={() => go(next)}
         >

@@ -12,7 +12,10 @@ describe("staff grader dropdowns", () => {
   it("renders Section, Show, and Student as closed dropdowns", () => {
     assert.equal(selects.length, 3);
     assert.doesNotMatch(source, /form-select/);
-    assert.match(source, /"mt-1 box-border block h-10 w-full/);
+    // The class string lives in one shared file used by the assignment grader
+    // and the project checklist staff nav.
+    const style = readFileSync("app/assignments/components/staff-nav-style.ts", "utf8");
+    assert.match(style, /"mt-1 box-border block h-10 w-full/);
     for (const tag of selects) {
       assert.match(tag, /className=\{staffSelectClass\}/);
       assert.doesNotMatch(tag, /\bsize\s*=/);
@@ -31,5 +34,26 @@ describe("staff grader dropdowns", () => {
     assert.match(source, />\s*Previous\s*</);
     assert.match(source, />\s*Next\s*</);
     assert.match(source, /staffGradeFilterLabel\(id, counts\[id\]\)/);
+  });
+});
+
+describe("project staff dropdowns match the assignment grader", () => {
+  const project = readFileSync("app/project/components/ProjectStaffNav.tsx", "utf8");
+  const selects = [...project.matchAll(/<select\b[\s\S]*?>/g)].map((match) => match[0]);
+
+  it("renders Term, Section, Show, and Student with the same closed-dropdown class", () => {
+    assert.equal(selects.length, 4);
+    for (const tag of selects) {
+      assert.match(tag, /className=\{staffSelectClass\}/);
+      assert.doesNotMatch(tag, /\bsize\s*=/);
+      assert.doesNotMatch(tag, /\bmultiple\b/);
+    }
+    assert.match(project, /from "@\/app\/assignments\/components\/staff-nav-style"/);
+    const labels = [...project.matchAll(/<label[\s\S]*?<select/g)].map((match) =>
+      match[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/ ?<select$/, "").trim(),
+    );
+    assert.deepEqual(labels, ["Term", "Section", "Show", "Student"]);
+    assert.match(project, />\s*Previous\s*</);
+    assert.match(project, />\s*Next\s*</);
   });
 });

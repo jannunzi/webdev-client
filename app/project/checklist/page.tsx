@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProjectChecklistView from "../components/ProjectChecklistView";
+import ProjectChecklistView, { type ProjectSearchParams } from "../components/ProjectChecklistView";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 type PageProps = {
-  searchParams: Promise<{ team?: string; student?: string }>;
+  searchParams: Promise<ProjectSearchParams>;
 };
 
 export default async function ProjectSubmissionPage({ searchParams }: PageProps) {
-  const { team, student } = await searchParams;
-  return <ProjectChecklistView initialOption={null} team={team} student={student} />;
+  const params = await searchParams;
+  return <ProjectChecklistView initialOption={null} {...params} />;
 }

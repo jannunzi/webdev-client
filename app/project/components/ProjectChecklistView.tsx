@@ -11,13 +11,28 @@ import {
 import { projectChecklistHref, PROJECT_BASE_PATH } from "@/lib/project/links";
 import { loadSectionClassmates } from "@/lib/project/roster";
 import {
+  buildProjectStaffQueue,
+  projectStaffHref,
+  projectTerms,
+  resolveProjectStaffView,
+  resolveProjectStaffViewMode,
+  resolveProjectTerm,
+  PROJECT_ROSTER_TERM_ID,
+  visibleProjectQueue,
+  visibleTeamIds,
+  type ProjectStaffRow,
+  type ProjectStaffTeam,
+} from "@/lib/project/staff-queue";
+import {
   emailsOnOtherTeams,
+  MAX_TEAM_MEMBERS,
   normalizeProjectEmail,
   studentVisibleReview,
   toProjectSubmissionView,
   type ProjectSubmissionDoc,
 } from "@/lib/project/submission";
 import { projectSubmissionStore } from "@/lib/project/submissions";
+import { listCanvasRoster } from "@/lib/roster/list";
 import type {
   ProjectChecklist,
   ProjectClassmate,
@@ -27,6 +42,7 @@ import type {
 import { resolveProjectActor } from "../checklist-auth";
 import ProjectChecklistPanel from "./ProjectChecklistPanel";
 import ProjectOptionNav from "./ProjectOptionNav";
+import ProjectStaffNav from "./ProjectStaffNav";
 import ProjectTeamQueue, { type ProjectTeamRow } from "./ProjectTeamQueue";
 
 function allChecklists(): Record<ProjectOption, ProjectChecklist> {
@@ -56,6 +72,48 @@ function teamRow(doc: ProjectSubmissionDoc): ProjectTeamRow {
   };
 }
 
+function staffTeam(doc: ProjectSubmissionDoc): ProjectStaffTeam {
+  const checklist = projectChecklistFor(doc.option);
+  const review = doc.staffReview;
+  const grade = checklist && review ? computeProjectGrade(checklist, review) : null;
+  return {
+    teamId: doc.teamId,
+    option: doc.option,
+    section: doc.section,
+    participants: doc.participants.map((person) => ({ name: person.name, email: person.email })),
+    graded: Boolean(review?.reviewedAt),
+    percent: grade ? grade.percent : null,
+    earnedPoints: grade ? grade.earnedPoints : null,
+    totalPoints: grade ? grade.totalPoints : null,
+    released: Boolean(review?.released),
+  };
+}
+
+/** Same-section classmates for one student, flagged when already on another team. */
+async function classmatePickerFor(
+  docs: ProjectSubmissionDoc[],
+  mine: ProjectSubmissionDoc | null,
+  student: { email?: string; section?: string },
+): Promise<ProjectClassmate[]> {
+  const taken = emailsOnOtherTeams(docs, mine?.teamId);
+  const people = await loadSectionClassmates(student);
+  return people.map((person) => ({
+    name: person.name,
+    email: person.email,
+    onOtherTeam: taken.has(person.email),
+  }));
+}
+
+/** Query string of the project checklist pages. Staff use every field. */
+export type ProjectSearchParams = {
+  team?: string;
+  student?: string;
+  term?: string;
+  section?: string;
+  filter?: string;
+  view?: string;
+};
+
 const NOTICE_CLASS =
   "mb-4 rounded border border-amber-400 bg-amber-50 p-3 font-sans text-sm text-neutral-900";
 
@@ -69,16 +127,41 @@ export default async function ProjectChecklistView({
   initialOption,
   team,
   student,
+  term,
+  section,
+  filter,
+  view,
 }: {
   initialOption: ProjectOption | null;
   team?: string;
   student?: string;
+  term?: string;
+  section?: string;
+  filter?: string;
+  view?: string;
 }) {
   const checklists = allChecklists();
   const actor = await resolveProjectActor();
   let notice: string | null = null;
   let staffRows: ProjectTeamRow[] = [];
-  let staffTeam: ProjectSubmissionView | null = null;
+  let staffTeamView: ProjectSubmissionView | null = null;
+  let staffNav: {
+    terms: ReturnType<typeof projectTerms>;
+    term: string;
+    queue: ProjectStaffRow[];
+    section?: string;
+    filter: string;
+    student?: ProjectStaffRow;
+    view: "grade" | "preview";
+  } | null = null;
+  let preview: {
+    row: ProjectStaffRow;
+    submission: ProjectSubmissionView | null;
+    classmates: ProjectClassmate[];
+  } | null = null;
+  const basePath = initialOption
+    ? projectChecklistHref(initialOption)
+    : `${PROJECT_BASE_PATH}/checklist`;
   let studentTeam: ProjectSubmissionView | null = null;
   let classmates: ProjectClassmate[] = [];
 
@@ -89,17 +172,72 @@ export default async function ProjectChecklistView({
       const store = await projectSubmissionStore();
       const docs = await store.list();
       if (actor.kind === "staff") {
-        staffRows = docs.map(teamRow);
+        const terms = projectTerms();
+        const termId = resolveProjectTerm(term, terms);
+        const roster = await listCanvasRoster();
+        const queue: ProjectStaffRow[] =
+          termId === PROJECT_ROSTER_TERM_ID
+            ? buildProjectStaffQueue(
+                roster.status === "ok" ? roster.entries : [],
+                docs.map(staffTeam),
+              )
+            : [];
+        const resolved = resolveProjectStaffView({
+          queue,
+          section,
+          filter,
+          studentKey: student ? normalizeProjectEmail(student) : null,
+        });
+        const viewMode = resolveProjectStaffViewMode(view);
+        staffNav = {
+          terms,
+          term: termId,
+          queue,
+          section: resolved.section,
+          filter: resolved.filter,
+          student: resolved.student,
+          view: viewMode,
+        };
+        const rowsOf = (list: ProjectSubmissionDoc[]) => list.map(teamRow);
+
         let found: ProjectSubmissionDoc | null = null;
         if (team) found = docs.find((doc) => doc.teamId === team) ?? null;
-        else if (student) {
-          const email = normalizeProjectEmail(student);
-          found =
-            docs.find((doc) => doc.participants.some((person) => person.email === email)) ??
-            null;
+        else if (resolved.student?.teamId) {
+          found = docs.find((doc) => doc.teamId === resolved.student?.teamId) ?? null;
         }
-        if (found) staffTeam = toProjectSubmissionView(found, { includeStaffReview: true });
-        else if (team || student) notice = "No team submission found for that team or student.";
+
+        if (resolved.student && viewMode === "preview") {
+          const row = resolved.student;
+          const mine = found;
+          let submissionView: ProjectSubmissionView | null = null;
+          if (mine) {
+            const teamView = toProjectSubmissionView(mine, { includeStaffReview: false });
+            const visible = studentVisibleReview(mine.staffReview);
+            submissionView = visible ? { ...teamView, staffReview: visible } : teamView;
+          }
+          preview = {
+            row,
+            submission: submissionView,
+            classmates: await classmatePickerFor(docs, mine, {
+              email: row.email,
+              section: row.section,
+            }),
+          };
+        } else if (found) {
+          staffTeamView = toProjectSubmissionView(found, { includeStaffReview: true });
+        } else if (team || (student && !resolved.student)) {
+          notice = "No team submission found for that team or student.";
+        } else if (resolved.student) {
+          notice = `${resolved.student.name} is not on a submitted team yet. Use Preview as this student to see their submit form.`;
+        }
+
+        // The Teams table follows the same Term / Section / Show dropdowns.
+        const visibleIds = visibleTeamIds(visibleProjectQueue(queue, resolved.section, resolved.filter));
+        staffRows = rowsOf(
+          termId === PROJECT_ROSTER_TERM_ID
+            ? docs.filter((doc) => visibleIds.has(doc.teamId))
+            : [],
+        );
       } else {
         const emails = [actor.identity.rosterEmail, actor.identity.email, ...actor.emails]
           .filter((email): email is string => Boolean(email))
@@ -157,43 +295,88 @@ export default async function ProjectChecklistView({
         </p>
       ) : null}
 
-      {actor.kind === "staff" && !staffTeam ? (
+      {actor.kind === "staff" && staffNav ? (
+        <ProjectStaffNav
+          basePath={basePath}
+          terms={staffNav.terms}
+          selectedTerm={staffNav.term}
+          queue={staffNav.queue}
+          selectedKey={staffNav.student?.key}
+          selectedSection={staffNav.section}
+          selectedFilter={staffNav.filter}
+          view={staffNav.view}
+        />
+      ) : null}
+
+      {actor.kind === "staff" && preview ? (
         <>
-          <form method="get" className="mb-4 flex flex-wrap items-end gap-2 font-sans text-sm">
-            <label className="block">
-              Open a student&apos;s team by email
-              <input
-                name="student"
-                type="email"
-                className="ml-2 rounded border border-neutral-400 px-2 py-1"
-                placeholder="student@northeastern.edu"
-              />
-            </label>
-            <button
-              type="submit"
-              className="rounded border border-neutral-800 px-3 py-1"
-            >
-              Open
-            </button>
-          </form>
-          <ProjectTeamQueue rows={staffRows} currentOption={initialOption ?? "quizzes"} />
+          <p
+            role="status"
+            className="mb-4 rounded border border-amber-500 bg-amber-50 p-3 font-sans text-sm text-amber-950"
+          >
+            Previewing as <strong>{preview.row.name}</strong>
+            {preview.row.section ? ` · ${preview.row.section}` : ""}. This is the form
+            this student sees, with their same-section classmates and the{" "}
+            {MAX_TEAM_MEMBERS}-person team cap. It is read-only: nothing you do here
+            is saved.
+          </p>
+          <ProjectChecklistPanel
+            key={`preview-${preview.row.key}`}
+            mode="student"
+            checklists={checklists}
+            initialOption={initialOption}
+            submission={preview.submission}
+            canPersist={false}
+            classmates={preview.classmates}
+            self={{ name: preview.row.name, email: preview.row.email }}
+            previewAs={preview.row.email}
+          />
         </>
       ) : null}
 
-      {actor.kind === "staff" && staffTeam ? (
+      {actor.kind === "staff" && !staffTeamView && !preview ? (
+        <>
+          <ProjectTeamQueue rows={staffRows} currentOption={initialOption ?? "quizzes"} />
+          <details className="mb-6 font-sans text-sm">
+            <summary className="cursor-pointer text-neutral-700">Open a team by student email</summary>
+            <form method="get" className="mt-2 flex flex-wrap items-end gap-2">
+              <label className="block">
+                Student email
+                <input
+                  name="student"
+                  type="email"
+                  className="ml-2 rounded border border-neutral-400 px-2 py-1"
+                  placeholder="student@northeastern.edu"
+                />
+              </label>
+              <button type="submit" className="rounded border border-neutral-800 px-3 py-1">
+                Open
+              </button>
+            </form>
+          </details>
+        </>
+      ) : null}
+
+      {actor.kind === "staff" && staffTeamView ? (
         <>
           <p className="mb-4 font-sans text-sm">
-            <Link href={initialOption ? projectChecklistHref(initialOption) : `${PROJECT_BASE_PATH}/checklist`}>
+            <Link
+              href={projectStaffHref(basePath, {
+                term: staffNav?.term,
+                section: staffNav?.section,
+                filter: staffNav?.filter,
+              })}
+            >
               ← All teams
             </Link>
           </p>
           <ProjectChecklistPanel
-            key={staffTeam.teamKey}
+            key={staffTeamView.teamKey}
             mode="staff"
             checklists={checklists}
-            initialOption={staffTeam.option}
-            submission={staffTeam}
-            initialReview={staffTeam.staffReview ?? emptyStaffReview()}
+            initialOption={staffTeamView.option}
+            submission={staffTeamView}
+            initialReview={staffTeamView.staffReview ?? emptyStaffReview()}
           />
         </>
       ) : null}

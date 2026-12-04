@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import {
+  previewProjectTeamSubmission,
   saveProjectSelfCheck,
   saveProjectStaffReview,
   saveProjectTeamSubmission,
@@ -34,6 +35,8 @@ type PanelProps = {
   classmates?: ProjectClassmate[];
   /** The signed-in student, always on their own team. */
   self?: { name: string; email: string };
+  /** Staff preview: the student (email) whose form this shows. Never saves. */
+  previewAs?: string;
 };
 
 const OPTION_LABELS: Record<ProjectOption, string> = {
@@ -60,6 +63,7 @@ export default function ProjectChecklistPanel({
   canPersist = true,
   classmates = [],
   self,
+  previewAs,
 }: PanelProps) {
   const [option, setOption] = useState<ProjectOption | null>(
     submission?.option ?? initialOption,
@@ -154,7 +158,7 @@ export default function ProjectChecklistPanel({
       return;
     }
     startTransition(async () => {
-      const result = await saveProjectTeamSubmission({
+      const payload = {
         option,
         frontendUrl,
         backendUrl,
@@ -162,7 +166,10 @@ export default function ProjectChecklistPanel({
         backendRepoUrl,
         participantEmails: memberEmails,
         selfChecked,
-      });
+      };
+      const result = previewAs
+        ? await previewProjectTeamSubmission({ ...payload, asEmail: previewAs })
+        : await saveProjectTeamSubmission(payload);
       if (!result.ok) {
         setMessage({ kind: "error", text: result.message });
         return;
@@ -177,7 +184,9 @@ export default function ProjectChecklistPanel({
         kind: "ok",
         text: result.persisted
           ? "Submitted. You can update these links any time before your demo."
-          : "Checked only. Nothing was saved while you view as a student.",
+          : previewAs
+            ? "Preview only. These checks passed and nothing was saved."
+            : "Checked only. Nothing was saved while you view as a student.",
       });
     });
   }
