@@ -3,6 +3,7 @@ import CourseInfoFooter from "@/app/course-info/CourseInfoFooter";
 import CourseInfoHeader from "@/app/course-info/CourseInfoHeader";
 import CourseInfoSection from "@/app/course-info/CourseInfoSection";
 import ProjectOptionNav from "./components/ProjectOptionNav";
+import { projectChecklistHref } from "@/lib/project/links";
 import { deliverables, projectOverview } from "./data";
 
 export default function ProjectPage() {
@@ -41,6 +42,12 @@ export default function ProjectPage() {
                 className="book-practice-cta inline-block rounded border border-neutral-800 bg-neutral-800 px-3 py-2 text-sm"
               >
                 Open {option.title.replace(" Final Project", "")} requirements
+              </Link>{" "}
+              <Link
+                href={projectChecklistHref(option.id)}
+                className="inline-block rounded border border-neutral-800 px-3 py-2 text-sm"
+              >
+                Submit &amp; checklist
               </Link>
             </li>
           ))}
