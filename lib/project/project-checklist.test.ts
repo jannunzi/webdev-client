@@ -7,11 +7,13 @@ import {
   projectChecklistFor,
   sanitizeStaffReview,
 } from "./checklist.ts";
+import { sectionClassmatesFrom } from "./classmates.ts";
 import {
-  parseParticipants,
+  emailsOnOtherTeams,
   saveProjectSubmission,
   studentVisibleReview,
   validateProjectInput,
+  withTeamId,
   type ProjectSubmissionDoc,
   type ProjectSubmissionStore,
 } from "./submission.ts";
@@ -19,13 +21,11 @@ import type { ProjectOption, ProjectStaffReview } from "./types.ts";
 
 const OPTIONS: ProjectOption[] = ["quizzes", "pazza", "open-ended"];
 
-function memoryStore(): ProjectSubmissionStore & {
-  docs: Map<string, ProjectSubmissionDoc>;
-} {
+function memoryStore(): ProjectSubmissionStore & { docs: Map<string, ProjectSubmissionDoc> } {
   const docs = new Map<string, ProjectSubmissionDoc>();
   return {
     docs,
-    async find(id) {
+    async findByTeamId(id) {
       return docs.get(id) ?? null;
     },
     async findByParticipantEmails(emails) {
@@ -36,7 +36,7 @@ function memoryStore(): ProjectSubmissionStore & {
       );
     },
     async upsert(doc) {
-      docs.set(doc.clerkUserId, { ...doc });
+      docs.set(doc.teamId, { ...doc });
     },
     async setStaffReview(id, review) {
       const doc = docs.get(id);
@@ -56,72 +56,62 @@ function memoryStore(): ProjectSubmissionStore & {
   };
 }
 
-const goodInput = {
+const ada = { name: "Ada Student", email: "ada.s@northeastern.edu" };
+const bob = { name: "Bob Student", email: "bob.s@northeastern.edu" };
+const cy = { name: "Cy Student", email: "cy.s@northeastern.edu" };
+const classmates = [bob, cy, { name: "D", email: "d@northeastern.edu" }, { name: "E", email: "e@northeastern.edu" }, { name: "F", email: "f@northeastern.edu" }];
+
+const links = {
   option: "quizzes" as const,
   frontendUrl: "https://my-app.vercel.app/",
   backendUrl: "https://my-api.onrender.com",
   frontendRepoUrl: "https://github.com/me/kambaz-client",
   backendRepoUrl: "https://github.com/me/kambaz-server",
-  participantsText: "Ada Lovelace <ADA@northeastern.edu>\nBob Marley, bob@northeastern.edu",
 };
 
-describe("project checklists", () => {
+describe("project rubrics", () => {
   for (const option of OPTIONS) {
-    it(`${option}: builds unique ids and totals 100 points`, () => {
-      const checklist = projectChecklistFor(option);
-      assert.ok(checklist);
-      const ids = checklist.sections.flatMap((s) => s.items.map((i) => i.id));
+    it(`${option}: 100 points in grouped sections with unique ids`, () => {
+      const checklist = projectChecklistFor(option)!;
+      assert.equal(checklist.totalPoints, 100);
+      const ids = leafItems(checklist).map((item) => item.id);
       assert.equal(new Set(ids).size, ids.length);
-      assert.ok(checklist.leafCount > 10);
-      const total = leafItems(checklist).reduce((sum, i) => sum + i.points, 0);
-      assert.ok(Math.abs(total - 100) < 1e-9);
-      assert.equal(checklist.sections[0].title, "Submission and deliverables");
+      for (const section of checklist.sections) {
+        const sum = section.items.reduce((total, item) => total + item.points, 0);
+        assert.equal(section.points, sum);
+        assert.ok(section.items.length > 0);
+        assert.ok(section.items.every((item) => item.points > 0 && !item.isGroup));
+      }
+      assert.ok(checklist.sections.length >= 7);
+      assert.ok(ids.length >= 25 && ids.length <= 70, `${option} has ${ids.length} items`);
     });
   }
 
-  it("keeps requirement text from the docs and the bare open-ended lines", () => {
-    const quizzes = projectChecklistFor("quizzes");
-    const texts = quizzes!.sections.flatMap((s) => s.items.map((i) => i.text));
-    assert.ok(texts.some((t) => t.startsWith("Displays list of quizzes")));
-    const open = projectChecklistFor("open-ended");
-    const openTexts = open!.sections.flatMap((s) => s.items.map((i) => i.text));
-    for (const line of ["Logout", "Maintain session", "No dead ends"]) {
-      assert.ok(openTexts.includes(line), line);
+  it("cites a book section for every rubric section", () => {
+    for (const option of OPTIONS) {
+      for (const section of projectChecklistFor(option)!.sections) {
+        assert.ok(section.cite.length > 0, `${option} ${section.title}`);
+      }
     }
-  });
-
-  it("treats a requirement with sub-items as an unscored group", () => {
-    const checklist = projectChecklistFor("quizzes")!;
-    const items = checklist.sections.flatMap((s) => s.items);
-    const group = items.find((i) => i.text === "Under the quiz title display");
-    assert.ok(group?.isGroup);
-    assert.equal(group.points, 0);
   });
 
   it("computes the grade from staff-checked items only", () => {
     const checklist = projectChecklistFor("quizzes")!;
     const leaves = leafItems(checklist);
-    const none = computeProjectGrade(checklist, emptyStaffReview());
-    assert.equal(none.earnedPoints, 0);
-    assert.equal(none.percent, 0);
-
-    const all: ProjectStaffReview = {
-      ...emptyStaffReview(),
-      checked: leaves.map((i) => i.id),
-    };
+    assert.equal(computeProjectGrade(checklist, emptyStaffReview()).percent, 0);
+    const all: ProjectStaffReview = { ...emptyStaffReview(), checked: leaves.map((i) => i.id) };
     assert.equal(computeProjectGrade(checklist, all).percent, 100);
-
-    const half: ProjectStaffReview = {
+    const firstSection = checklist.sections[0];
+    const partial = computeProjectGrade(checklist, {
       ...emptyStaffReview(),
-      checked: leaves.slice(0, leaves.length / 2).map((i) => i.id),
-    };
-    const halfGrade = computeProjectGrade(checklist, half);
-    assert.ok(halfGrade.percent > 40 && halfGrade.percent < 60);
+      checked: firstSection.items.map((i) => i.id),
+    });
+    assert.equal(partial.earnedPoints, firstSection.points);
   });
 
-  it("applies point overrides, adjustment and never goes below zero", () => {
+  it("applies point overrides and the adjustment, never below zero", () => {
     const checklist = projectChecklistFor("pazza")!;
-    const [first, second] = leafItems(checklist);
+    const [first] = leafItems(checklist);
     const review: ProjectStaffReview = {
       ...emptyStaffReview(),
       checked: [first.id],
@@ -129,22 +119,17 @@ describe("project checklists", () => {
     };
     const graded = computeProjectGrade(checklist, review);
     assert.equal(graded.earnedPoints, 10);
-    // Total grows by the override minus the default.
-    assert.ok(Math.abs(graded.totalPoints - (100 - first.points + 10)) < 0.01);
-
-    const adjusted = computeProjectGrade(checklist, { ...review, adjustment: -4 });
-    assert.equal(adjusted.earnedPoints, 6);
-    const floor = computeProjectGrade(checklist, { ...review, adjustment: -50 });
-    assert.equal(floor.earnedPoints, 0);
-    void second;
+    assert.equal(graded.totalPoints, 100 - first.points + 10);
+    assert.equal(computeProjectGrade(checklist, { ...review, adjustment: -4 }).earnedPoints, 6);
+    assert.equal(computeProjectGrade(checklist, { ...review, adjustment: -50 }).earnedPoints, 0);
   });
 
-  it("sanitizes a review against unknown ids and bad numbers", () => {
+  it("drops unknown ids (e.g. the first release's checklist) from a review", () => {
     const checklist = projectChecklistFor("quizzes")!;
     const [first] = leafItems(checklist);
     const cleaned = sanitizeStaffReview(checklist, {
       ...emptyStaffReview(),
-      checked: [first.id, first.id, "nope"],
+      checked: [first.id, first.id, "quizzes-1abc"],
       pointOverrides: { [first.id]: -3, nope: 4 },
       comments: { [first.id]: "  ok  ", nope: "x" },
       adjustment: 9999,
@@ -156,102 +141,145 @@ describe("project checklists", () => {
   });
 });
 
-describe("project submissions", () => {
-  it("parses participants in several formats", () => {
-    const { participants, errors } = parseParticipants(
-      "Ada Lovelace <ADA@northeastern.edu>\nBob Marley, bob@northeastern.edu\ncarol@northeastern.edu\nDan Only",
+describe("classmate picker", () => {
+  it("lists same-section students only, without the submitter or demo rows", () => {
+    const people = sectionClassmatesFrom(
+      [
+        { email: "ada.s@northeastern.edu", name: "Ada Student", section: "CS5610-02 CRN 1" },
+        { email: "bob.s@northeastern.edu", name: "Bob Student", section: "CS5610-02 CRN 1" },
+        { email: "zed@northeastern.edu", name: "Zed", section: "CS5610-09 CRN 2" },
+        { email: "ada@ada.com", name: "Ada Lovelace", section: "CS5610-02", source: "demo" },
+        { email: "amy@northeastern.edu", name: "Amy", section: "CS5610-02" },
+      ],
+      { email: "ada.s@northeastern.edu", section: "CS5610-02" },
     );
-    assert.deepEqual(errors, []);
-    assert.deepEqual(participants, [
-      { name: "Ada Lovelace", email: "ada@northeastern.edu" },
-      { name: "Bob Marley", email: "bob@northeastern.edu" },
-      { name: "carol@northeastern.edu", email: "carol@northeastern.edu" },
-      { name: "Dan Only" },
-    ]);
-    assert.equal(parseParticipants("Eve <not-an-email>").errors.length, 1);
+    assert.deepEqual(people.map((p) => p.name), ["Amy", "Bob Student"]);
+    assert.deepEqual(sectionClassmatesFrom([], { email: "x@y.edu" }), []);
   });
+});
 
-  it("requires all four links and valid github repos", () => {
-    const missing = validateProjectInput(
-      { ...goodInput, backendUrl: "", frontendRepoUrl: "https://example.com/x" },
-      { name: "Sub Mitter", email: "sub@northeastern.edu" },
+describe("project team submissions", () => {
+  it("requires the four links and real GitHub repos", () => {
+    const result = validateProjectInput(
+      { ...links, backendUrl: "", frontendRepoUrl: "https://example.com/x", participantEmails: [] },
+      { submitter: ada, classmates, takenEmails: new Set() },
     );
-    assert.equal(missing.ok, false);
-    if (!missing.ok) {
-      assert.deepEqual(missing.errors.map((e) => e.field).sort(), [
-        "backendUrl",
-        "frontendRepoUrl",
-      ]);
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.deepEqual(result.errors.map((e) => e.field).sort(), ["backendUrl", "frontendRepoUrl"]);
     }
   });
 
-  it("adds the submitter, dedupes, and caps the team at five", () => {
-    const ok = validateProjectInput(goodInput, {
-      name: "Sub Mitter",
-      email: "sub@northeastern.edu",
-    });
+  it("adds the submitter and only same-section classmates", () => {
+    const ok = validateProjectInput(
+      { ...links, participantEmails: ["BOB.S@northeastern.edu", bob.email] },
+      { submitter: ada, classmates, takenEmails: new Set() },
+    );
     assert.ok(ok.ok);
     if (ok.ok) {
-      assert.equal(ok.participants[0].email, "sub@northeastern.edu");
-      assert.equal(ok.participants.length, 3);
+      assert.deepEqual(ok.participants.map((p) => p.email), [ada.email, bob.email]);
       assert.equal(ok.frontendUrl, "https://my-app.vercel.app");
     }
-    const six = validateProjectInput(
-      {
-        ...goodInput,
-        participantsText: "A <a@x.edu>\nB <b@x.edu>\nC <c@x.edu>\nD <d@x.edu>\nE <e@x.edu>",
-      },
-      { name: "F", email: "f@x.edu" },
+    const stranger = validateProjectInput(
+      { ...links, participantEmails: ["zed@northeastern.edu"] },
+      { submitter: ada, classmates, takenEmails: new Set() },
     );
-    assert.equal(six.ok, false);
+    assert.equal(stranger.ok, false);
   });
 
-  it("keeps the staff review and first submit time on resubmit", async () => {
+  it("prevents a student from being on two teams and caps teams at five", () => {
+    const taken = validateProjectInput(
+      { ...links, participantEmails: [bob.email] },
+      { submitter: ada, classmates, takenEmails: new Set([bob.email]) },
+    );
+    assert.equal(taken.ok, false);
+    const selfTaken = validateProjectInput(
+      { ...links, participantEmails: [] },
+      { submitter: ada, classmates, takenEmails: new Set([ada.email]) },
+    );
+    assert.equal(selfTaken.ok, false);
+    const six = validateProjectInput(
+      { ...links, participantEmails: classmates.map((p) => p.email) },
+      { submitter: ada, classmates, takenEmails: new Set() },
+    );
+    assert.equal(six.ok, false);
+    const five = validateProjectInput(
+      { ...links, participantEmails: classmates.slice(0, 4).map((p) => p.email) },
+      { submitter: ada, classmates, takenEmails: new Set() },
+    );
+    assert.ok(five.ok);
+    if (five.ok) assert.equal(five.participants.length, 5);
+  });
+
+  it("lets a teammate update the same team and keeps the one staff review", async () => {
     const store = memoryStore();
-    const links = validateProjectInput(goodInput, { email: "ada@northeastern.edu" });
-    assert.ok(links.ok);
-    if (!links.ok) return;
-    const first = await saveProjectSubmission(store, {
-      clerkUserId: "u1",
+    const first = validateProjectInput(
+      { ...links, participantEmails: [bob.email] },
+      { submitter: ada, classmates, takenEmails: new Set() },
+    );
+    assert.ok(first.ok);
+    if (!first.ok) return;
+    const created = await saveProjectSubmission(store, {
+      existing: null,
+      newTeamId: "team-1",
+      actorClerkUserId: "user-ada",
       option: "quizzes",
-      links,
+      links: first,
       selfChecked: [],
       now: new Date("2026-12-04T10:00:00Z"),
     });
-    const review = { ...emptyStaffReview(), overallComment: "good", released: true };
-    await store.setStaffReview("u1", review);
-    const again = await saveProjectSubmission(store, {
-      clerkUserId: "u1",
-      option: "quizzes",
-      links,
+    await store.setStaffReview("team-1", { ...emptyStaffReview(), overallComment: "good", released: true });
+
+    // Bob opens the page: he finds the same team by his email.
+    const bobsTeam = await store.findByParticipantEmails([bob.email]);
+    assert.equal(bobsTeam?.teamId, "team-1");
+    const update = validateProjectInput(
+      { ...links, option: "pazza", participantEmails: [ada.email, cy.email] },
+      {
+        submitter: bob,
+        classmates: [...classmates, ada],
+        takenEmails: emailsOnOtherTeams(await store.list(), "team-1"),
+      },
+    );
+    assert.ok(update.ok);
+    if (!update.ok) return;
+    const updated = await saveProjectSubmission(store, {
+      existing: bobsTeam,
+      newTeamId: "ignored",
+      actorClerkUserId: "user-bob",
+      option: "pazza",
+      links: update,
       selfChecked: ["x"],
       now: new Date("2026-12-05T10:00:00Z"),
     });
-    assert.equal(again.createdAt.toISOString(), first.createdAt.toISOString());
-    assert.equal(again.updatedAt.toISOString(), "2026-12-05T10:00:00.000Z");
-    assert.equal(again.staffReview?.overallComment, "good");
-    assert.deepEqual(again.selfChecked, ["x"]);
+    assert.equal(updated.teamId, "team-1");
+    assert.equal(updated.clerkUserId, "user-ada");
+    assert.equal(updated.option, "pazza");
+    assert.equal(updated.createdAt.toISOString(), created.createdAt.toISOString());
+    assert.equal(updated.staffReview?.overallComment, "good");
+    assert.equal(store.docs.size, 1);
+    assert.deepEqual(updated.participants.map((p) => p.email).sort(), [ada.email, bob.email, cy.email].sort());
+
+    // Cy is now on team-1, so another team cannot add Cy.
+    assert.ok(emailsOnOtherTeams(await store.list(), "team-2").has(cy.email));
   });
 
-  it("shows students a review only after staff release it", () => {
-    assert.equal(studentVisibleReview(undefined), undefined);
+  it("gives first-release docs a teamId and hides unreleased reviews", () => {
+    const legacy = withTeamId({
+      clerkUserId: "user-old",
+      option: "quizzes",
+      frontendUrl: "",
+      backendUrl: "",
+      frontendRepoUrl: "",
+      backendRepoUrl: "",
+      participants: [],
+      selfChecked: [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+    assert.equal(legacy.teamId, "user-old");
     assert.equal(studentVisibleReview(emptyStaffReview()), undefined);
     const released = { ...emptyStaffReview(), released: true };
     assert.equal(studentVisibleReview(released), released);
-  });
-
-  it("finds a team by a participant email", async () => {
-    const store = memoryStore();
-    const links = validateProjectInput(goodInput, { email: "ada@northeastern.edu" });
-    assert.ok(links.ok);
-    if (!links.ok) return;
-    await saveProjectSubmission(store, {
-      clerkUserId: "owner",
-      option: "quizzes",
-      links,
-      selfChecked: [],
-    });
-    const team = await store.findByParticipantEmails(["bob@northeastern.edu"]);
-    assert.equal(team?.clerkUserId, "owner");
   });
 });

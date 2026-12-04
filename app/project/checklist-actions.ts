@@ -1,12 +1,16 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import {
   emptyStaffReview,
   isProjectOption,
+  leafItems,
   projectChecklistFor,
   sanitizeStaffReview,
 } from "@/lib/project/checklist";
+import { loadSectionClassmates } from "@/lib/project/roster";
 import {
+  emailsOnOtherTeams,
   saveProjectSubmission,
   toProjectSubmissionView,
   validateProjectInput,
@@ -15,11 +19,8 @@ import {
   type ProjectSubmissionInput,
 } from "@/lib/project/submission";
 import { projectSubmissionStore } from "@/lib/project/submissions";
-import type {
-  ProjectStaffReview,
-  ProjectSubmissionView,
-} from "@/lib/project/types";
-import { resolveProjectActor } from "./checklist-auth";
+import type { ProjectStaffReview, ProjectSubmissionView } from "@/lib/project/types";
+import { resolveProjectActor, type ProjectActor } from "./checklist-auth";
 
 export type ProjectActionResult =
   | { ok: true; persisted: boolean; submission: ProjectSubmissionView }
@@ -27,22 +28,26 @@ export type ProjectActionResult =
 
 const STAFF_ONLY_MESSAGE = "Grading the project checklist is for course staff only.";
 
-/** The submitter's own team doc, or a team that lists their email. */
-async function findTeamDoc(
-  userId: string,
-  emails: string[],
-): Promise<ProjectSubmissionDoc | null> {
-  const store = await projectSubmissionStore();
-  return (
-    (await store.find(userId)) ?? (await store.findByParticipantEmails(emails))
+type StudentActor = Extract<ProjectActor, { kind: "student" }>;
+
+/** Every address that identifies this student on a team. */
+function studentEmails(actor: StudentActor): string[] {
+  return [actor.identity.rosterEmail, actor.identity.email, ...actor.emails].filter(
+    (email): email is string => Boolean(email),
   );
+}
+
+/** The team this student is on, if any. */
+async function findStudentTeam(actor: StudentActor): Promise<ProjectSubmissionDoc | null> {
+  const store = await projectSubmissionStore();
+  return store.findByParticipantEmails(studentEmails(actor));
 }
 
 export async function saveProjectTeamSubmission(
   input: ProjectSubmissionInput,
 ): Promise<ProjectActionResult> {
   if (!isProjectOption(input.option)) {
-    return { ok: false, message: "Unknown project option." };
+    return { ok: false, message: "Pick a project: Quizzes, Pazza or Open-ended." };
   }
   const actor = await resolveProjectActor();
   if (actor.kind === "signed_out" || actor.kind === "blocked") {
@@ -51,60 +56,72 @@ export async function saveProjectTeamSubmission(
   if (actor.kind === "staff") {
     return {
       ok: false,
-      message:
-        "Staff accounts review teams. Use View as student to try the submit form.",
+      message: "Staff accounts grade teams. Use View as student to try the submit form.",
     };
   }
   const checklist = projectChecklistFor(input.option);
   if (!checklist) return { ok: false, message: "Unknown project option." };
-
-  const validated = validateProjectInput(input, {
-    name: actor.identity.name,
-    email: actor.identity.email,
-  });
-  if (!validated.ok) {
-    return {
-      ok: false,
-      message: validated.errors.map((error) => error.message).join(" "),
-      errors: validated.errors,
-    };
-  }
-  const known = new Set(
-    checklist.sections.flatMap((section) => section.items.map((item) => item.id)),
-  );
-  const selfChecked = [...new Set(input.selfChecked ?? [])].filter((id) =>
-    known.has(id),
-  );
-
-  if (!actor.canPersist) {
-    return {
-      ok: true,
-      persisted: false,
-      submission: {
-        teamKey: actor.userId,
-        option: input.option,
-        frontendUrl: validated.frontendUrl,
-        backendUrl: validated.backendUrl,
-        frontendRepoUrl: validated.frontendRepoUrl,
-        backendRepoUrl: validated.backendRepoUrl,
-        participants: validated.participants,
-        selfChecked,
-        updatedAt: new Date().toISOString(),
-      },
-    };
+  const submitterEmail = actor.identity.rosterEmail ?? actor.identity.email;
+  if (!submitterEmail) {
+    return { ok: false, message: "Your account has no email on the course roster." };
   }
 
   try {
     const store = await projectSubmissionStore();
-    const existing = await findTeamDoc(actor.userId, actor.emails);
-    // A teammate edits the team's one submission; the owner's identity stays.
-    const ownerId = existing?.clerkUserId ?? actor.userId;
+    const existing = await findStudentTeam(actor);
+    const classmates = await loadSectionClassmates({
+      email: submitterEmail,
+      section: actor.identity.section,
+    });
+    // Members already on the team stay pickable even if the roster changed.
+    const known = [
+      ...classmates,
+      ...(existing?.participants ?? [])
+        .filter((person) => person.email)
+        .map((person) => ({ name: person.name, email: person.email as string })),
+    ];
+    const validated = validateProjectInput(input, {
+      submitter: { name: actor.identity.name ?? submitterEmail, email: submitterEmail, canvasUserId: actor.identity.canvasUserId },
+      classmates: known,
+      takenEmails: emailsOnOtherTeams(await store.list(), existing?.teamId),
+    });
+    if (!validated.ok) {
+      return {
+        ok: false,
+        message: validated.errors.map((error) => error.message).join(" "),
+        errors: validated.errors,
+      };
+    }
+    const validIds = new Set(leafItems(checklist).map((item) => item.id));
+    const selfChecked = [...new Set(input.selfChecked ?? [])].filter((id) => validIds.has(id));
+
+    if (!actor.canPersist) {
+      return {
+        ok: true,
+        persisted: false,
+        submission: {
+          teamKey: existing?.teamId ?? "preview",
+          option: input.option,
+          frontendUrl: validated.frontendUrl,
+          backendUrl: validated.backendUrl,
+          frontendRepoUrl: validated.frontendRepoUrl,
+          backendRepoUrl: validated.backendRepoUrl,
+          participants: validated.participants,
+          selfChecked,
+          updatedAt: new Date().toISOString(),
+        },
+      };
+    }
+
     const doc = await saveProjectSubmission(store, {
-      clerkUserId: ownerId,
+      existing,
+      newTeamId: randomUUID(),
+      actorClerkUserId: actor.userId,
+      actorEmail: submitterEmail,
       option: input.option,
       links: validated,
       selfChecked,
-      identity: ownerId === actor.userId ? actor.identity : undefined,
+      identity: actor.identity,
     });
     return {
       ok: true,
@@ -120,48 +137,40 @@ export async function saveProjectTeamSubmission(
 
 /** Saves only the team's self-check. It never counts toward the grade. */
 export async function saveProjectSelfCheck(input: {
-  option: string;
   selfChecked: string[];
 }): Promise<{ ok: true } | { ok: false; message: string }> {
-  const checklist = projectChecklistFor(input.option);
-  if (!checklist) return { ok: false, message: "Unknown project option." };
   const actor = await resolveProjectActor();
   if (actor.kind !== "student") {
     return { ok: false, message: "Sign in as a student to save your self-check." };
   }
   if (!actor.canPersist) return { ok: true };
-  const doc = await findTeamDoc(actor.userId, actor.emails);
-  if (!doc) {
-    return { ok: false, message: "Submit your links first, then your self-check saves." };
+  const team = await findStudentTeam(actor);
+  if (!team) {
+    return { ok: false, message: "Submit your project first, then your self-check saves." };
   }
-  const known = new Set(
-    checklist.sections.flatMap((section) => section.items.map((item) => item.id)),
-  );
+  const checklist = projectChecklistFor(team.option);
+  if (!checklist) return { ok: false, message: "Unknown project option." };
+  const validIds = new Set(leafItems(checklist).map((item) => item.id));
   const store = await projectSubmissionStore();
   await store.setSelfChecked(
-    doc.clerkUserId,
-    [...new Set(input.selfChecked)].filter((id) => known.has(id)),
+    team.teamId,
+    [...new Set(input.selfChecked)].filter((id) => validIds.has(id)),
   );
   return { ok: true };
 }
 
 /**
- * Staff (instructor or TA) save the demo review: checked items, per-item
- * points and comments, an adjustment, and whether the team sees the grade.
+ * Staff (instructor or TA) save the demo review for a team. There is one
+ * review per team, so every member gets the same grade.
  */
 export async function saveProjectStaffReview(input: {
   teamKey: string;
   review: ProjectStaffReview;
-}): Promise<
-  | { ok: true; review: ProjectStaffReview }
-  | { ok: false; message: string }
-> {
+}): Promise<{ ok: true; review: ProjectStaffReview } | { ok: false; message: string }> {
   const actor = await resolveProjectActor();
-  if (actor.kind !== "staff") {
-    return { ok: false, message: STAFF_ONLY_MESSAGE };
-  }
+  if (actor.kind !== "staff") return { ok: false, message: STAFF_ONLY_MESSAGE };
   const store = await projectSubmissionStore();
-  const doc = await store.find(input.teamKey);
+  const doc = await store.findByTeamId(input.teamKey);
   if (!doc) return { ok: false, message: "That team has no submission." };
   const checklist = projectChecklistFor(doc.option);
   if (!checklist) return { ok: false, message: "Unknown project option." };
@@ -171,7 +180,7 @@ export async function saveProjectStaffReview(input: {
     reviewedByEmail: actor.email,
     reviewedAt: new Date().toISOString(),
   };
-  const saved = await store.setStaffReview(doc.clerkUserId, review);
+  const saved = await store.setStaffReview(doc.teamId, review);
   if (!saved) return { ok: false, message: "That team has no submission." };
   return { ok: true, review };
 }

@@ -11,10 +11,10 @@ import {
   effectivePoints,
   emptyStaffReview,
 } from "@/lib/project/checklist";
-import { formatParticipants } from "@/lib/project/submission";
 import type {
   ProjectChecklist,
   ProjectChecklistItem,
+  ProjectClassmate,
   ProjectOption,
   ProjectStaffReview,
   ProjectSubmissionView,
@@ -24,13 +24,25 @@ type PanelMode = "student" | "staff" | "readonly";
 
 type PanelProps = {
   mode: PanelMode;
-  option: ProjectOption;
-  checklist: ProjectChecklist;
+  /** Rubric per project option; the form can switch between them. */
+  checklists: Record<ProjectOption, ProjectChecklist>;
+  initialOption: ProjectOption | null;
   submission: ProjectSubmissionView | null;
   initialReview?: ProjectStaffReview;
   canPersist?: boolean;
-  defaultParticipant?: string;
+  /** Same-section students from the course roster (student mode). */
+  classmates?: ProjectClassmate[];
+  /** The signed-in student, always on their own team. */
+  self?: { name: string; email: string };
 };
+
+const OPTION_LABELS: Record<ProjectOption, string> = {
+  quizzes: "Kambaz Quizzes",
+  pazza: "Kambaz Pazza",
+  "open-ended": "Open-Ended Web Application",
+};
+
+const OPTION_ORDER: ProjectOption[] = ["quizzes", "pazza", "open-ended"];
 
 const inputClass =
   "w-full rounded border border-neutral-400 bg-white px-2 py-1 text-sm";
@@ -41,13 +53,24 @@ function formatPoints(value: number): string {
 
 export default function ProjectChecklistPanel({
   mode,
-  option,
-  checklist,
+  checklists,
+  initialOption,
   submission,
   initialReview,
   canPersist = true,
-  defaultParticipant = "",
+  classmates = [],
+  self,
 }: PanelProps) {
+  const [option, setOption] = useState<ProjectOption | null>(
+    submission?.option ?? initialOption,
+  );
+  const checklist = checklists[option ?? "quizzes"];
+  const [memberEmails, setMemberEmails] = useState<string[]>(
+    (submission?.participants ?? [])
+      .map((person) => person.email ?? "")
+      .filter((email) => email && email !== self?.email),
+  );
+  const [memberFilter, setMemberFilter] = useState("");
   const [frontendUrl, setFrontendUrl] = useState(submission?.frontendUrl ?? "");
   const [backendUrl, setBackendUrl] = useState(submission?.backendUrl ?? "");
   const [frontendRepoUrl, setFrontendRepoUrl] = useState(
@@ -55,9 +78,6 @@ export default function ProjectChecklistPanel({
   );
   const [backendRepoUrl, setBackendRepoUrl] = useState(
     submission?.backendRepoUrl ?? "",
-  );
-  const [participantsText, setParticipantsText] = useState(
-    submission ? formatParticipants(submission.participants) : "",
   );
   const [selfChecked, setSelfChecked] = useState<string[]>(
     submission?.selfChecked ?? [],
@@ -121,7 +141,7 @@ export default function ProjectChecklistPanel({
     setSelfChecked(next);
     if (hasSubmission && canPersist) {
       startTransition(async () => {
-        await saveProjectSelfCheck({ option, selfChecked: next });
+        await saveProjectSelfCheck({ selfChecked: next });
       });
     }
   }
@@ -129,6 +149,10 @@ export default function ProjectChecklistPanel({
   function submitTeam(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage(null);
+    if (!option) {
+      setMessage({ kind: "error", text: "Pick your project first." });
+      return;
+    }
     startTransition(async () => {
       const result = await saveProjectTeamSubmission({
         option,
@@ -136,7 +160,7 @@ export default function ProjectChecklistPanel({
         backendUrl,
         frontendRepoUrl,
         backendRepoUrl,
-        participantsText,
+        participantEmails: memberEmails,
         selfChecked,
       });
       if (!result.ok) {
@@ -144,7 +168,11 @@ export default function ProjectChecklistPanel({
         return;
       }
       setHasSubmission(true);
-      setParticipantsText(formatParticipants(result.submission.participants));
+      setMemberEmails(
+        result.submission.participants
+          .map((person) => person.email ?? "")
+          .filter((email) => email && email !== self?.email),
+      );
       setMessage({
         kind: "ok",
         text: result.persisted
@@ -173,8 +201,8 @@ export default function ProjectChecklistPanel({
 
   const links: Array<[string, string]> = submission
     ? [
-        ["Frontend deployed URL", submission.frontendUrl],
-        ["Backend deployed URL", submission.backendUrl],
+        ["Frontend live demo URL", submission.frontendUrl],
+        ["Backend live URL", submission.backendUrl],
         ["Frontend GitHub repository", submission.frontendRepoUrl],
         ["Backend GitHub repository", submission.backendRepoUrl],
       ]
@@ -226,15 +254,30 @@ export default function ProjectChecklistPanel({
         >
           <h2 className="mt-0 mb-1 text-lg font-semibold">Submit your project</h2>
           <p className="mt-0 mb-3 text-sm text-neutral-700">
-            One submission per team. Submit from any one team member&apos;s
-            account and list everyone on the team; teammates who sign in with
-            a listed email see and can update the same submission. All four
-            links are required (use the same repository URL twice if your
-            frontend and backend share one repository).
+            Only one team member submits. Add your teammates below; when they
+            open this page they see and can update the same submission, and
+            the whole team gets the same grade.
           </p>
+          <fieldset className="mb-3 border-0 p-0">
+            <legend className="mb-1 text-sm font-semibold">Project</legend>
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
+              {OPTION_ORDER.map((value) => (
+                <label key={value} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="project-option"
+                    value={value}
+                    checked={option === value}
+                    onChange={() => setOption(value)}
+                  />
+                  {OPTION_LABELS[value]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm">
-              Frontend deployed URL
+              Frontend live demo URL
               <input
                 className={inputClass}
                 type="url"
@@ -245,7 +288,7 @@ export default function ProjectChecklistPanel({
               />
             </label>
             <label className="block text-sm">
-              Backend deployed URL
+              Backend live URL
               <input
                 className={inputClass}
                 type="url"
@@ -278,16 +321,80 @@ export default function ProjectChecklistPanel({
               />
             </label>
           </div>
-          <label className="mt-3 block text-sm">
-            Team members (up to 5, one per line as &quot;Name &lt;email&gt;&quot;).
-            You are added automatically.
-            <textarea
-              className={`${inputClass} min-h-24`}
-              placeholder={`${defaultParticipant || "Your Name"}\nTeammate Name <teammate.n@northeastern.edu>`}
-              value={participantsText}
-              onChange={(event) => setParticipantsText(event.target.value)}
-            />
-          </label>
+          <p className="mb-0 mt-1 text-xs text-neutral-600">
+            Use the same repository URL twice if your frontend and backend
+            share one repository.
+          </p>
+          <fieldset className="mt-3 border-0 p-0">
+            <legend className="mb-1 text-sm font-semibold">
+              Team members (up to 5, from your section)
+            </legend>
+            <p className="my-1 text-sm">
+              {self ? `${self.name} (you)` : "You"}
+              {memberEmails.length > 0
+                ? `, ${memberEmails
+                    .map(
+                      (email) =>
+                        classmates.find((person) => person.email === email)?.name ??
+                        submission?.participants.find((person) => person.email === email)?.name ??
+                        email,
+                    )
+                    .join(", ")}`
+                : ""}
+            </p>
+            {classmates.length === 0 ? (
+              <p className="my-1 text-xs text-neutral-600">
+                No classmates found for your section on the course roster. Submit
+                as a solo team, or ask staff on Piazza to refresh the roster.
+              </p>
+            ) : (
+              <>
+                <input
+                  className={`${inputClass} mb-2`}
+                  type="search"
+                  placeholder="Filter classmates by name"
+                  aria-label="Filter classmates by name"
+                  value={memberFilter}
+                  onChange={(event) => setMemberFilter(event.target.value)}
+                />
+                <ul className="m-0 max-h-56 list-none overflow-y-auto rounded border border-neutral-300 p-2">
+                  {classmates
+                    .filter((person) =>
+                      person.name.toLowerCase().includes(memberFilter.trim().toLowerCase()),
+                    )
+                    .map((person) => {
+                      const picked = memberEmails.includes(person.email);
+                      const full = !picked && memberEmails.length >= 4;
+                      const disabled = (person.onOtherTeam && !picked) || full;
+                      return (
+                        <li key={person.email}>
+                          <label
+                            className={`flex items-center gap-2 py-0.5 text-sm ${
+                              disabled ? "text-neutral-400" : ""
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={picked}
+                              disabled={disabled}
+                              onChange={() =>
+                                setMemberEmails(
+                                  picked
+                                    ? memberEmails.filter((email) => email !== person.email)
+                                    : [...memberEmails, person.email],
+                                )
+                              }
+                            />
+                            {person.name}
+                            {person.onOtherTeam && !picked ? " (already on a team)" : ""}
+                          </label>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </>
+            )}
+          </fieldset>
           <div className="mt-3 flex items-center gap-3">
             <button
               type="submit"
@@ -302,10 +409,26 @@ export default function ProjectChecklistPanel({
       ) : null}
 
       {mode === "readonly" ? (
-        <p className="mb-4 text-sm text-neutral-700">
-          Sign in to submit your links and team. You can read the requirement
-          checklist below without an account.
-        </p>
+        <>
+          <p className="mb-2 text-sm text-neutral-700">
+            Sign in to submit your project, links and team. You can read each
+            project&apos;s rubric below without an account.
+          </p>
+          <div className="mb-4 flex flex-wrap gap-x-5 gap-y-1" role="radiogroup" aria-label="Project">
+            {OPTION_ORDER.map((value) => (
+              <label key={value} className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="project-option-view"
+                  value={value}
+                  checked={(option ?? "quizzes") === value}
+                  onChange={() => setOption(value)}
+                />
+                {OPTION_LABELS[value]}
+              </label>
+            ))}
+          </div>
+        </>
       ) : null}
 
       {message ? (
@@ -426,10 +549,17 @@ export default function ProjectChecklistPanel({
         </section>
       ) : null}
 
-      <h2 className="mb-1 text-xl font-semibold">Requirement checklist</h2>
+      <h2 className="mb-1 text-xl font-semibold">
+        {OPTION_LABELS[checklist.option]} rubric ({formatPoints(checklist.totalPoints)} points)
+      </h2>
+      {mode === "student" && !option ? (
+        <p className="mt-0 mb-2 text-sm font-semibold">
+          Pick your project above to see its rubric.
+        </p>
+      ) : null}
       <p className="mt-0 mb-4 text-sm text-neutral-700">
         {mode === "staff"
-          ? "Staff checks decide the grade. The team's own self-check is shown as a small mark."
+          ? "Staff checks decide the grade for the whole team. The team's own self-check is shown as a small mark."
           : mode === "student"
             ? "Your checks are a self-check to prepare for the demo. They do not count toward the grade. Staff check each requirement during the demo."
             : "Teams use this list to prepare for the demo."}
@@ -438,11 +568,11 @@ export default function ProjectChecklistPanel({
       {checklist.sections.map((section) => (
         <details
           key={section.id}
-          open={mode === "staff" || section.id.endsWith("-section-1")}
+          open
           className="mb-3 rounded border border-neutral-300 bg-white"
         >
           <summary className="cursor-pointer px-3 py-2 text-sm font-semibold">
-            {section.title}{" "}
+            {section.title} — {formatPoints(section.points)} pts{" "}
             <span className="font-normal text-neutral-600">
               (
               {mode === "staff"
@@ -451,9 +581,13 @@ export default function ProjectChecklistPanel({
                       !item.isGroup &&
                       (mode === "student" ? selfCheckedSet : new Set<string>()).has(item.id),
                     ).length}
-              /{section.items.filter((item) => !item.isGroup).length})
+              /{section.items.filter((item) => !item.isGroup).length} checked)
             </span>
           </summary>
+          <p className="m-0 px-3 text-xs text-neutral-600">
+            Requirements:{" "}
+            <a href={`/2026/fall/webdev/project/${checklist.option}`}>{section.cite}</a>
+          </p>
           <ul className="m-0 list-none space-y-2 px-3 pb-3 pt-1">
             {section.items.map((item) => (
               <li
@@ -516,6 +650,9 @@ export default function ProjectChecklistPanel({
                         onChange={() => toggleSelf(item)}
                       />
                       <span className="flex-1">{item.text}</span>
+                      <span className="text-xs text-neutral-600">
+                        {formatPoints(item.points)} pts
+                      </span>
                       {teamReview ? (
                         <span
                           className="text-xs text-neutral-700"
@@ -534,7 +671,12 @@ export default function ProjectChecklistPanel({
                     ) : null}
                   </div>
                 ) : (
-                  <p className="m-0">☐ {item.text}</p>
+                  <p className="m-0">
+                    ☐ {item.text}{" "}
+                    <span className="text-xs text-neutral-600">
+                      ({formatPoints(item.points)} pts)
+                    </span>
+                  </p>
                 )}
               </li>
             ))}
