@@ -5,6 +5,15 @@ export type ProjectOption = ProjectDocSlug;
 export type ProjectParticipant = {
   name: string;
   email?: string;
+  canvasUserId?: string;
+};
+
+/** A classmate a submitter can add (same section, from the course roster). */
+export type ProjectClassmate = {
+  name: string;
+  email: string;
+  /** Already on another team: cannot be added. */
+  onOtherTeam: boolean;
 };
 
 export type ProjectChecklistItem = {
@@ -22,6 +31,8 @@ export type ProjectChecklistItem = {
 export type ProjectChecklistSection = {
   id: string;
   title: string;
+  /** Sum of the section's item points. */
+  points: number;
   items: ProjectChecklistItem[];
 };
 
@@ -31,7 +42,7 @@ export type ProjectChecklist = {
   sections: ProjectChecklistSection[];
   /** Checkable (non-group) items. */
   leafCount: number;
-  /** Sum of default points of checkable items. Always 100. */
+  /** Sum of default item points. 100 for every rubric. */
   totalPoints: number;
 };
 

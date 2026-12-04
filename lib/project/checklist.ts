@@ -1,9 +1,5 @@
-import { deliverables } from "@/app/project/data";
 import { getProjectDoc } from "@/app/project/docs";
-import type {
-  ProjectDoc,
-  ProjectDocBlock,
-} from "@/app/project/types";
+import { PROJECT_RUBRICS, type RubricDef } from "./rubrics";
 import type {
   ProjectChecklist,
   ProjectChecklistItem,
@@ -15,119 +11,37 @@ import type {
 
 export const PROJECT_TOTAL_POINTS = 100;
 
-const SHORT_LIST_PARAGRAPH_MAX = 50;
+export const PROJECT_OPTIONS: ProjectOption[] = ["quizzes", "pazza", "open-ended"];
 
-const DELIVERABLES_SECTION = "Submission and deliverables";
-
-/** Small stable hash so item ids survive reordering of the requirements doc. */
-function hashText(value: string): string {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return hash.toString(36);
-}
-
-function cleanText(text: string): string {
-  return text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-}
-
-/**
- * Open-ended requirements end with a few bare lines ("Logout", "No dead
- * ends") that the doc stores as paragraphs. They are requirements too.
- */
-function isShortListParagraph(block: ProjectDocBlock): boolean {
-  return (
-    block.type === "p" &&
-    block.text.length <= SHORT_LIST_PARAGRAPH_MAX &&
-    !block.text.trim().endsWith(".")
-  );
-}
-
-type RawItem = { section: string; text: string; depth: number };
-
-function collectRawItems(doc: ProjectDoc): RawItem[] {
-  const trail: string[] = [];
-  const raw: RawItem[] = [];
-  for (const block of doc.blocks) {
-    if (block.type === "h") {
-      trail.length = block.level - 1;
-      trail[block.level - 1] = cleanText(block.text);
-      continue;
-    }
-    const section = trail.filter(Boolean).join(" › ") || doc.title;
-    if (block.type === "li") {
-      raw.push({ section, text: cleanText(block.text), depth: block.depth });
-    } else if (isShortListParagraph(block) && block.type === "p") {
-      raw.push({ section, text: cleanText(block.text), depth: 0 });
-    }
-  }
-  return raw;
-}
-
-function deliverableItems(): RawItem[] {
-  return deliverables.items.map((text) => ({
-    section: DELIVERABLES_SECTION,
-    text,
-    depth: 0,
-  }));
-}
-
-export function buildProjectChecklist(doc: ProjectDoc): ProjectChecklist {
-  const raw = [...deliverableItems(), ...collectRawItems(doc)];
-  const seen = new Map<string, number>();
-  const withIds = raw.map((entry, index) => {
-    const next = raw[index + 1];
-    const isGroup =
-      next !== undefined &&
-      next.section === entry.section &&
-      next.depth > entry.depth;
-    const base = `${doc.slug}-${hashText(`${entry.section}|${entry.text}`)}`;
-    const count = (seen.get(base) ?? 0) + 1;
-    seen.set(base, count);
+export function buildProjectChecklist(
+  rubric: RubricDef,
+  title: string,
+): ProjectChecklist {
+  const sections: ProjectChecklistSection[] = rubric.sections.map((section) => {
+    const items: ProjectChecklistItem[] = section.items.map((item) => ({
+      id: `${rubric.option}.${section.id}.${item.id}`,
+      section: section.title,
+      text: item.text,
+      depth: 0,
+      isGroup: false,
+      points: item.points,
+    }));
     return {
-      id: count === 1 ? base : `${base}-${count}`,
-      ...entry,
-      isGroup,
+      id: `${rubric.option}.${section.id}`,
+      title: section.title,
+      points: items.reduce((sum, item) => sum + item.points, 0),
+      items,
     };
   });
-  const leafCount = withIds.filter((item) => !item.isGroup).length;
-  const perItem = leafCount > 0 ? PROJECT_TOTAL_POINTS / leafCount : 0;
-
-  const sections: ProjectChecklistSection[] = [];
-  for (const entry of withIds) {
-    const item: ProjectChecklistItem = {
-      id: entry.id,
-      section: entry.section,
-      text: entry.text,
-      depth: entry.depth,
-      isGroup: entry.isGroup,
-      points: entry.isGroup ? 0 : perItem,
-    };
-    const last = sections[sections.length - 1];
-    if (last && last.title === entry.section) {
-      last.items.push(item);
-    } else {
-      sections.push({
-        id: `${doc.slug}-section-${sections.length + 1}`,
-        title: entry.section,
-        items: [item],
-      });
-    }
-  }
-  return {
-    option: doc.slug,
-    title: doc.title,
-    sections,
-    leafCount,
-    totalPoints: PROJECT_TOTAL_POINTS,
-  };
+  const leafCount = sections.reduce((sum, section) => sum + section.items.length, 0);
+  const totalPoints = sections.reduce((sum, section) => sum + section.points, 0);
+  return { option: rubric.option, title, sections, leafCount, totalPoints };
 }
 
 export function projectChecklistFor(option: string): ProjectChecklist | null {
   const doc = getProjectDoc(option);
-  return doc ? buildProjectChecklist(doc) : null;
+  if (!doc) return null;
+  return buildProjectChecklist(PROJECT_RUBRICS[doc.slug], doc.title);
 }
 
 export function isProjectOption(value: string): value is ProjectOption {

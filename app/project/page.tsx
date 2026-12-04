@@ -3,7 +3,7 @@ import CourseInfoFooter from "@/app/course-info/CourseInfoFooter";
 import CourseInfoHeader from "@/app/course-info/CourseInfoHeader";
 import CourseInfoSection from "@/app/course-info/CourseInfoSection";
 import ProjectOptionNav from "./components/ProjectOptionNav";
-import { projectChecklistHref } from "@/lib/project/links";
+import { projectChecklistHref, PROJECT_BASE_PATH } from "@/lib/project/links";
 import { deliverables, projectOverview } from "./data";
 
 export default function ProjectPage() {
@@ -21,6 +21,13 @@ export default function ProjectPage() {
       />
 
       <ProjectOptionNav current="hub" />
+      <p className="mb-6 rounded-lg border border-neutral-300 bg-white p-4 font-sans text-sm shadow-sm">
+        <strong>Submit your project:</strong> one team member picks the
+        project, enters the live demo and GitHub links, and adds teammates on
+        the{" "}
+        <Link href={`${PROJECT_BASE_PATH}/checklist`}>project submission and rubric page</Link>
+        . Each project&apos;s rubric is on that page too.
+      </p>
 
       <CourseInfoSection id="overview" title="Overview">
         {projectOverview.intro.map((paragraph) => (
@@ -47,7 +54,7 @@ export default function ProjectPage() {
                 href={projectChecklistHref(option.id)}
                 className="inline-block rounded border border-neutral-800 px-3 py-2 text-sm"
               >
-                Submit &amp; checklist
+                Rubric &amp; submit
               </Link>
             </li>
           ))}

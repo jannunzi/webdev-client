@@ -16,7 +16,13 @@ export type ProjectSubmissionIdentity = {
   section?: string;
 };
 
+/**
+ * One document per team. `teamId` is the key; `clerkUserId` and the
+ * identity fields record who first submitted. Every listed participant sees
+ * and edits the same document, and staff grade it once for the whole team.
+ */
 export type ProjectSubmissionDoc = ProjectSubmissionIdentity & {
+  teamId: string;
   clerkUserId: string;
   option: ProjectOption;
   frontendUrl: string;
@@ -27,23 +33,20 @@ export type ProjectSubmissionDoc = ProjectSubmissionIdentity & {
   selfChecked: string[];
   createdAt: Date;
   updatedAt: Date;
+  updatedByEmail?: string;
   staffReview?: ProjectStaffReview;
 };
 
 export type ProjectSubmissionStore = {
-  find(clerkUserId: string): Promise<ProjectSubmissionDoc | null>;
-  /** A team doc that lists one of these emails as a participant. */
-  findByParticipantEmails(
-    emails: string[],
-  ): Promise<ProjectSubmissionDoc | null>;
+  findByTeamId(teamId: string): Promise<ProjectSubmissionDoc | null>;
+  /** The team that lists one of these emails as a participant. */
+  findByParticipantEmails(emails: string[]): Promise<ProjectSubmissionDoc | null>;
+  /** Insert or replace by teamId. */
   upsert(doc: ProjectSubmissionDoc): Promise<void>;
   /** Writes only the staff review. Never touches URLs or the submit time. */
-  setStaffReview(
-    clerkUserId: string,
-    review: ProjectStaffReview,
-  ): Promise<boolean>;
+  setStaffReview(teamId: string, review: ProjectStaffReview): Promise<boolean>;
   /** Writes only the team's self-check. */
-  setSelfChecked(clerkUserId: string, selfChecked: string[]): Promise<boolean>;
+  setSelfChecked(teamId: string, selfChecked: string[]): Promise<boolean>;
   list(): Promise<ProjectSubmissionDoc[]>;
 };
 
@@ -53,64 +56,21 @@ export type ProjectSubmissionInput = {
   backendUrl: string;
   frontendRepoUrl: string;
   backendRepoUrl: string;
-  /** Other team members, one per line: "Name <email>", "Name, email" or an email. */
-  participantsText: string;
+  /** Classmates picked from the same section, by roster email. */
+  participantEmails: string[];
   selfChecked?: string[];
 };
 
 export type ProjectInputError = { field: string; message: string };
 
-const EMAIL_PATTERN = /^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/;
+export type ProjectRosterPerson = {
+  name: string;
+  email: string;
+  canvasUserId?: string;
+};
 
 export function normalizeProjectEmail(email: string): string {
   return email.trim().toLowerCase();
-}
-
-/** Accepts "Name <email>", "Name, email", "Name - email", "email" or "Name". */
-export function parseParticipants(text: string): {
-  participants: ProjectParticipant[];
-  errors: string[];
-} {
-  const participants: ProjectParticipant[] = [];
-  const errors: string[] = [];
-  for (const rawLine of text.split(/\r?\n|;/)) {
-    const line = rawLine.trim();
-    if (!line) continue;
-    const bracket = /^(.*?)<\s*([^>]+?)\s*>\s*$/.exec(line);
-    let name = "";
-    let email = "";
-    if (bracket) {
-      name = bracket[1].replace(/[,\-–]\s*$/, "").trim();
-      email = bracket[2];
-    } else {
-      const parts = line.split(/\s*[,\t|]\s*|\s+[-–]\s+/).filter(Boolean);
-      const emailPart = parts.find((part) => EMAIL_PATTERN.test(part));
-      if (emailPart) {
-        email = emailPart;
-        name = parts.filter((part) => part !== emailPart).join(" ").trim();
-      } else {
-        name = line;
-      }
-    }
-    if (email && !EMAIL_PATTERN.test(email)) {
-      errors.push(`"${line}" does not have a valid email address.`);
-      continue;
-    }
-    if (!name && !email) continue;
-    participants.push({
-      name: name || email,
-      ...(email ? { email: normalizeProjectEmail(email) } : {}),
-    });
-  }
-  return { participants, errors };
-}
-
-export function formatParticipants(participants: ProjectParticipant[]): string {
-  return participants
-    .map((person) =>
-      person.email ? `${person.name} <${person.email}>` : person.name,
-    )
-    .join("\n");
 }
 
 function parseHttpUrl(value: string): URL | null {
@@ -129,6 +89,10 @@ function isGithubRepoUrl(url: URL): boolean {
   return url.pathname.split("/").filter(Boolean).length >= 2;
 }
 
+function normalizedUrl(url: URL): string {
+  return url.toString().replace(/\/$/, "");
+}
+
 export type ValidatedProjectInput =
   | {
       ok: true;
@@ -140,28 +104,43 @@ export type ValidatedProjectInput =
     }
   | { ok: false; errors: ProjectInputError[] };
 
-function normalizedUrl(url: URL): string {
-  return url.toString().replace(/\/$/, "");
+/** Every participant email already on a team other than `exceptTeamId`. */
+export function emailsOnOtherTeams(
+  docs: ProjectSubmissionDoc[],
+  exceptTeamId?: string,
+): Set<string> {
+  const taken = new Set<string>();
+  for (const doc of docs) {
+    if (doc.teamId === exceptTeamId) continue;
+    for (const person of doc.participants) {
+      if (person.email) taken.add(normalizeProjectEmail(person.email));
+    }
+  }
+  return taken;
 }
 
 /**
- * Validates the four links and the participants. The submitter is always
- * the first participant, added from their account when not typed in.
+ * Validates the four links and the team. The person submitting is always
+ * on the team. Everyone else must be a classmate in the same section who is
+ * not already on another team. Teams have at most five members.
  */
 export function validateProjectInput(
   input: ProjectSubmissionInput,
-  submitter: { name?: string; email?: string },
+  context: {
+    submitter: ProjectRosterPerson | null;
+    classmates: ProjectRosterPerson[];
+    takenEmails: Set<string>;
+  },
 ): ValidatedProjectInput {
   const errors: ProjectInputError[] = [];
   const urls: Record<string, string> = {};
-
   const fields: Array<{
     key: "frontendUrl" | "backendUrl" | "frontendRepoUrl" | "backendRepoUrl";
     label: string;
     github: boolean;
   }> = [
-    { key: "frontendUrl", label: "Frontend deployed URL", github: false },
-    { key: "backendUrl", label: "Backend deployed URL", github: false },
+    { key: "frontendUrl", label: "Frontend live demo URL", github: false },
+    { key: "backendUrl", label: "Backend live URL", github: false },
     { key: "frontendRepoUrl", label: "Frontend GitHub repository URL", github: true },
     { key: "backendRepoUrl", label: "Backend GitHub repository URL", github: true },
   ];
@@ -173,10 +152,7 @@ export function validateProjectInput(
     }
     const parsed = parseHttpUrl(raw);
     if (!parsed) {
-      errors.push({
-        field: field.key,
-        message: `${field.label} must be a full http(s) URL.`,
-      });
+      errors.push({ field: field.key, message: `${field.label} must be a full http(s) URL.` });
       continue;
     }
     if (field.github && !isGithubRepoUrl(parsed)) {
@@ -189,34 +165,52 @@ export function validateProjectInput(
     urls[field.key] = normalizedUrl(parsed);
   }
 
-  const parsedPeople = parseParticipants(input.participantsText);
-  for (const message of parsedPeople.errors) {
-    errors.push({ field: "participants", message });
-  }
-  const participants = [...parsedPeople.participants];
-  const submitterEmail = submitter.email
-    ? normalizeProjectEmail(submitter.email)
-    : undefined;
-  const alreadyListed = participants.some(
-    (person) => submitterEmail && person.email === submitterEmail,
+  const byEmail = new Map(
+    context.classmates.map((person) => [normalizeProjectEmail(person.email), person]),
   );
-  if (!alreadyListed && (submitter.name || submitterEmail)) {
-    participants.unshift({
-      name: submitter.name || submitterEmail || "Submitter",
-      ...(submitterEmail ? { email: submitterEmail } : {}),
+  const participants: ProjectParticipant[] = [];
+  const seen = new Set<string>();
+  function add(person: ProjectRosterPerson) {
+    const email = normalizeProjectEmail(person.email);
+    if (seen.has(email)) return;
+    seen.add(email);
+    participants.push({
+      name: person.name || email,
+      email,
+      ...(person.canvasUserId ? { canvasUserId: person.canvasUserId } : {}),
     });
   }
-  const seen = new Set<string>();
-  const unique = participants.filter((person) => {
-    const key = person.email ?? person.name.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-  if (unique.length === 0) {
-    errors.push({ field: "participants", message: "List at least one team member." });
+  if (context.submitter) {
+    const email = normalizeProjectEmail(context.submitter.email);
+    if (context.takenEmails.has(email)) {
+      errors.push({ field: "participants", message: "You are already on another team." });
+    }
+    add(context.submitter);
   }
-  if (unique.length > MAX_TEAM_MEMBERS) {
+  for (const raw of input.participantEmails) {
+    const email = normalizeProjectEmail(raw);
+    if (!email || seen.has(email)) continue;
+    const person = byEmail.get(email);
+    if (!person) {
+      errors.push({
+        field: "participants",
+        message: `${raw} is not a student in your section.`,
+      });
+      continue;
+    }
+    if (context.takenEmails.has(email)) {
+      errors.push({
+        field: "participants",
+        message: `${person.name} is already on another team.`,
+      });
+      continue;
+    }
+    add(person);
+  }
+  if (participants.length === 0) {
+    errors.push({ field: "participants", message: "Add at least one team member." });
+  }
+  if (participants.length > MAX_TEAM_MEMBERS) {
     errors.push({
       field: "participants",
       message: `Teams have at most ${MAX_TEAM_MEMBERS} members.`,
@@ -229,18 +223,21 @@ export function validateProjectInput(
     backendUrl: urls.backendUrl,
     frontendRepoUrl: urls.frontendRepoUrl,
     backendRepoUrl: urls.backendRepoUrl,
-    participants: unique,
+    participants,
   };
 }
 
 /**
- * Save the team's links, participants and self-check. A resubmit keeps the
- * staff review and the first submit time.
+ * Save the team's links, members and self-check. Updating an existing team
+ * keeps its id, first submitter, first submit time and the staff review.
  */
 export async function saveProjectSubmission(
   store: ProjectSubmissionStore,
   input: {
-    clerkUserId: string;
+    existing: ProjectSubmissionDoc | null;
+    newTeamId: string;
+    actorClerkUserId: string;
+    actorEmail?: string;
     option: ProjectOption;
     links: Extract<ValidatedProjectInput, { ok: true }>;
     selfChecked: string[];
@@ -249,11 +246,11 @@ export async function saveProjectSubmission(
   },
 ): Promise<ProjectSubmissionDoc> {
   const now = input.now ?? new Date();
-  const existing = await store.find(input.clerkUserId);
+  const existing = input.existing;
   const doc: ProjectSubmissionDoc = {
-    ...existing,
-    ...input.identity,
-    clerkUserId: input.clerkUserId,
+    ...(existing ?? input.identity ?? {}),
+    teamId: existing?.teamId ?? input.newTeamId,
+    clerkUserId: existing?.clerkUserId ?? input.actorClerkUserId,
     option: input.option,
     frontendUrl: input.links.frontendUrl,
     backendUrl: input.links.backendUrl,
@@ -263,6 +260,7 @@ export async function saveProjectSubmission(
     selfChecked: input.selfChecked,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
+    ...(input.actorEmail ? { updatedByEmail: input.actorEmail } : {}),
   };
   await store.upsert(doc);
   return doc;
@@ -278,21 +276,19 @@ export function toProjectSubmissionView(
 ): ProjectSubmissionView {
   const review = doc.staffReview;
   return {
-    teamKey: doc.clerkUserId,
+    teamKey: doc.teamId,
     option: doc.option,
     frontendUrl: doc.frontendUrl,
     backendUrl: doc.backendUrl,
     frontendRepoUrl: doc.frontendRepoUrl,
     backendRepoUrl: doc.backendRepoUrl,
     participants: doc.participants,
-    selfChecked: doc.selfChecked,
+    selfChecked: doc.selfChecked ?? [],
     submitterName: doc.name,
     submitterEmail: doc.email ?? doc.rosterEmail,
     section: doc.section,
     updatedAt: iso(doc.updatedAt),
-    ...(options.includeStaffReview && review
-      ? { staffReview: review }
-      : {}),
+    ...(options.includeStaffReview && review ? { staffReview: review } : {}),
   };
 }
 
@@ -301,4 +297,11 @@ export function studentVisibleReview(
   review: ProjectStaffReview | undefined,
 ): ProjectStaffReview | undefined {
   return review?.released ? review : undefined;
+}
+
+/** Docs saved before teamId existed are keyed by the submitter's account. */
+export function withTeamId(
+  doc: Omit<ProjectSubmissionDoc, "teamId"> & { teamId?: string },
+): ProjectSubmissionDoc {
+  return { ...doc, teamId: doc.teamId ?? doc.clerkUserId };
 }
