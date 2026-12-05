@@ -202,10 +202,9 @@ export const suggestCourseDescription = async (courseName: string) => {
     id: "sparkle",
     title: "Add AI Sparkle Button to Description",
     kind: "demo",
-    bullets: [
-      "`PiStarFourFill` while idle. **`ImSpinner3`** while waiting",
-    ],
-    code: `const [loadingDescription, setLoadingDescription] = useState(false);
+    code: `import * as xAIClient from "../xAI/client";
+
+const [loadingDescription, setLoadingDescription] = useState(false);
 
 <button className="rounded bg-sky-500 px-2 py-2 text-white">
   {loadingDescription ? (
@@ -224,7 +223,7 @@ export const suggestCourseDescription = async (courseName: string) => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1, [3, 16]],
+    codeAddedLines: [1, 3, [5, 18]],
     embed: "grok-sparkle",
   },
   {
