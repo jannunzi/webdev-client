@@ -135,6 +135,8 @@ export { CHATGPT_UI_SLIDES } from "./decks/chatgpt-ui";
 export { GROK_API_SLIDES } from "./decks/grok-api";
 export { GROK_CHAT_SLIDES } from "./decks/grok-chat";
 export { GROK_IMAGES_SLIDES } from "./decks/grok-images";
+export { GROK_MODULE_SUGGESTIONS_SLIDES } from "./decks/grok-module-suggestions";
+export { GROK_LESSON_SUGGESTIONS_SLIDES } from "./decks/grok-lesson-suggestions";
 export {
   BOOK_CHAPTERS,
   CHAPTER_3_SLUGS,

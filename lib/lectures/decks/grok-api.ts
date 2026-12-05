@@ -134,7 +134,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
     code: `{
   "id": "84c41e00-0642-f911-0382-8044e4127378",
   "object": "chat.completion",
-  "model": "grok-4-0709",
+  "model": "grok-4.7",
   "choices": [{
     "index": 0,
     "message": {
@@ -186,14 +186,14 @@ XAI_API_KEY=YOUR_XAI_API_KEY`,
     title: "Meaning Of Life",
     kind: "demo",
     bullets: [
-      "`xai(\"grok-4\")` plus a **system** line and a **prompt**",
+      "`xai(\"grok-4.7\")` plus a **system** line and a **prompt**",
     ],
     code: `import "dotenv/config";
 import { xai } from "@ai-sdk/xai";
 import { generateText } from "ai";
 
 const result = await generateText({
-  model: xai("grok-4"),
+  model: xai("grok-4.7"),
   system: "You are Grok, a highly intelligent, helpful AI assistant.",
   prompt: "What is the meaning of life, the universe, and everything?",
 });

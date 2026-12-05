@@ -114,6 +114,8 @@ import { CHATGPT_UI_SLIDES } from "./decks/chatgpt-ui";
 import { GROK_API_SLIDES } from "./decks/grok-api";
 import { GROK_CHAT_SLIDES } from "./decks/grok-chat";
 import { GROK_IMAGES_SLIDES } from "./decks/grok-images";
+import { GROK_MODULE_SUGGESTIONS_SLIDES } from "./decks/grok-module-suggestions";
+import { GROK_LESSON_SUGGESTIONS_SLIDES } from "./decks/grok-lesson-suggestions";
 import type { AuthoredSlide } from "./blocks";
 import {
   BOOK_CHAPTERS,
@@ -1312,6 +1314,24 @@ const LECTURE_SUMMARIES: Record<
     topicId: "grok-api",
     canvasLecture: 25,
     slides: GROK_IMAGES_SLIDES,
+  },
+  "grok-module-suggestions": {
+    title: "Suggesting Modules with Grok",
+    summary:
+      "Sparkle next to a module's pencil asks Grok for the module after it (or at the end), then Save writes the modules array.",
+    chapter: 7,
+    topicId: "grok-api",
+    canvasLecture: 25,
+    slides: GROK_MODULE_SUGGESTIONS_SLIDES,
+  },
+  "grok-lesson-suggestions": {
+    title: "Suggesting Lessons with Grok",
+    summary:
+      "Generate all of a module's lessons, add a lesson after any lesson, then Save Lessons writes them into the course.",
+    chapter: 7,
+    topicId: "grok-api",
+    canvasLecture: 25,
+    slides: GROK_LESSON_SUGGESTIONS_SLIDES,
   },
 };
 

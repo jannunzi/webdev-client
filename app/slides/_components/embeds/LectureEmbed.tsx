@@ -234,6 +234,13 @@ import {
 } from "./Lab5Embeds";
 import { Lab6UsersEmbed } from "./Lab6Embeds";
 import {
+  GrokGenerateLessonsEmbed,
+  GrokLessonAfterEmbed,
+  GrokModuleAfterEmbed,
+  GrokSaveLessonsEmbed,
+  GrokSaveModulesEmbed,
+} from "./GrokCourseBuilderEmbeds";
+import {
   GrokModulesEmbed,
   GrokSparkleEmbed,
   OpenAIChatEmbed,
@@ -687,6 +694,16 @@ export default function LectureEmbed({ id }: { id: LectureEmbedId }) {
       return <GrokSparkleEmbed />;
     case "grok-modules":
       return <GrokModulesEmbed />;
+    case "grok-module-after":
+      return <GrokModuleAfterEmbed />;
+    case "grok-save-modules":
+      return <GrokSaveModulesEmbed />;
+    case "grok-generate-lessons":
+      return <GrokGenerateLessonsEmbed />;
+    case "grok-lesson-after":
+      return <GrokLessonAfterEmbed />;
+    case "grok-save-lessons":
+      return <GrokSaveLessonsEmbed />;
     default: {
       const _exhaustive: never = id;
       return _exhaustive;

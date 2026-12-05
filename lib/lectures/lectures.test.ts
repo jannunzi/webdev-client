@@ -213,7 +213,7 @@ describe("lecture catalog", () => {
     assert.equal(CHAPTER_4_SLUGS.length, 18);
     assert.equal(CHAPTER_5_SLUGS.length, 13);
     assert.equal(CHAPTER_6_SLUGS.length, 11);
-    assert.equal(PROJECT_SLUGS.length, 9);
+    assert.equal(PROJECT_SLUGS.length, 11);
     assert.ok(!PROJECT_SLUGS.some((slug) => slug.startsWith("napster")));
   });
 
@@ -729,7 +729,7 @@ describe("lecture catalog", () => {
     );
     assert.deepEqual(
       groups[6]?.topics[2]?.decks.map((deck) => deck.slug),
-      ["grok-api", "grok-chat", "grok-images"],
+      ["grok-api", "grok-chat", "grok-images", "grok-module-suggestions", "grok-lesson-suggestions"],
     );
     for (const topic of groups[6]?.topics ?? []) {
       assert.equal(topic.bookHref, "/2026/fall/webdev/project");
@@ -1277,9 +1277,12 @@ describe("lecture catalog", () => {
     const afterSessions = adjacentLectureSlugs("atlas-sessions");
     assert.equal(afterSessions.next?.slug, "youtube-api");
     assert.equal(afterSessions.prev?.slug, "atlas-node");
-    const lastProject = adjacentLectureSlugs("grok-images");
+    const images = adjacentLectureSlugs("grok-images");
+    assert.equal(images.next?.slug, "grok-module-suggestions");
+    assert.equal(images.prev?.slug, "grok-chat");
+    const lastProject = adjacentLectureSlugs("grok-lesson-suggestions");
     assert.equal(lastProject.next, undefined);
-    assert.equal(lastProject.prev?.slug, "grok-chat");
+    assert.equal(lastProject.prev?.slug, "grok-module-suggestions");
   });
 });
 
@@ -1402,6 +1405,8 @@ describe("lecture decks", () => {
     assert.equal(counts["grok-api"], 18);
     assert.equal(counts["grok-chat"], 17);
     assert.equal(counts["grok-images"], 17);
+    assert.equal(counts["grok-module-suggestions"], 26);
+    assert.equal(counts["grok-lesson-suggestions"], 37);
     for (const deck of decks) {
       const ids = deck.slides.map((slide) => slide.id);
       assert.equal(new Set(ids).size, ids.length, `${deck.slug} duplicate slide id`);
@@ -3569,7 +3574,7 @@ describe("lecture decks", () => {
     assert.match(grok, /XAI_API_KEY/);
     assert.match(grok, /YOUR_XAI_API_KEY/);
     assert.match(grok, /generateText/);
-    assert.match(grok, /xai\("grok-4"\)/);
+    assert.match(grok, /xai\("grok-4\.7"\)/);
     assert.match(grok, /grok-4-latest/);
     assert.match(grok, /youtu\.be\/rwE57Cdk1fA/);
 
@@ -3579,7 +3584,7 @@ describe("lecture decks", () => {
     assert.match(chat, /PiStarFourFill/);
 
     const images = slideText("grok-images");
-    assert.match(images, /grok-2-image/);
+    assert.match(images, /grok-imagine-image/);
     assert.match(images, /image_url/);
     assert.match(images, /upsertCourse/);
     assert.match(images, /\/api\/xai\/course\/:cid\/modules/);
@@ -4273,9 +4278,15 @@ describe("Chapter 3 decks: code, then the live demo", () => {
         if (["kambaz-dashboard-crud#edit", "kambaz-account-context#signin"].includes(`${slug}#${slide.id}`)) return;
         // Foreshadowing demos of the real form and card, before their code (Jose asked for them).
         if (
-          ["kambaz-courses-store#why-not-local", "kambaz-dashboard-crud#purpose", "kambaz-dashboard-crud#delete"].includes(
-            `${slug}#${slide.id}`,
-          )
+          [
+            "kambaz-courses-store#why-not-local",
+            "kambaz-dashboard-crud#purpose",
+            "kambaz-dashboard-crud#delete",
+            "kambaz-modules-store#editor-intro",
+            "kambaz-modules-store#controls-intro",
+            "kambaz-modules-store#buttons-intro",
+            "kambaz-course-enrollments#enroll-card-intro",
+          ].includes(`${slug}#${slide.id}`)
         )
           return;
         demos += 1;
@@ -4389,7 +4400,6 @@ describe("Chapter 3 decks: code, then the live demo", () => {
       "kambaz-people-table#people-table-part-3",
       "kambaz-people-table#people-table-part-4",
       "kambaz-people-table#people-table-part-5",
-      "mongo-apis#people-table-part-2",
     ]);
     assert.match(findSlide("javascript-arrays", "simple-part-2").code!, /^ {2}return \($/m);
     assert.match(findSlide("spread-and-destructuring", "destructing-imports-part-2").code!, /^ {8}<tbody>/);
@@ -4454,7 +4464,7 @@ describe("explanation text never buries the code", () => {
         assert.ok(code.title.length <= LECTURE_TITLE_MAX_CHARS, `${deck.slug}#${base} title`);
       });
     }
-    assert.equal(intros, 250);
+    assert.equal(intros, 251);
   });
 
   it("splits path-params-and-todos TOC into explanation, then code", () => {
