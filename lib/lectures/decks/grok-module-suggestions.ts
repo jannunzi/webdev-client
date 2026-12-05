@@ -23,12 +23,8 @@ export const GROK_MODULE_SUGGESTIONS_SLIDES: LectureSlide[] = [
     cover: {
       color: COVER_NEUTRAL,
       icon: "code",
-      headline: "Suggesting Modules with Grok",
+      headline: "Suggesting Modules",
     },
-    bullets: [
-      "Chapter 7 · Suggesting Modules with Grok",
-      "Grok drafts a module between two modules",
-    ],
   },
   {
     id: "purpose",
@@ -41,7 +37,7 @@ export const GROK_MODULE_SUGGESTIONS_SLIDES: LectureSlide[] = [
       "Suggested modules live only in the browser until the instructor clicks Save, which writes the course's whole `modules` array to MongoDB.",
     ],
   },
-  sectionSlide("section-add-module", "Adding a Module After"),
+  sectionSlide("section-add-module", "Inserting Modules"),
   {
     id: "add-context",
     title: "Giving Grok the surrounding modules",
@@ -272,7 +268,7 @@ export default function ModuleControlButtons({ moduleId }: { moduleId: string })
   },
   {
     id: "add-demo",
-    title: "Adding a Module After",
+    title: "Inserting Modules",
     kind: "demo",
     bullets: [
       "Click a sparkle to insert a suggested module after that module, or click the last sparkle to add a module at the end.",
@@ -416,10 +412,10 @@ export default function ModulesControls() {
   },
   {
     id: "next-up",
-    title: "Next: Suggesting Lessons with Grok",
+    title: "Next: Suggesting Lessons",
     kind: "title",
     bullets: [
-      "Generate every lesson of a module, then add one lesson after another",
+      "Generate every lesson of a module, then insert one lesson after another",
     ],
   },
 ];
