@@ -69,11 +69,11 @@ export default function Dashboard() {
       <hr />
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
-        <button type="button" id="wd-add-new-course-click" className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+        <button type="button" className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white" id="wd-add-new-course-click"
           onClick={() => addCourse(course)} >
           Add
         </button>
-        <button type="button" id="wd-update-course-click" className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+        <button type="button" className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium" id="wd-update-course-click"
           onClick={() => updateCourse(course)} >
           Update
         </button>
@@ -87,20 +87,20 @@ export default function Dashboard() {
     id: "add-part-3",
     title: "Name and description inputs",
     kind: "content",
-    code: `      <input value={course.name} id="wd-course-name" className="mb-2 mt-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        onChange={(e) =>
-          setCourse({ ...course, name: e.target.value })
-        }
+    code: `      <input className="mb-2 mt-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5" value={course.name}
+        onChange={(e) => setCourse({ ...course, name: e.target.value })}
+        id="wd-course-name"
       />
-      <textarea value={course.description} rows={3} id="wd-course-description" className="mb-3 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
+      <textarea className="mb-3 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5" rows={3} value={course.description}
         onChange={(e) =>
           setCourse({ ...course, description: e.target.value })
         }
+        id="wd-course-description"
       />
       <hr />`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeStartLine: 40,
+    codeStartLine: 32,
   },
   {
     id: "add-part-4",
@@ -124,7 +124,7 @@ export default function Dashboard() {
 }`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeStartLine: 56,
+    codeStartLine: 44,
   },
   {
     id: "add-live",
@@ -153,7 +153,7 @@ export default function Dashboard() {
   },
   {
     id: "card-props",
-    title: "CourseCard takes course and `onEdit` properties",
+    title: "CourseCard takes `course` and `onEdit`",
     kind: "content",
     code: `import Link from "next/link";
 import Image from "next/image";

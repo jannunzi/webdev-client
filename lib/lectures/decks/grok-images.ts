@@ -6,7 +6,7 @@ export const GROK_IMAGES_SLIDES: LectureSlide[] = [
     title: "GENERATING IMAGES",
     kind: "title",
     bullets: [
-      "**grok-2-image** · vision · zod",
+      "**grok-imagine-image** · vision · zod",
     ],
   },
   {
@@ -17,7 +17,7 @@ export const GROK_IMAGES_SLIDES: LectureSlide[] = [
     bullets: [
       "`https://api.x.ai/v1/images/generations`",
       "Chat stays on **`/v1/chat/completions`**",
-      "Same `baseURL` `https://api.x.ai/v1` — model **`grok-2-image`**",
+      "Same `baseURL` `https://api.x.ai/v1` — model **`grok-imagine-image`**",
       "The result is a **JPG** URL",
     ],
   },
@@ -35,7 +35,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.images.generate({
-  model: "grok-2-image",
+  model: "grok-imagine-image",
   prompt: "A cat in a tree",
 });
 console.log(response.data[0].url);`,
@@ -78,7 +78,7 @@ console.log(response.data[0].url);`,
     ],
     code: `export const suggestAnImageForCourse = async (courseName, courseDescription) => {
   const response = await client.images.generate({
-    model: "grok-2-image",
+    model: "grok-imagine-image",
     prompt: \`Generate an 700 by 400 image for a course titled "\${courseName}" with the description: \${courseDescription}\`,
   });
   return response.data[0].url;
@@ -108,7 +108,7 @@ console.log(response.data[0].url);`,
     title: "Image Understanding Endpoint (code)",
     kind: "demo",
     code: `const completion = await openai.chat.completions.create({
-  model: "grok-4",
+  model: "grok-4.7",
   messages: [{
     role: "user",
     content: [
@@ -127,7 +127,7 @@ console.log(completion.choices[0].message.content);`,
     kind: "demo",
     bullets: ["`generateText` with `{ type: \"image\" }`"],
     code: `const result = await generateText({
-  model: xai("grok-4"),
+  model: xai("grok-4.7"),
   messages: [{
     role: "user",
     content: [
@@ -166,7 +166,7 @@ const InvoiceSchema = z.object({
 });
 
 const completion = await client.chat.completions.parse({
-  model: "grok-4",
+  model: "grok-4.7",
   messages: [
     { role: "system", content: "Extract the invoice into JSON." },
     { role: "user", content: rawInvoice },

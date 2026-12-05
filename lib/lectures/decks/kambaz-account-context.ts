@@ -135,13 +135,19 @@ import * as db from "../../database";
 import { useAccountContext } from "../AccountContext";
 
 export default function Signin() {
-  const [credentials, setCredentials] = useState({ username: "", password: "" });
+  const [credentials, setCredentials] = useState({
+    username: "",
+    password: "",
+  });
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
   const signin = () => {
-    const user = db.users.find((u) =>
-        u.username === credentials.username && u.password === credentials.password );
+    const user = db.users.find(
+      (u) =>
+        u.username === credentials.username &&
+        u.password === credentials.password,
+    );
     if (!user) return;
     setCurrentUser(user);
     router.push("/dashboard");
@@ -157,14 +163,23 @@ export default function Signin() {
     code: `  return (
     <div id="wd-signin-screen">
       <h3>Sign in</h3>
-      <input value={credentials.username} id="wd-username" placeholder="username"
+      <input
+        placeholder="username"
+        id="wd-username"
+        value={credentials.username}
         onChange={(e) =>
           setCredentials({ ...credentials, username: e.target.value })
-        } />
-      <input value={credentials.password} type="password" id="wd-password" placeholder="password"
+        }
+      />
+      <input
+        placeholder="password"
+        type="password"
+        id="wd-password"
+        value={credentials.password}
         onChange={(e) =>
           setCredentials({ ...credentials, password: e.target.value })
-        } />
+        }
+      />
       <button type="button" onClick={signin} id="wd-signin-btn">
         Sign in
       </button>

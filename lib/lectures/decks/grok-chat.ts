@@ -43,10 +43,10 @@ const client = new OpenAI({
     title: "Completion API",
     kind: "demo",
     bullets: [
-      "Model **`grok-4`**. Read `choices[0].message`",
+      "Model **`grok-4.7`**. Read `choices[0].message`",
     ],
     code: `const completion = await client.chat.completions.create({
-  model: "grok-4",
+  model: "grok-4.7",
   messages: [
     {
       role: "system",
@@ -134,7 +134,7 @@ const client = new OpenAI({
     ],
     code: `export const suggestCourseDescription = async (courseName) => {
   const completion = await client.chat.completions.create({
-    model: "grok-4",
+    model: "grok-4.7",
     messages: [
       { role: "system", content: "You are a faculty developing a course." },
       {
@@ -244,7 +244,7 @@ export const suggestCourseDescription = async (courseName: string) => {
     ],
     code: `export const suggestCourseTitle = async (courseTopic) => {
   const completion = await client.chat.completions.create({
-    model: "grok-4",
+    model: "grok-4.7",
     messages: [
       { role: "system", content: "You are a faculty developing a course." },
       {

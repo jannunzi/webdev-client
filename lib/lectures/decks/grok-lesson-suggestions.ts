@@ -87,7 +87,7 @@ const LessonsSchema = z.object({
 The module "\${module.name}" covers: \${module.description}
 Suggest the lessons of this module, in the order students should take them.\`;
   const completion = await client.chat.completions.parse({
-    model: "grok-4",
+    model: "grok-4.7",
     messages: [
       { role: "system", content: "You are a faculty developing a course." },
       { role: "user", content: prompt },
@@ -275,7 +275,7 @@ Suggest one new lesson that builds on the previous lesson and leads into the nex
       "In `suggestLessonAfter`, send the prompt and parse one lesson with `NewLessonSchema`.",
     ],
     code: `  const completion = await client.chat.completions.parse({
-    model: "grok-4",
+    model: "grok-4.7",
     messages: [
       { role: "system", content: "You are a faculty developing a course." },
       { role: "user", content: prompt },

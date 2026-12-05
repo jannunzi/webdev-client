@@ -340,8 +340,17 @@ export default function Signup() {
   const signup = () => {
     if (!username || !password) return;
     const newUser = createUser({
-      _id: crypto.randomUUID(), username, password, firstName: "", lastName: "",
-      email: "", role: "STUDENT", loginId: "", section: "", lastActivity: "", totalActivity: "",
+      _id: crypto.randomUUID(),
+      username,
+      password,
+      firstName: "",
+      lastName: "",
+      email: "",
+      role: "STUDENT",
+      loginId: "",
+      section: "",
+      lastActivity: "",
+      totalActivity: "",
     });
     setCurrentUser(newUser);
     router.push("/account/profile");
@@ -357,10 +366,19 @@ export default function Signup() {
     code: `  return (
     <div id="wd-signup-screen">
       <h3>Sign up</h3>
-      <input value={username} id="wd-username" placeholder="username"
-        onChange={(e) => setUsername(e.target.value)} />
-      <input value={password} id="wd-password" type="password" placeholder="password"
-        onChange={(e) => setPassword(e.target.value)} />
+      <input
+        id="wd-username"
+        placeholder="username"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      <input
+        id="wd-password"
+        placeholder="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
       <button type="button" onClick={signup} id="wd-signup-btn">
         Sign up
       </button>
@@ -424,14 +442,23 @@ export default function Signin() {
     code: `  return (
     <div id="wd-signin-screen">
       <h3>Sign in</h3>
-      <input value={credentials.username} id="wd-username" placeholder="username"
+      <input
+        placeholder="username"
+        id="wd-username"
+        value={credentials.username}
         onChange={(e) =>
           setCredentials({ ...credentials, username: e.target.value })
-        } />
-      <input value={credentials.password} type="password" id="wd-password" placeholder="password"
+        }
+      />
+      <input
+        placeholder="password"
+        type="password"
+        id="wd-password"
+        value={credentials.password}
         onChange={(e) =>
           setCredentials({ ...credentials, password: e.target.value })
-        } />
+        }
+      />
       <button type="button" onClick={signin} id="wd-signin-btn">
         Sign in
       </button>

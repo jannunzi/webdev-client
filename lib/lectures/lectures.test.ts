@@ -3574,7 +3574,7 @@ describe("lecture decks", () => {
     assert.match(grok, /XAI_API_KEY/);
     assert.match(grok, /YOUR_XAI_API_KEY/);
     assert.match(grok, /generateText/);
-    assert.match(grok, /xai\("grok-4"\)/);
+    assert.match(grok, /xai\("grok-4\.7"\)/);
     assert.match(grok, /grok-4-latest/);
     assert.match(grok, /youtu\.be\/rwE57Cdk1fA/);
 
@@ -3584,7 +3584,7 @@ describe("lecture decks", () => {
     assert.match(chat, /PiStarFourFill/);
 
     const images = slideText("grok-images");
-    assert.match(images, /grok-2-image/);
+    assert.match(images, /grok-imagine-image/);
     assert.match(images, /image_url/);
     assert.match(images, /upsertCourse/);
     assert.match(images, /\/api\/xai\/course\/:cid\/modules/);
@@ -4278,9 +4278,15 @@ describe("Chapter 3 decks: code, then the live demo", () => {
         if (["kambaz-dashboard-crud#edit", "kambaz-account-context#signin"].includes(`${slug}#${slide.id}`)) return;
         // Foreshadowing demos of the real form and card, before their code (Jose asked for them).
         if (
-          ["kambaz-courses-store#why-not-local", "kambaz-dashboard-crud#purpose", "kambaz-dashboard-crud#delete"].includes(
-            `${slug}#${slide.id}`,
-          )
+          [
+            "kambaz-courses-store#why-not-local",
+            "kambaz-dashboard-crud#purpose",
+            "kambaz-dashboard-crud#delete",
+            "kambaz-modules-store#editor-intro",
+            "kambaz-modules-store#controls-intro",
+            "kambaz-modules-store#buttons-intro",
+            "kambaz-course-enrollments#enroll-card-intro",
+          ].includes(`${slug}#${slide.id}`)
         )
           return;
         demos += 1;
@@ -4394,7 +4400,6 @@ describe("Chapter 3 decks: code, then the live demo", () => {
       "kambaz-people-table#people-table-part-3",
       "kambaz-people-table#people-table-part-4",
       "kambaz-people-table#people-table-part-5",
-      "mongo-apis#people-table-part-2",
     ]);
     assert.match(findSlide("javascript-arrays", "simple-part-2").code!, /^ {2}return \($/m);
     assert.match(findSlide("spread-and-destructuring", "destructing-imports-part-2").code!, /^ {8}<tbody>/);

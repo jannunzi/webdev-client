@@ -99,7 +99,7 @@ Suggest one new module that builds on the previous module and leads into the nex
       "In `suggestModuleAfter`, send the prompt and parse the answer with `NewModuleSchema`.",
     ],
     code: `  const completion = await client.chat.completions.parse({
-    model: "grok-4",
+    model: "grok-4.7",
     messages: [
       { role: "system", content: "You are a faculty developing a course." },
       { role: "user", content: prompt },
