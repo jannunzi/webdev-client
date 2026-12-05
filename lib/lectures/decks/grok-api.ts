@@ -1,4 +1,19 @@
+import { COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
+
+function sectionSlide(id: string, headline: string): LectureSlide {
+  return {
+    id,
+    title: "WEB DEV",
+    kind: "title",
+    cover: {
+      color: COVER_MONGO,
+      icon: "code",
+      headline,
+      balanceHeadline: true,
+    },
+  };
+}
 
 export const GROK_API_SLIDES: LectureSlide[] = [
   {
@@ -10,15 +25,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
       "`xAI` · tokens · **grok-4-latest**",
     ],
   },
-  {
-    id: "grok",
-    title: "GROK",
-    kind: "title",
-    bullets: [
-      "A family of LLMs by **xAI**",
-      "Optional walkthrough: [youtu.be/rwE57Cdk1fA](https://youtu.be/rwE57Cdk1fA)",
-    ],
-  },
+  sectionSlide("grok", "Grok"),
   {
     id: "intro",
     title: "Introduction",
@@ -28,6 +35,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
       "Inspired by the **Hitchhiker's Guide** — maximally truth-seeking",
       "`xAI` offers an API at **`https://api.x.ai/v1`**",
       "The same models power `Grok.com`, the apps, and Grok on **X**",
+      "Optional walkthrough: [youtu.be/rwE57Cdk1fA](https://youtu.be/rwE57Cdk1fA)",
     ],
   },
   {
@@ -39,14 +47,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
       "Check current prices on the `xAI` console before class demos",
     ],
   },
-  {
-    id: "tokens-title",
-    title: "TOKENS",
-    kind: "title",
-    bullets: [
-      "The **base unit** of prompt size and price",
-    ],
-  },
+  sectionSlide("tokens-title", "Tokens"),
   {
     id: "tokens",
     title: "Tokens",
@@ -78,14 +79,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
       "Token count is approximately **linear** to sequence length",
     ],
   },
-  {
-    id: "key-title",
-    title: "API KEY",
-    kind: "title",
-    bullets: [
-      "Name it, copy it once, add **paid credits**",
-    ],
-  },
+  sectionSlide("key-title", "API Key"),
   {
     id: "key",
     title: "Create API Key",
@@ -146,15 +140,7 @@ export const GROK_API_SLIDES: LectureSlide[] = [
 }`,
     codeLanguage: "json",
   },
-  {
-    id: "api",
-    title: "API",
-    kind: "title",
-    bullets: [
-      "`ai` + `@ai-sdk/xai` for **`generateText`**",
-      "`openai` + `zod` for chat later",
-    ],
-  },
+  sectionSlide("api", "API"),
   {
     id: "install",
     title: "Install `xAI` Libraries",

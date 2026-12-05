@@ -1403,8 +1403,8 @@ describe("lecture decks", () => {
     assert.equal(counts["chatgpt-text"], 23);
     assert.equal(counts["chatgpt-ui"], 21);
     assert.equal(counts["grok-api"], 18);
-    assert.equal(counts["grok-chat"], 17);
-    assert.equal(counts["grok-images"], 17);
+    assert.equal(counts["grok-chat"], 20);
+    assert.equal(counts["grok-images"], 24);
     assert.equal(counts["grok-module-suggestions"], 26);
     assert.equal(counts["grok-lesson-suggestions"], 37);
     for (const deck of decks) {
@@ -1991,8 +1991,8 @@ describe("lecture decks", () => {
         "image-route": "openai-images",
         vision: "openai-vision",
       },
-      "grok-chat": { sparkle: "grok-sparkle" },
-      "grok-images": { "modules-ui": "grok-modules" },
+      "grok-chat": { sparkle: "grok-sparkle", "title-sparkle": "grok-sparkle-title" },
+      "grok-images": { "modules-ui": "grok-modules", "image-card": "grok-course-image" },
     } as const;
     const used = new Set<string>();
     for (const [slug, slides] of Object.entries(expected)) {

@@ -1316,7 +1316,7 @@ const LECTURE_SUMMARIES: Record<
     slides: GROK_IMAGES_SLIDES,
   },
   "grok-module-suggestions": {
-    title: "Suggesting Modules with Grok",
+    title: "Suggesting Modules",
     summary:
       "Sparkle next to a module's pencil asks Grok for the module after it (or at the end), then Save writes the modules array.",
     chapter: 7,
@@ -1325,9 +1325,9 @@ const LECTURE_SUMMARIES: Record<
     slides: GROK_MODULE_SUGGESTIONS_SLIDES,
   },
   "grok-lesson-suggestions": {
-    title: "Suggesting Lessons with Grok",
+    title: "Suggesting Lessons",
     summary:
-      "Generate all of a module's lessons, add a lesson after any lesson, then Save Lessons writes them into the course.",
+      "Generate all of a module's lessons, insert a lesson after any lesson, then Save Lessons writes them into the course.",
     chapter: 7,
     topicId: "grok-api",
     canvasLecture: 25,

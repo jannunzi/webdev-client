@@ -1,4 +1,4 @@
-import { COVER_NEUTRAL } from "../cover-colors";
+import { COVER_MONGO, COVER_NEUTRAL } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -7,12 +7,11 @@ function sectionSlide(id: string, headline: string): LectureSlide {
     title: "WEB DEV",
     kind: "title",
     cover: {
-      color: COVER_NEUTRAL,
+      color: COVER_MONGO,
       icon: "code",
       headline,
       balanceHeadline: true,
     },
-    bullets: ["Chapter 7 · Suggesting Lessons with Grok", headline],
   };
 }
 
@@ -24,12 +23,8 @@ export const GROK_LESSON_SUGGESTIONS_SLIDES: LectureSlide[] = [
     cover: {
       color: COVER_NEUTRAL,
       icon: "code",
-      headline: "Suggesting Lessons with Grok",
+      headline: "Suggesting Lessons",
     },
-    bullets: [
-      "Chapter 7 · Suggesting Lessons with Grok",
-      "Grok drafts the lessons inside a module",
-    ],
   },
   {
     id: "purpose",
@@ -237,7 +232,7 @@ export const suggestLessonsForModule = async (
     ],
     embed: "grok-generate-lessons",
   },
-  sectionSlide("section-add-lesson", "Adding a Lesson After"),
+  sectionSlide("section-add-lesson", "Inserting Lessons"),
   {
     id: "lesson-context",
     title: "Giving Grok the surrounding lessons",
@@ -516,7 +511,7 @@ import LessonControlButtons from "./LessonControlButtons";
   },
   {
     id: "lesson-demo",
-    title: "Adding a Lesson After",
+    title: "Inserting Lessons",
     kind: "demo",
     bullets: [
       "Click the sparkle at the end of a lesson to insert a suggested lesson after it. The last sparkle adds a lesson at the end.",
