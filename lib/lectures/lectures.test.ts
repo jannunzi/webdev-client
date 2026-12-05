@@ -3589,6 +3589,51 @@ describe("lecture decks", () => {
     assert.match(images, /upsertCourse/);
     assert.match(images, /\/api\/xai\/course\/:cid\/modules/);
 
+    assert.match(slideText("grok-api"), /npx tsx xai\/meaning\.ts/);
+    assert.doesNotMatch(slideText("grok-api"), /node xai\/meaning\.js/);
+
+    const grokServerDecks = [
+      "grok-api",
+      "grok-chat",
+      "grok-images",
+      "grok-module-suggestions",
+      "grok-lesson-suggestions",
+    ];
+    for (const slug of grokServerDecks) {
+      assert.doesNotMatch(
+        slideText(slug),
+        /node\s+[\w./-]+\.js/,
+        `${slug} still has a node *.js run command`,
+      );
+      for (const slide of getLectureDeck(slug)!.slides) {
+        const chunks = [
+          ...(slide.code
+            ? [{ file: slide.codeFile, language: slide.codeLanguage, code: slide.code }]
+            : []),
+          ...(slide.codeBlocks ?? []).map((block) => ({
+            file: block.file,
+            language: block.language,
+            code: block.code,
+          })),
+        ];
+        for (const chunk of chunks) {
+          if (chunk.file?.startsWith("webdev-server/") && chunk.file.endsWith(".js")) {
+            assert.fail(`${slug}#${slide.id} server file should be TypeScript: ${chunk.file}`);
+          }
+          if (chunk.file?.startsWith("webdev-server/") && chunk.file.endsWith(".ts")) {
+            assert.equal(chunk.language, "ts", `${slug}#${slide.id} ${chunk.file} language`);
+          }
+          if (chunk.code) {
+            assert.doesNotMatch(
+              chunk.code,
+              /from\s+["']\.\/[^"']+\.js["']/,
+              `${slug}#${slide.id} should use extensionless server imports`,
+            );
+          }
+        }
+      }
+    }
+
     for (const slug of PROJECT_SLUGS) {
       const copy = slideText(slug);
       assert.doesNotMatch(copy, /OMDb|omdb/i);

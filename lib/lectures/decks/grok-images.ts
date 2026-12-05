@@ -39,8 +39,8 @@ const response = await openai.images.generate({
   prompt: "A cat in a tree",
 });
 console.log(response.data[0].url);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/image-generate.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/image-generate.ts",
   },
   {
     id: "course-image",
@@ -66,8 +66,8 @@ console.log(response.data[0].url);`,
   },
   { collection: "courses" },
 );`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/Kambaz/Courses/schema.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Courses/schema.ts",
   },
   {
     id: "suggest-image",
@@ -83,8 +83,8 @@ console.log(response.data[0].url);`,
   });
   return response.data[0].url;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "vision-title",
@@ -118,8 +118,8 @@ console.log(response.data[0].url);`,
   }],
 });
 console.log(completion.choices[0].message.content);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/image-understand-openai.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/image-understand-openai.ts",
   },
   {
     id: "vision-xai",
@@ -137,8 +137,8 @@ console.log(completion.choices[0].message.content);`,
   }],
 });
 console.log(result.text);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/image-understand-xai.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/image-understand-xai.ts",
   },
   {
     id: "structured-title",
@@ -174,8 +174,8 @@ const completion = await client.chat.completions.parse({
   response_format: zodResponseFormat(InvoiceSchema, "invoice"),
 });
 const invoice = completion.choices[0].message.parsed;`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/structured-output-invoice.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/structured-output-invoice.ts",
   },
   {
     id: "course-struct",
@@ -208,8 +208,8 @@ const CourseSchema = z.object({
   description: z.string(),
   modules: z.array(ModuleSchema),
 });`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "upsert",
@@ -227,8 +227,8 @@ const CourseSchema = z.object({
     setDefaultsOnInsert: true,
   });
 }`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/Kambaz/Courses/dao.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/Kambaz/Courses/dao.ts",
   },
   {
     id: "modules-route",
@@ -249,8 +249,8 @@ const CourseSchema = z.object({
   });
   res.json(updated);
 });`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/routes.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
   },
   {
     id: "modules-ui",

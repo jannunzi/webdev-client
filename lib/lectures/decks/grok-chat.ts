@@ -35,7 +35,7 @@ const client = new OpenAI({
   baseURL: "https://api.x.ai/v1",
   timeout: 360000,
 });`,
-    codeLanguage: "javascript",
+    codeLanguage: "ts",
     codeFile: "webdev-server/xai/chat.ts",
   },
   {
@@ -59,7 +59,7 @@ const client = new OpenAI({
   ],
 });
 console.log(completion.choices[0].message);`,
-    codeLanguage: "javascript",
+    codeLanguage: "ts",
     codeFile: "webdev-server/xai/chat.ts",
   },
   {
@@ -122,8 +122,8 @@ const client = new OpenAI({
   apiKey: process.env.XAI_API_KEY,
   baseURL: process.env.XAI_BASE_URL,
 });`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "suggest-desc",
@@ -145,15 +145,15 @@ const client = new OpenAI({
   });
   return completion.choices[0].message;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "route",
     title: "Suggest Course Content Route",
     kind: "demo",
     bullets: ["**`name`** → description"],
-    code: `import { suggestCourseDescription } from "./client.js";
+    code: `import { suggestCourseDescription } from "./client";
 
 export default function XaiRoutes(app) {
   const suggestCourseContent = async (req, res) => {
@@ -163,8 +163,8 @@ export default function XaiRoutes(app) {
   };
   app.post("/api/xai/course", suggestCourseContent);
 }`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/routes.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
   },
   {
     id: "next-client",
@@ -255,8 +255,8 @@ export const suggestCourseDescription = async (courseName: string) => {
   });
   return completion.choices[0].message;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
     codeAddedLines: [1, 8],
   },
 ];
