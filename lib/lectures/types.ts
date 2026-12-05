@@ -124,6 +124,8 @@ export const PROJECT_SLUGS = [
   "grok-api",
   "grok-chat",
   "grok-images",
+  "grok-module-suggestions",
+  "grok-lesson-suggestions",
 ] as const;
 
 /** Chapter 3 decks — JavaScript, data-driven UI, and Kambaz from JSON (Lab 3 / A3). */
@@ -687,6 +689,11 @@ export const LECTURE_EMBED_IDS = [
   "openai-vision",
   "grok-sparkle",
   "grok-modules",
+  "grok-module-after",
+  "grok-save-modules",
+  "grok-generate-lessons",
+  "grok-lesson-after",
+  "grok-save-lessons",
 ] as const;
 
 export type LectureEmbedId = (typeof LECTURE_EMBED_IDS)[number];

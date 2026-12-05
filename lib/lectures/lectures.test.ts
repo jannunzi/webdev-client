@@ -213,7 +213,7 @@ describe("lecture catalog", () => {
     assert.equal(CHAPTER_4_SLUGS.length, 18);
     assert.equal(CHAPTER_5_SLUGS.length, 13);
     assert.equal(CHAPTER_6_SLUGS.length, 11);
-    assert.equal(PROJECT_SLUGS.length, 9);
+    assert.equal(PROJECT_SLUGS.length, 11);
     assert.ok(!PROJECT_SLUGS.some((slug) => slug.startsWith("napster")));
   });
 
@@ -729,7 +729,7 @@ describe("lecture catalog", () => {
     );
     assert.deepEqual(
       groups[6]?.topics[2]?.decks.map((deck) => deck.slug),
-      ["grok-api", "grok-chat", "grok-images"],
+      ["grok-api", "grok-chat", "grok-images", "grok-module-suggestions", "grok-lesson-suggestions"],
     );
     for (const topic of groups[6]?.topics ?? []) {
       assert.equal(topic.bookHref, "/2026/fall/webdev/project");
@@ -1277,9 +1277,12 @@ describe("lecture catalog", () => {
     const afterSessions = adjacentLectureSlugs("atlas-sessions");
     assert.equal(afterSessions.next?.slug, "youtube-api");
     assert.equal(afterSessions.prev?.slug, "atlas-node");
-    const lastProject = adjacentLectureSlugs("grok-images");
+    const images = adjacentLectureSlugs("grok-images");
+    assert.equal(images.next?.slug, "grok-module-suggestions");
+    assert.equal(images.prev?.slug, "grok-chat");
+    const lastProject = adjacentLectureSlugs("grok-lesson-suggestions");
     assert.equal(lastProject.next, undefined);
-    assert.equal(lastProject.prev?.slug, "grok-chat");
+    assert.equal(lastProject.prev?.slug, "grok-module-suggestions");
   });
 });
 
@@ -1402,6 +1405,8 @@ describe("lecture decks", () => {
     assert.equal(counts["grok-api"], 18);
     assert.equal(counts["grok-chat"], 17);
     assert.equal(counts["grok-images"], 17);
+    assert.equal(counts["grok-module-suggestions"], 26);
+    assert.equal(counts["grok-lesson-suggestions"], 37);
     for (const deck of decks) {
       const ids = deck.slides.map((slide) => slide.id);
       assert.equal(new Set(ids).size, ids.length, `${deck.slug} duplicate slide id`);
@@ -4454,7 +4459,7 @@ describe("explanation text never buries the code", () => {
         assert.ok(code.title.length <= LECTURE_TITLE_MAX_CHARS, `${deck.slug}#${base} title`);
       });
     }
-    assert.equal(intros, 250);
+    assert.equal(intros, 251);
   });
 
   it("splits path-params-and-todos TOC into explanation, then code", () => {
