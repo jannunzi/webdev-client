@@ -403,7 +403,9 @@ export const suggestCourseStructure = async (cid: string) => {
     bullets: [
       "Modules page calls `GET`, then **`setModules`** on the store",
     ],
-    code: `const [loading, setLoading] = useState(false);
+    code: `import * as xAIClient from "../../../xAI/client";
+
+const [loading, setLoading] = useState(false);
 const { cid } = useParams();
 
 const onSuggestCourseStructure = async () => {
@@ -422,6 +424,7 @@ const onSuggestCourseStructure = async () => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
+    codeAddedLines: [1],
     embed: "grok-modules",
   },
 ];
