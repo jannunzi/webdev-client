@@ -256,6 +256,5 @@ const [loadingDescription, setLoadingDescription] = useState(false);
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/client.ts",
-    codeAddedLines: [1, 8],
   },
 ];
