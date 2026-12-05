@@ -688,6 +688,8 @@ export const LECTURE_EMBED_IDS = [
   "openai-images",
   "openai-vision",
   "grok-sparkle",
+  "grok-sparkle-title",
+  "grok-course-image",
   "grok-modules",
   "grok-module-after",
   "grok-save-modules",

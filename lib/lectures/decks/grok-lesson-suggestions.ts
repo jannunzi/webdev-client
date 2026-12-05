@@ -1,4 +1,4 @@
-import { COVER_NEUTRAL } from "../cover-colors";
+import { COVER_MONGO, COVER_NEUTRAL } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -7,12 +7,11 @@ function sectionSlide(id: string, headline: string): LectureSlide {
     title: "WEB DEV",
     kind: "title",
     cover: {
-      color: COVER_NEUTRAL,
+      color: COVER_MONGO,
       icon: "code",
       headline,
       balanceHeadline: true,
     },
-    bullets: ["Chapter 7 · Suggesting Lessons with Grok", headline],
   };
 }
 

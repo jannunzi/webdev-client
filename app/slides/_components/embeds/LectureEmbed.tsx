@@ -241,8 +241,10 @@ import {
   GrokSaveModulesEmbed,
 } from "./GrokCourseBuilderEmbeds";
 import {
+  GrokCourseImageEmbed,
   GrokModulesEmbed,
   GrokSparkleEmbed,
+  GrokSparkleTitleEmbed,
   OpenAIChatEmbed,
   OpenAIImagesEmbed,
   OpenAIVisionEmbed,
@@ -692,6 +694,10 @@ export default function LectureEmbed({ id }: { id: LectureEmbedId }) {
       return <OpenAIVisionEmbed />;
     case "grok-sparkle":
       return <GrokSparkleEmbed />;
+    case "grok-sparkle-title":
+      return <GrokSparkleTitleEmbed />;
+    case "grok-course-image":
+      return <GrokCourseImageEmbed />;
     case "grok-modules":
       return <GrokModulesEmbed />;
     case "grok-module-after":

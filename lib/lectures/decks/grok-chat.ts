@@ -1,4 +1,19 @@
+import { COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
+
+function sectionSlide(id: string, headline: string): LectureSlide {
+  return {
+    id,
+    title: "WEB DEV",
+    kind: "title",
+    cover: {
+      color: COVER_MONGO,
+      icon: "code",
+      headline,
+      balanceHeadline: true,
+    },
+  };
+}
 
 export const GROK_CHAT_SLIDES: LectureSlide[] = [
   {
@@ -102,14 +117,7 @@ console.log(completion.choices[0].message);`,
       "Two `system` messages, or `user` **before** `system`, both work",
     ],
   },
-  {
-    id: "course-ai",
-    title: "COURSE AI DESCRIPTION",
-    kind: "title",
-    bullets: [
-      "Sparkle button suggests a description from the **title**",
-    ],
-  },
+  sectionSlide("course-ai", "Course AI Description"),
   {
     id: "server-client",
     title: "Create the Client Instance",
@@ -187,16 +195,12 @@ export const suggestCourseDescription = async (courseName: string) => {
     id: "spinner",
     title: "Animate Spinner",
     kind: "demo",
-    bullets: ["Use Tailwind **`animate-spin`** for the waiting indicator"],
-    code: `.wd-spinner {
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}`,
-    codeLanguage: "css",
-    codeFile: "app/(kambaz)/styles.css",
+    bullets: [
+      "Tailwind's `animate-spin` class rotates the icon while Grok is working.",
+    ],
+    code: `<ImSpinner3 className="animate-spin" />`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/dashboard/page.tsx",
   },
   {
     id: "sparkle",
@@ -208,7 +212,7 @@ const [loadingDescription, setLoadingDescription] = useState(false);
 
 <button className="rounded bg-sky-500 px-2 py-2 text-white">
   {loadingDescription ? (
-    <ImSpinner3 className="wd-spinner animate-spin" />
+    <ImSpinner3 className="animate-spin" />
   ) : (
     <PiStarFourFill
       onClick={async (event) => {
@@ -226,20 +230,13 @@ const [loadingDescription, setLoadingDescription] = useState(false);
     codeAddedLines: [1, 3, [5, 18]],
     embed: "grok-sparkle",
   },
-  {
-    id: "title-ai",
-    title: "COURSE AI NAME",
-    kind: "title",
-    bullets: [
-      "Sparkle a **title** from the description",
-    ],
-  },
+  sectionSlide("title-ai", "Course AI Name"),
   {
     id: "title-suggest",
     title: "Request Only the Title",
     kind: "demo",
     bullets: [
-      "Same route: send **`{ description }`** when `name` is empty",
+      "`suggestCourseTitle` asks Grok for a course title about `courseTopic` and returns only that title.",
     ],
     code: `export const suggestCourseTitle = async (courseTopic) => {
   const completion = await client.chat.completions.create({
@@ -256,5 +253,77 @@ const [loadingDescription, setLoadingDescription] = useState(false);
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/client.ts",
+  },
+  {
+    id: "title-route",
+    title: "Suggest a Title from a Description",
+    kind: "demo",
+    bullets: [
+      "If `name` is missing, the same `POST /api/xai/course` route reads `description` from the body and calls `suggestCourseTitle`.",
+    ],
+    code: `import {
+  suggestCourseDescription, suggestCourseTitle,
+} from "./client";
+...
+  const suggestCourseContent = async (req, res) => {
+    const { name, description } = req.body;
+    if (name) {
+      res.json(await suggestCourseDescription(name));
+      return;
+    }
+    res.json(await suggestCourseTitle(description));
+  };
+  app.post("/api/xai/course", suggestCourseContent);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
+    codeAddedLines: [[1, 3], [5, 13]],
+  },
+  {
+    id: "title-client",
+    title: "Post Course Description From UI",
+    kind: "demo",
+    bullets: [
+      "`suggestCourseTitle` posts `{ description }` to `/api/xai/course` and returns Grok's title.",
+    ],
+    code: `import axios from "axios";
+...
+export const suggestCourseTitle = async (description: string) => {
+  const response = await axios.post(\`\${XAI_API}/course\`, { description });
+  return response.data;
+};`,
+    codeLanguage: "ts",
+    codeFile: "app/(kambaz)/xAI/client.ts",
+    codeAddedLines: [[3, 6]],
+  },
+  {
+    id: "title-sparkle",
+    title: "Add AI Sparkle Button to Course Name",
+    kind: "demo",
+    code: `import * as xAIClient from "../xAI/client";
+
+const [loadingDescription, setLoadingDescription] = useState(false);
+const [loadingTitle, setLoadingTitle] = useState(false);
+...
+  return (
+    ...
+    <button className="rounded bg-sky-500 px-2 py-2 text-white">
+      {loadingTitle ? (
+        <ImSpinner3 className="animate-spin" />
+      ) : (
+        <PiStarFourFill
+          onClick={async (event) => {
+            event.preventDefault();
+            setLoadingTitle(true);
+            const message = await xAIClient.suggestCourseTitle(course.description);
+            setCourse({ ...course, name: message.content || "" });
+            setLoadingTitle(false);
+          }}
+        />
+      )}
+    </button>`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/dashboard/page.tsx",
+    codeAddedLines: [4, [8, 22]],
+    embed: "grok-sparkle-title",
   },
 ];

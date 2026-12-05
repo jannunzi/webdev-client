@@ -261,11 +261,67 @@ export function OpenAIVisionEmbed() {
 export function GrokSparkleEmbed() {
   const [name, setName] = useState("Web Development");
   const [description, setDescription] = useState("");
-  const [loadingTitle, setLoadingTitle] = useState(false);
   const [loadingDescription, setLoadingDescription] = useState(false);
 
   return (
     <LectureDemoFrame label="Dashboard/page.tsx" url="/dashboard">
+      <div className="font-sans text-sm">
+        <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+          New Course
+        </label>
+        <input
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          className="mb-3 w-full rounded border px-3 py-2"
+          aria-label="Course title"
+        />
+        <div className="flex gap-2">
+          <textarea
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            rows={3}
+            className="flex-1 rounded border px-3 py-2"
+            aria-label="Course description"
+          />
+          <button
+            type="button"
+            className="self-start rounded bg-sky-500 px-3 py-3 text-white"
+            aria-label="Suggest description"
+            onClick={() => {
+              setLoadingDescription(true);
+              window.setTimeout(() => {
+                setDescription(
+                  `A mock Grok suggestion for "${name}": build Next.js screens, then call Express so the xAI key never ships to the browser.`,
+                );
+                setLoadingDescription(false);
+              }, 400);
+            }}
+          >
+            {loadingDescription ? (
+              <ImSpinner3 className="animate-spin text-lg" />
+            ) : (
+              <PiStarFourFill className="text-lg" />
+            )}
+          </button>
+        </div>
+      </div>
+    </LectureDemoFrame>
+  );
+}
+
+export function GrokSparkleTitleEmbed() {
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState(
+    "Build Next.js screens, then call Express so the xAI key never ships to the browser.",
+  );
+  const [loadingTitle, setLoadingTitle] = useState(false);
+  const [loadingDescription, setLoadingDescription] = useState(false);
+
+  return (
+    <LectureDemoFrame
+      label="Dashboard/page.tsx · mocked Grok answers"
+      url="/dashboard"
+    >
       <div className="font-sans text-sm">
         <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
           New Course
@@ -276,6 +332,7 @@ export function GrokSparkleEmbed() {
             onChange={(event) => setName(event.target.value)}
             className="flex-1 rounded border px-3 py-2"
             aria-label="Course title"
+            placeholder="Course name"
           />
           <button
             type="button"
@@ -312,7 +369,7 @@ export function GrokSparkleEmbed() {
               setLoadingDescription(true);
               window.setTimeout(() => {
                 setDescription(
-                  `A mock Grok suggestion for "${name}": build Next.js screens, then call Express so the xAI key never ships to the browser.`,
+                  `A mock Grok suggestion for "${name || "this course"}": build Next.js screens, then call Express so the xAI key never ships to the browser.`,
                 );
                 setLoadingDescription(false);
               }, 400);
@@ -324,6 +381,76 @@ export function GrokSparkleEmbed() {
               <PiStarFourFill className="text-lg" />
             )}
           </button>
+        </div>
+      </div>
+    </LectureDemoFrame>
+  );
+}
+
+export function GrokCourseImageEmbed() {
+  const [name, setName] = useState("Web Development");
+  const [description, setDescription] = useState(
+    "Build Next.js screens, then call Express so the xAI key never ships to the browser.",
+  );
+  const [image, setImage] = useState("/images/reactjs.jpg");
+  const [loadingImage, setLoadingImage] = useState(false);
+
+  return (
+    <LectureDemoFrame
+      label="Dashboard/page.tsx · mocked Grok image"
+      url="/dashboard"
+    >
+      <div className="font-sans text-sm">
+        <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+          Edit Course
+        </label>
+        <input
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          className="mb-2 w-full rounded border px-3 py-2"
+          aria-label="Course title"
+        />
+        <textarea
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          rows={2}
+          className="mb-2 w-full rounded border px-3 py-2"
+          aria-label="Course description"
+        />
+        <div className="mb-3 flex items-start gap-2">
+          <img
+            src={image}
+            alt=""
+            className="h-16 w-28 rounded object-cover"
+          />
+          <button
+            type="button"
+            className="rounded bg-sky-500 px-3 py-2 text-white"
+            aria-label="Suggest course image"
+            onClick={() => {
+              setLoadingImage(true);
+              window.setTimeout(() => {
+                setImage("/images/nextjs.jpg");
+                setLoadingImage(false);
+              }, 400);
+            }}
+          >
+            {loadingImage ? (
+              <ImSpinner3 className="animate-spin text-lg" />
+            ) : (
+              <PiStarFourFill className="text-lg" />
+            )}
+          </button>
+        </div>
+        <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
+          <img
+            src={image}
+            alt={name}
+            className="h-40 w-full object-cover"
+          />
+          <div className="p-4">
+            <h5 className="m-0 truncate text-lg font-semibold">{name}</h5>
+          </div>
         </div>
       </div>
     </LectureDemoFrame>
