@@ -59,7 +59,7 @@ export const GROK_LESSON_SUGGESTIONS_SLIDES: LectureSlide[] = [
     title: "Describing lessons with Zod",
     kind: "demo",
     bullets: [
-      "In `xai/client.js`, add `NewLessonSchema` for one lesson and `LessonsSchema` for the object that holds the array.",
+      "In `xai/client.ts`, add `NewLessonSchema` for one lesson and `LessonsSchema` for the object that holds the array.",
     ],
     code: `import { zodResponseFormat } from "openai/helpers/zod";
 import { z } from "zod";
@@ -71,8 +71,8 @@ const NewLessonSchema = z.object({
 const LessonsSchema = z.object({
   lessons: z.array(NewLessonSchema),
 });`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
     codeAddedLines: [[4, 10]],
   },
   {
@@ -80,7 +80,7 @@ const LessonsSchema = z.object({
     title: "Asking Grok for a module's lessons",
     kind: "demo",
     bullets: [
-      "In `xai/client.js`, add `suggestLessonsForModule`, which returns the `lessons` array from Grok's parsed answer.",
+      "In `xai/client.ts`, add `suggestLessonsForModule`, which returns the `lessons` array from Grok's parsed answer.",
     ],
     code: `export const suggestLessonsForModule = async (course, module) => {
   const prompt = \`The course "\${course.name}" covers: \${course.description}
@@ -96,20 +96,20 @@ Suggest the lessons of this module, in the order students should take them.\`;
   });
   return completion.choices[0].message.parsed.lessons;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "generate-route",
     title: "Route that suggests a module's lessons",
     kind: "demo",
     bullets: [
-      "In `xai/routes.js`, import `suggestLessonsForModule` and add the `POST` route. The body carries the `module`.",
+      "In `xai/routes.ts`, import `suggestLessonsForModule` and add the `POST` route. The body carries the `module`.",
     ],
     code: `import {
   suggestCourseDescription, suggestCourseStructure, suggestModuleAfter,
   suggestLessonsForModule,
-} from "./client.js";
+} from "./client";
 ...
   const postLessonsForModule = async (req, res) => {
     const { cid } = req.params;
@@ -119,8 +119,8 @@ Suggest the lessons of this module, in the order students should take them.\`;
     res.json(lessons);
   };
   app.post("/api/xai/course/:cid/lessons", postLessonsForModule);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/routes.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
     codeAddedLines: [3, [6, 13]],
   },
   {
@@ -253,7 +253,7 @@ export const suggestLessonsForModule = async (
     title: "Writing the next-lesson prompt",
     kind: "demo",
     bullets: [
-      "In `xai/client.js`, start `suggestLessonAfter`. `nextLesson` describes the next lesson, or says the new lesson is the last one.",
+      "In `xai/client.ts`, start `suggestLessonAfter`. `nextLesson` describes the next lesson, or says the new lesson is the last one.",
     ],
     code: `export const suggestLessonAfter = async (course, module, previous, next) => {
   const nextLesson = next
@@ -264,8 +264,8 @@ The module "\${module.name}" covers: \${module.description}
 The previous lesson is "\${previous.name}": \${previous.description}
 \${nextLesson}
 Suggest one new lesson that builds on the previous lesson and leads into the next one.\`;`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "lesson-parse",
@@ -284,8 +284,8 @@ Suggest one new lesson that builds on the previous lesson and leads into the nex
   });
   return completion.choices[0].message.parsed;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
     codeStartLine: 10,
   },
   {
@@ -293,12 +293,12 @@ Suggest one new lesson that builds on the previous lesson and leads into the nex
     title: "Route that suggests the next lesson",
     kind: "demo",
     bullets: [
-      "In `xai/routes.js`, import `suggestLessonAfter` and add the `POST` route. The body carries `module`, `previous` and `next`.",
+      "In `xai/routes.ts`, import `suggestLessonAfter` and add the `POST` route. The body carries `module`, `previous` and `next`.",
     ],
     code: `import {
   suggestCourseDescription, suggestCourseStructure, suggestModuleAfter,
   suggestLessonsForModule, suggestLessonAfter,
-} from "./client.js";
+} from "./client";
 ...
   const postLessonAfter = async (req, res) => {
     const { cid } = req.params;
@@ -308,8 +308,8 @@ Suggest one new lesson that builds on the previous lesson and leads into the nex
     res.json(lesson);
   };
   app.post("/api/xai/course/:cid/lesson", postLessonAfter);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/routes.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
     codeAddedLines: [3, [6, 13]],
   },
   {

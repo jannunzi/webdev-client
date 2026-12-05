@@ -59,7 +59,7 @@ export const GROK_MODULE_SUGGESTIONS_SLIDES: LectureSlide[] = [
     title: "Describing a new module with Zod",
     kind: "demo",
     bullets: [
-      "In `xai/client.js`, add `NewModuleSchema` below the course schemas as shown below.",
+      "In `xai/client.ts`, add `NewModuleSchema` below the course schemas as shown below.",
       "The schema has only the fields Grok should write. The browser creates the `_id` and the `lessons` array.",
     ],
     code: `import { zodResponseFormat } from "openai/helpers/zod";
@@ -69,8 +69,8 @@ const NewModuleSchema = z.object({
   name: z.string().describe("Title of the module"),
   description: z.string().describe("Description of the module"),
 });`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
     codeAddedLines: [[4, 7]],
   },
   {
@@ -78,7 +78,7 @@ const NewModuleSchema = z.object({
     title: "Writing the next-module prompt",
     kind: "demo",
     bullets: [
-      "In `xai/client.js`, start `suggestModuleAfter`. `nextModule` describes the next module, or says the new module is the last one when `next` is missing.",
+      "In `xai/client.ts`, start `suggestModuleAfter`. `nextModule` describes the next module, or says the new module is the last one when `next` is missing.",
     ],
     code: `export const suggestModuleAfter = async (course, previous, next) => {
   const nextModule = next
@@ -88,8 +88,8 @@ const NewModuleSchema = z.object({
 The previous module is "\${previous.name}": \${previous.description}
 \${nextModule}
 Suggest one new module that builds on the previous module and leads into the next one.\`;`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
   },
   {
     id: "add-parse",
@@ -108,8 +108,8 @@ Suggest one new module that builds on the previous module and leads into the nex
   });
   return completion.choices[0].message.parsed;
 };`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/client.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/client.ts",
     codeStartLine: 9,
   },
   {
@@ -117,11 +117,11 @@ Suggest one new module that builds on the previous module and leads into the nex
     title: "Route that suggests the next module",
     kind: "demo",
     bullets: [
-      "In `xai/routes.js`, import `suggestModuleAfter` and add the `POST` route. `courseDao.findCourseById` loads the course, and the body carries `previous` and `next`.",
+      "In `xai/routes.ts`, import `suggestModuleAfter` and add the `POST` route. `courseDao.findCourseById` loads the course, and the body carries `previous` and `next`.",
     ],
     code: `import {
   suggestCourseDescription, suggestCourseStructure, suggestModuleAfter,
-} from "./client.js";
+} from "./client";
 ...
   const postModuleAfter = async (req, res) => {
     const { cid } = req.params;
@@ -131,8 +131,8 @@ Suggest one new module that builds on the previous module and leads into the nex
     res.json(module);
   };
   app.post("/api/xai/course/:cid/module", postModuleAfter);`,
-    codeLanguage: "javascript",
-    codeFile: "webdev-server/xai/routes.js",
+    codeLanguage: "ts",
+    codeFile: "webdev-server/xai/routes.ts",
     codeAddedLines: [[1, 3], [5, 12]],
   },
   {

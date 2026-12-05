@@ -199,7 +199,7 @@ const result = await generateText({
 });
 
 console.log(result.text);`,
-    codeLanguage: "typescript",
+    codeLanguage: "ts",
     codeFile: "webdev-server/xai/meaning.ts",
   },
   {
@@ -207,7 +207,7 @@ console.log(result.text);`,
     title: "Response",
     kind: "content",
     bullets: [
-      "`node xai/meaning.js` — Grok answers **42**",
+      "`npx tsx xai/meaning.ts` — Grok answers **42**",
       "Hitchhiker's Guide, then a short philosophical aside",
     ],
   },
