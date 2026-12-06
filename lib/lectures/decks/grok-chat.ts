@@ -177,6 +177,31 @@ export default function XaiRoutes(app) {
     codeFile: "webdev-server/xai/routes.ts",
   },
   {
+    id: "register-xai",
+    title: "Registering the Grok Routes",
+    kind: "demo",
+    bullets: [
+      "`XaiRoutes` defines the handlers, but Express only serves them after `index.ts` registers them with `app`.",
+      "Import `XaiRoutes` from `./xai/routes` and call `XaiRoutes(app)` next to the other route files.",
+    ],
+    code: `import Hello from "./Hello";
+import Lab5 from "./Lab5/index";
+import UserRoutes from "./Kambaz/Users/routes";
+import CourseRoutes from "./Kambaz/Courses/routes";
+import ModuleRoutes from "./Kambaz/Modules/routes";
+import XaiRoutes from "./xai/routes";
+...
+UserRoutes(app);
+CourseRoutes(app);
+ModuleRoutes(app);
+Lab5(app);
+Hello(app);
+XaiRoutes(app);`,
+    codeLanguage: "ts",
+    codeFile: "webdev-server/index.ts",
+    codeAddedLines: [6, 13],
+  },
+  {
     id: "next-client",
     title: "Post Course Name From UI",
     kind: "demo",
