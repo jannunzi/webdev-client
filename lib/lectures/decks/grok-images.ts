@@ -222,7 +222,16 @@ const onSuggestCourseImage = async (event) => {
     id: "vision",
     title: "Image Understanding Endpoint (code)",
     kind: "demo",
-    code: `const completion = await openai.chat.completions.create({
+    code: `import "dotenv/config";
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.XAI_API_KEY,
+  baseURL: "https://api.x.ai/v1",
+});
+const image_url = "https://example.com/course.jpg";
+
+const completion = await openai.chat.completions.create({
   model: "grok-4.7",
   messages: [{
     role: "user",
@@ -235,13 +244,20 @@ const onSuggestCourseImage = async (event) => {
 console.log(completion.choices[0].message.content);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/image-understand-openai.ts",
+    codeAddedLines: [[1, 9]],
   },
   {
     id: "vision-xai",
     title: "Understanding Images with `xAI` API",
     kind: "demo",
     bullets: ["`generateText` with `{ type: \"image\" }`"],
-    code: `const result = await generateText({
+    code: `import "dotenv/config";
+import { xai } from "@ai-sdk/xai";
+import { generateText } from "ai";
+
+const imageUrl = "https://example.com/course.jpg";
+
+const result = await generateText({
   model: xai("grok-4.7"),
   messages: [{
     role: "user",
@@ -254,6 +270,7 @@ console.log(completion.choices[0].message.content);`,
 console.log(result.text);`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/image-understand-xai.ts",
+    codeAddedLines: [[1, 5]],
   },
   sectionSlide("structured-title", "Structured Output"),
   {
@@ -263,8 +280,16 @@ console.log(result.text);`,
     bullets: [
       "`chat.completions.parse` plus **`zodResponseFormat`**",
     ],
-    code: `import { zodResponseFormat } from "openai/helpers/zod";
+    code: `import "dotenv/config";
+import OpenAI from "openai";
+import { zodResponseFormat } from "openai/helpers/zod";
 import { z } from "zod";
+
+const client = new OpenAI({
+  apiKey: process.env.XAI_API_KEY,
+  baseURL: process.env.XAI_BASE_URL,
+});
+const rawInvoice = "Invoice from Acme Corp, number INV-100, total 120 USD";
 
 const InvoiceSchema = z.object({
   vendor_name: z.string(),
@@ -284,6 +309,7 @@ const completion = await client.chat.completions.parse({
 const invoice = completion.choices[0].message.parsed;`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/structured-output-invoice.ts",
+    codeAddedLines: [[1, 2], [6, 10]],
   },
   sectionSlide("course-struct", "Structured Course"),
   {
@@ -291,7 +317,9 @@ const invoice = completion.choices[0].message.parsed;`,
     title: "Declare Zod Course Schema",
     kind: "demo",
     bullets: ["Same shapes you already store in **Mongo**"],
-    code: `const LessonSchema = z.object({
+    code: `import { z } from "zod";
+
+const LessonSchema = z.object({
   _id: z.string().describe("Unique identifier for the lesson"),
   name: z.string().describe("Title of the lesson"),
   description: z.string().describe("Description of the lesson"),
@@ -311,6 +339,7 @@ const CourseSchema = z.object({
 });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/client.ts",
+    codeAddedLines: [1],
   },
   {
     id: "suggest-structure",
@@ -319,7 +348,9 @@ const CourseSchema = z.object({
     bullets: [
       "`suggestCourseStructure` asks Grok to parse modules and lessons that match `CourseSchema`.",
     ],
-    code: `export const suggestCourseStructure = async (
+    code: `import { zodResponseFormat } from "openai/helpers/zod";
+...
+export const suggestCourseStructure = async (
   courseName, courseDescription,
 ) => {
   const completion = await client.chat.completions.parse({
@@ -337,6 +368,7 @@ const CourseSchema = z.object({
 };`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/client.ts",
+    codeAddedLines: [1],
   },
   {
     id: "upsert",
@@ -353,9 +385,15 @@ const CourseSchema = z.object({
     new: true,
     setDefaultsOnInsert: true,
   });
-}`,
+}
+...
+return {
+  findAllCourses, findCourseById,
+  createCourse, deleteCourse, updateCourse, upsertCourse,
+};`,
     codeLanguage: "ts",
     codeFile: "webdev-server/Kambaz/Courses/dao.ts",
+    codeAddedLines: [[1, 9], 13],
   },
   {
     id: "modules-route",
@@ -364,7 +402,10 @@ const CourseSchema = z.object({
     bullets: [
       "Load the course, parse a structure, **upsert**, return it",
     ],
-    code: `app.get("/api/xai/course/:cid/modules", async (req, res) => {
+    code: `import * as courseDao from "../Kambaz/Courses/dao";
+import { suggestCourseStructure } from "./client";
+...
+app.get("/api/xai/course/:cid/modules", async (req, res) => {
   const { cid } = req.params;
   const course = await courseDao.findCourseById(cid);
   const courseStructure = await suggestCourseStructure(
@@ -378,6 +419,7 @@ const CourseSchema = z.object({
 });`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/routes.ts",
+    codeAddedLines: [2, [4, 15]],
   },
   {
     id: "modules-client",
@@ -404,6 +446,7 @@ export const suggestCourseStructure = async (cid: string) => {
       "Modules page calls `GET`, then **`setModules`** on the store",
     ],
     code: `import * as xAIClient from "../../../xAI/client";
+import { ImSpinner3 } from "react-icons/im";
 
 const [loading, setLoading] = useState(false);
 const { cid } = useParams();
@@ -424,7 +467,7 @@ const onSuggestCourseStructure = async () => {
 </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/courses/[cid]/modules/page.tsx",
-    codeAddedLines: [1],
+    codeAddedLines: [1, 2],
     embed: "grok-modules",
   },
 ];
