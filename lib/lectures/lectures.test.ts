@@ -1403,7 +1403,7 @@ describe("lecture decks", () => {
     assert.equal(counts["chatgpt-text"], 23);
     assert.equal(counts["chatgpt-ui"], 21);
     assert.equal(counts["grok-api"], 18);
-    assert.equal(counts["grok-chat"], 23);
+    assert.equal(counts["grok-chat"], 22);
     assert.equal(counts["grok-images"], 25);
     assert.equal(counts["grok-module-suggestions"], 26);
     assert.equal(counts["grok-lesson-suggestions"], 37);

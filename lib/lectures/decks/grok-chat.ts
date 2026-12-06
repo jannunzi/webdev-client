@@ -219,24 +219,14 @@ export const suggestCourseDescription = async (courseName: string) => {
     codeFile: "app/(kambaz)/xAI/client.ts",
   },
   {
-    id: "spinner",
-    title: "Animate Spinner",
+    id: "sparkle",
+    title: "Add AI Sparkle Button to Description",
     kind: "demo",
     bullets: [
       "Tailwind's `animate-spin` class rotates the icon while Grok is working.",
     ],
-    code: `import { ImSpinner3 } from "react-icons/im";
-
-<ImSpinner3 className="animate-spin" />`,
-    codeLanguage: "tsx",
-    codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1],
-  },
-  {
-    id: "sparkle",
-    title: "Add AI Sparkle Button to Description",
-    kind: "demo",
     code: `import * as xAIClient from "../xAI/client";
+import { ImSpinner3 } from "react-icons/im";
 import { PiStarFourFill } from "react-icons/pi";
 
 const [loadingDescription, setLoadingDescription] = useState(false);
@@ -250,7 +240,7 @@ const onSuggestCourseDescription = async (event) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1, 2, 4, [6, 12]],
+    codeAddedLines: [1, 2, 3, 5, [7, 13]],
   },
   {
     id: "sparkle-button",
@@ -267,7 +257,7 @@ const onSuggestCourseDescription = async (event) => {
     </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeStartLine: 13,
+    codeStartLine: 14,
     codeAddedLines: [[3, 9]],
     embed: "grok-sparkle",
   },
