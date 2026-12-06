@@ -27,6 +27,10 @@ export type A6ServerOptions = {
   courseCount?: number;
   /** Every course returns the same module list. */
   sameModules?: boolean;
+  /** Listed courses have no modules; seed RS101/RS102 were deleted from courses but their modules remain. */
+  orphanSeedModules?: boolean;
+  /** No module documents at all. */
+  noModules?: boolean;
   /** PUT /api/courses/:id answers 500 and leaves the document. */
   coursePutFails?: boolean;
   /** Sign in always answers 401. */
@@ -79,6 +83,11 @@ export function createA6BookServer(options: A6ServerOptions = {}): A6BookServer 
   const modules = new Map<string, Doc[]>(
     courses.map((course) => [course._id, (SEED_MODULES[course._id] ?? []).map((mod) => ({ ...mod }))]),
   );
+  if (options.orphanSeedModules || options.noModules) for (const key of modules.keys()) modules.set(key, []);
+  if (options.orphanSeedModules) {
+    modules.set("RS101", [{ _id: "M101", name: "Rocket Propulsion", description: "Intro", course: "RS101" }]);
+    modules.set("RS102", [{ _id: "M201", name: "Aerodynamics", description: "Intro", course: "RS102" }]);
+  }
   const todos: Doc[] = [
     { _id: "t1", title: "Read the chapter", completed: false, description: "Lab" },
     { _id: "t2", title: "Finished sample", completed: true, description: "Done" },
