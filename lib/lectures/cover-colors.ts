@@ -11,3 +11,4 @@ export const COVER_ASYNC = "#361D7C";
 export const COVER_KAMBAZ = "#7C1D2D";
 export const COVER_DEPLOY = "#0E7C66";
 export const COVER_NEUTRAL = "#171717";
+export const COVER_GROK = "#0C3A5C";

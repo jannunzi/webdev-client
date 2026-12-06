@@ -7,6 +7,7 @@ import { StackDiagram } from "../../app/slides/_components/diagrams/StackDiagram
 import {
   COVER_ASYNC,
   COVER_DEPLOY,
+  COVER_GROK,
   COVER_KAMBAZ,
   COVER_MONGO,
   COVER_NEUTRAL,
@@ -36,6 +37,7 @@ describe("cover colors", () => {
       COVER_KAMBAZ,
       COVER_DEPLOY,
       COVER_NEUTRAL,
+      COVER_GROK,
     ]) {
       assert.ok(contrastAgainstWhite(hex) >= 4.5, `${hex} contrast ${contrastAgainstWhite(hex)}`);
     }

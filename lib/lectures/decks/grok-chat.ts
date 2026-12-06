@@ -1,4 +1,4 @@
-import { COVER_MONGO } from "../cover-colors";
+import { COVER_GROK, COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -18,11 +18,13 @@ function sectionSlide(id: string, headline: string): LectureSlide {
 export const GROK_CHAT_SLIDES: LectureSlide[] = [
   {
     id: "title",
-    title: "CHAT",
+    title: "WEB DEV",
     kind: "title",
-    bullets: [
-      "Text in, text out · **completions** · sparkle",
-    ],
+    cover: {
+      color: COVER_GROK,
+      icon: "code",
+      headline: "Grok Chat",
+    },
   },
   {
     id: "chat-intro",
@@ -210,29 +212,38 @@ export const suggestCourseDescription = async (courseName: string) => {
     title: "Add AI Sparkle Button to Description",
     kind: "demo",
     code: `import * as xAIClient from "../xAI/client";
-import { ImSpinner3 } from "react-icons/im";
 import { PiStarFourFill } from "react-icons/pi";
 
 const [loadingDescription, setLoadingDescription] = useState(false);
 
-<button className="rounded bg-sky-500 px-2 py-2 text-white">
-  {loadingDescription ? (
-    <ImSpinner3 className="animate-spin" />
-  ) : (
-    <PiStarFourFill
-      onClick={async (event) => {
-        event.preventDefault();
-        setLoadingDescription(true);
-        const message = await xAIClient.suggestCourseDescription(course.name);
-        setCourse({ ...course, description: message.content || "" });
-        setLoadingDescription(false);
-      }}
-    />
-  )}
-</button>`,
+const onSuggestCourseDescription = async (event) => {
+  event.preventDefault();
+  setLoadingDescription(true);
+  const message = await xAIClient.suggestCourseDescription(course.name);
+  setCourse({ ...course, description: message.content || "" });
+  setLoadingDescription(false);
+};`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1, 3, 5, [7, 21]],
+    codeAddedLines: [1, 2, 4, [6, 12]],
+  },
+  {
+    id: "sparkle-button",
+    title: "Render the Description Sparkle",
+    kind: "demo",
+    code: `  return (
+    ...
+    <button className="rounded bg-sky-500 px-2 py-2 text-white">
+      {loadingDescription ? (
+        <ImSpinner3 className="animate-spin" />
+      ) : (
+        <PiStarFourFill onClick={onSuggestCourseDescription} />
+      )}
+    </button>`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/dashboard/page.tsx",
+    codeStartLine: 13,
+    codeAddedLines: [[3, 9]],
     embed: "grok-sparkle",
   },
   sectionSlide("title-ai", "Course AI Name"),
@@ -309,26 +320,34 @@ export const suggestCourseTitle = async (description: string) => {
 const [loadingDescription, setLoadingDescription] = useState(false);
 const [loadingTitle, setLoadingTitle] = useState(false);
 ...
-  return (
+const onSuggestCourseTitle = async (event) => {
+  event.preventDefault();
+  setLoadingTitle(true);
+  const message = await xAIClient.suggestCourseTitle(course.description);
+  setCourse({ ...course, name: message.content || "" });
+  setLoadingTitle(false);
+};`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/dashboard/page.tsx",
+    codeAddedLines: [4, [6, 12]],
+  },
+  {
+    id: "title-sparkle-button",
+    title: "Render the Course Name Sparkle",
+    kind: "demo",
+    code: `  return (
     ...
     <button className="rounded bg-sky-500 px-2 py-2 text-white">
       {loadingTitle ? (
         <ImSpinner3 className="animate-spin" />
       ) : (
-        <PiStarFourFill
-          onClick={async (event) => {
-            event.preventDefault();
-            setLoadingTitle(true);
-            const message = await xAIClient.suggestCourseTitle(course.description);
-            setCourse({ ...course, name: message.content || "" });
-            setLoadingTitle(false);
-          }}
-        />
+        <PiStarFourFill onClick={onSuggestCourseTitle} />
       )}
     </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [4, [8, 22]],
+    codeStartLine: 13,
+    codeAddedLines: [[3, 9]],
     embed: "grok-sparkle-title",
   },
 ];

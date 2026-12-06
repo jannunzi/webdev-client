@@ -1,4 +1,4 @@
-import { COVER_MONGO } from "../cover-colors";
+import { COVER_GROK, COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -20,10 +20,11 @@ export const GROK_API_SLIDES: LectureSlide[] = [
     id: "title",
     title: "WEB DEV",
     kind: "title",
-    bullets: [
-      "Integrating with **Grok**",
-      "`xAI` · tokens · **grok-4-latest**",
-    ],
+    cover: {
+      color: COVER_GROK,
+      icon: "code",
+      headline: "Grok API",
+    },
   },
   sectionSlide("grok", "Grok"),
   {

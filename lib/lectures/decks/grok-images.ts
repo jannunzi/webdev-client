@@ -1,4 +1,4 @@
-import { COVER_MONGO } from "../cover-colors";
+import { COVER_GROK, COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -18,11 +18,13 @@ function sectionSlide(id: string, headline: string): LectureSlide {
 export const GROK_IMAGES_SLIDES: LectureSlide[] = [
   {
     id: "title",
-    title: "GENERATING IMAGES",
+    title: "WEB DEV",
     kind: "title",
-    bullets: [
-      "**grok-imagine-image** · vision · zod",
-    ],
+    cover: {
+      color: COVER_GROK,
+      icon: "code",
+      headline: "Generating Images",
+    },
   },
   {
     id: "endpoint",
@@ -180,18 +182,28 @@ const onSuggestCourseImage = async (event) => {
   setCourse({ ...course, image: saved.image });
   updateCourse(saved);
   setLoadingImage(false);
-};
-
-<button className="rounded bg-sky-500 px-2 py-2 text-white">
-  {loadingImage ? (
-    <ImSpinner3 className="animate-spin" />
-  ) : (
-    <PiStarFourFill onClick={onSuggestCourseImage} />
-  )}
-</button>`,
+};`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [[4, 5], [7, 14], [16, 22]],
+    codeAddedLines: [[4, 5], [7, 14]],
+  },
+  {
+    id: "image-sparkle-button",
+    title: "Render the Course Image Sparkle",
+    kind: "demo",
+    code: `  return (
+    ...
+    <button className="rounded bg-sky-500 px-2 py-2 text-white">
+      {loadingImage ? (
+        <ImSpinner3 className="animate-spin" />
+      ) : (
+        <PiStarFourFill onClick={onSuggestCourseImage} />
+      )}
+    </button>`,
+    codeLanguage: "tsx",
+    codeFile: "app/(kambaz)/dashboard/page.tsx",
+    codeStartLine: 15,
+    codeAddedLines: [[3, 9]],
   },
   {
     id: "image-card",
