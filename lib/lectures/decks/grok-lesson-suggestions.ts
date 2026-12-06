@@ -1,4 +1,4 @@
-import { COVER_MONGO, COVER_NEUTRAL } from "../cover-colors";
+import { COVER_GROK, COVER_MONGO } from "../cover-colors";
 import type { LectureSlide } from "../types";
 
 function sectionSlide(id: string, headline: string): LectureSlide {
@@ -21,7 +21,7 @@ export const GROK_LESSON_SUGGESTIONS_SLIDES: LectureSlide[] = [
     title: "WEB DEV",
     kind: "title",
     cover: {
-      color: COVER_NEUTRAL,
+      color: COVER_GROK,
       icon: "code",
       headline: "Suggesting Lessons",
     },
