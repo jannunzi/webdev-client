@@ -200,15 +200,19 @@ export const suggestCourseDescription = async (courseName: string) => {
     bullets: [
       "Tailwind's `animate-spin` class rotates the icon while Grok is working.",
     ],
-    code: `<ImSpinner3 className="animate-spin" />`,
+    code: `import { ImSpinner3 } from "react-icons/im";
+
+<ImSpinner3 className="animate-spin" />`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
+    codeAddedLines: [1],
   },
   {
     id: "sparkle",
     title: "Add AI Sparkle Button to Description",
     kind: "demo",
     code: `import * as xAIClient from "../xAI/client";
+import { PiStarFourFill } from "react-icons/pi";
 
 const [loadingDescription, setLoadingDescription] = useState(false);
 
@@ -221,7 +225,7 @@ const onSuggestCourseDescription = async (event) => {
 };`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeAddedLines: [1, 3, [5, 11]],
+    codeAddedLines: [1, 2, 4, [6, 12]],
   },
   {
     id: "sparkle-button",
@@ -238,7 +242,7 @@ const onSuggestCourseDescription = async (event) => {
     </button>`,
     codeLanguage: "tsx",
     codeFile: "app/(kambaz)/dashboard/page.tsx",
-    codeStartLine: 12,
+    codeStartLine: 13,
     codeAddedLines: [[3, 9]],
     embed: "grok-sparkle",
   },
