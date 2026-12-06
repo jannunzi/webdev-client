@@ -78,8 +78,12 @@ export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
  *       /lab6/todos with the id in the body, and ?completed=false only has to
  *       answer (the book teaches no filter; ?completed=true is still checked)
  *       (Piazza @149, Dec 3, 2026).
+ *   v3: Modules by course also reads the book's seed course ids (RS101–
+ *       RS106) after the listed courses, so deleting the seed courses while
+ *       testing (their modules still in the modules collection) does not
+ *       fail a correct route (Piazza CS4550-01 @160, Dec 6, 2026).
  */
-export const A6_CHECKER_RULES_VERSION = "a6-rules-v2";
+export const A6_CHECKER_RULES_VERSION = "a6-rules-v3";
 
 /** Short commit of the running deployment, when Vercel provides it. */
 export function deployedCommit(env: Record<string, string | undefined> = process.env): string {

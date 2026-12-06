@@ -212,6 +212,11 @@ describe("A6 checker (Lab 6 + Mongo routes)", () => {
       fails: ["a6-kambaz-modules", "a6-kambaz-module-crud"],
     },
     {
+      name: "no modules in the database",
+      options: { noModules: true },
+      fails: ["a6-kambaz-modules"],
+    },
+    {
       name: "assignment routes missing",
       options: { noAssignments: true },
       fails: ["a6-kambaz-assignments-oyo"],
@@ -234,6 +239,13 @@ describe("A6 checker (Lab 6 + Mongo routes)", () => {
       fails: ["a6-lab-page"],
     },
   ];
+
+  it("passes modules by course from the book seed ids when the listed courses have no modules (@160)", async () => {
+    const graded = await grade({ orphanSeedModules: true });
+    assert.deepEqual(graded.failed, []);
+    assert.equal(graded.points, TOTAL);
+    assert.deepEqual(graded.server.residue(), []);
+  });
 
   for (const variant of MISSES) {
     it(`catches: ${variant.name}`, async () => {

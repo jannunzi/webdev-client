@@ -446,22 +446,37 @@ async function courseRound(ask: Ask, server: string): Promise<Round> {
   }
 }
 
+/** Book seed courses that have modules in modules.json (§6.3 import). */
+export const A6_SEED_MODULE_COURSES = ["RS101", "RS102", "RS103", "RS104", "RS105", "RS106"];
+
 async function modulesRead(ask: Ask, server: string): Promise<Round> {
   const listed = await readList(ask, server, "/api/courses");
   if (listed.step.kind === "down") return { state: "down" };
   if (listed.step.kind === "missing") return { state: "missing" };
   const ids = listed.docs.map(docKey).filter((id) => id && !id.startsWith(A6_PROBE_PREFIX));
-  const use = ids.length >= 2 ? ids : ["RS101", "RS102", "RS103"];
+  // Listed courses first; then the book's seed course ids, so a student who
+  // deleted RS101–RS103 from courses while testing (their modules are still
+  // in the modules collection) is graded on the route, not on leftover data
+  // (Piazza CS4550-01 @160, Dec 6, 2026).
+  const listedIds = ids.slice(0, 4);
+  const seedIds = A6_SEED_MODULE_COURSES.filter((id) => !listedIds.includes(id));
   const signatures: string[] = [];
   let down = false;
-  for (const id of use.slice(0, 4)) {
+  for (const [index, id] of [...listedIds, ...seedIds].entries()) {
+    const seed = index >= listedIds.length;
     const result = await readList(ask, server, `/api/courses/${encodeURIComponent(id)}/modules`);
-    if (result.step.kind === "missing") return { state: "missing" };
+    if (result.step.kind === "missing") {
+      if (seed) continue;
+      return { state: "missing" };
+    }
     if (result.step.kind === "down") {
       down = true;
       continue;
     }
-    if (result.step.kind !== "ok") return { state: "fail" };
+    if (result.step.kind !== "ok") {
+      if (seed) continue;
+      return { state: "fail" };
+    }
     if (result.docs.some((mod) => fieldOf(mod, "course") && fieldOf(mod, "course") !== id)) return { state: "fail" };
     if (result.docs.length > 0) signatures.push(JSON.stringify(result.docs.map((mod) => docKey(mod) || fieldOf(mod, "name")).sort()));
     if (new Set(signatures).size >= 2) return { state: "pass" };
