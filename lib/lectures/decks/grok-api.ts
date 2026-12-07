@@ -185,9 +185,12 @@ const result = await generateText({
   prompt: "What is the meaning of life, the universe, and everything?",
 });
 
-console.log(result.text);`,
+console.log(result.text);
+
+// Run: npx tsx xai/meaning.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/meaning.ts",
+    codeAddedLines: [13],
   },
   {
     id: "meaning-out",

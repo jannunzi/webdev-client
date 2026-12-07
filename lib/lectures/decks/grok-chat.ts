@@ -75,9 +75,12 @@ const client = new OpenAI({
     },
   ],
 });
-console.log(completion.choices[0].message);`,
+console.log(completion.choices[0].message);
+
+// Run: npx tsx xai/chat.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/chat.ts",
+    codeAddedLines: [16],
   },
   {
     id: "stateless",
