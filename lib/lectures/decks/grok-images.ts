@@ -55,9 +55,12 @@ const response = await openai.images.generate({
   model: "grok-imagine-image",
   prompt: "A cat in a tree",
 });
-console.log(response.data[0].url);`,
+console.log(response.data[0].url);
+
+// Run: npx tsx xai/image-generate.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/image-generate.ts",
+    codeAddedLines: [15],
   },
   sectionSlide("course-image", "Course AI Image"),
   {
@@ -253,10 +256,12 @@ const completion = await openai.chat.completions.create({
     ],
   }],
 });
-console.log(completion.choices[0].message.content);`,
+console.log(completion.choices[0].message.content);
+
+// Run: npx tsx xai/image-understand-openai.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/image-understand-openai.ts",
-    codeAddedLines: [[1, 9]],
+    codeAddedLines: [[1, 9], 22]
   },
   {
     id: "vision-xai",
@@ -279,10 +284,12 @@ const result = await generateText({
     ],
   }],
 });
-console.log(result.text);`,
+console.log(result.text);
+
+// Run: npx tsx xai/image-understand-xai.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/image-understand-xai.ts",
-    codeAddedLines: [[1, 5]],
+    codeAddedLines: [[1, 5], 19]
   },
   sectionSlide("structured-title", "Structured Output"),
   {
@@ -318,10 +325,12 @@ const completion = await client.chat.completions.parse({
   ],
   response_format: zodResponseFormat(InvoiceSchema, "invoice"),
 });
-const invoice = completion.choices[0].message.parsed;`,
+const invoice = completion.choices[0].message.parsed;
+
+// Run: npx tsx xai/structured-output-invoice.ts`,
     codeLanguage: "ts",
     codeFile: "webdev-server/xai/structured-output-invoice.ts",
-    codeAddedLines: [[1, 2], [6, 10]],
+    codeAddedLines: [[1, 2], [6, 10], 29]
   },
   sectionSlide("course-struct", "Structured Course"),
   {
