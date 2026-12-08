@@ -151,6 +151,12 @@ export type AssignmentChecker = {
     previewBranch?: string;
     previewHostMessage?: string;
     /**
+     * When true, a branch preview URL is only an example: any working
+     * Vercel deployment URL (production, per-deployment, or preview) keeps
+     * the Vercel points (Jose, Dec 7, 2026, A2).
+     */
+    previewOptional?: boolean;
+    /**
      * When set, the Vercel row also needs the deploy to show the student's
      * own Labs pages (not only the create-next-app starter or 404s). Lab
      * pages that couldn't be opened keep the points and are flagged.

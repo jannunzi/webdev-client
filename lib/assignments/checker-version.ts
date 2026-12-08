@@ -28,8 +28,11 @@ export const A1_CHECKER_RULES_VERSION = "a1-rules-v2";
  *   v4: the GitHub URL item accepts any URL of the student's repository
  *       (root or any branch); it no longer has to be …/tree/a2 (Jose,
  *       Oct 19, 2026). The Vercel a2 preview rule is unchanged.
+ *   v5: the Vercel item accepts any working Vercel deployment URL; the
+ *       branch preview URL is an example, not a requirement (Jose,
+ *       Dec 7, 2026).
  */
-export const A2_CHECKER_RULES_VERSION = "a2-rules-v4";
+export const A2_CHECKER_RULES_VERSION = "a2-rules-v5";
 /**
  * A3 history:
  *   v1: structure-only checks (no ids, no fixed text), cross-screen

@@ -40,12 +40,12 @@ git push -u origin ch2`}</CodeBlock>
           <strong>branch URL</strong>{" "}like{" "}
           <code>webdev-client-git-ch2-&lt;your-vercel-team&gt;.vercel.app</code>
           , with <code>-git-ch2-</code>{" "}in the name. <strong>That branch URL
-          is the one to submit for A2.</strong>{" "}It always shows the latest
-          push to <code>ch2</code>. Don&apos;t submit your production URL (that
-          is your A1 site from <code>main</code>) or a per-deployment URL with
-          a random code, such as{" "}
+          is a good one to submit for A2</strong>{" "}because it always shows the
+          latest push to <code>ch2</code>, but it is only an example, not a
+          requirement. Any working Vercel deployment URL that shows your A2
+          work counts, such as your production URL or a per-deployment URL like{" "}
           <code>webdev-client-8f3k2j1x9-&lt;your-vercel-team&gt;.vercel.app</code>
-          ; neither one contains <code>-git-ch2-</code>.
+          .
         </li>
         <li>
           Confirm <code>app/labs/TOC.tsx</code>{" "}and{" "}
