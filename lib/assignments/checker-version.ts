@@ -85,8 +85,11 @@ export const A5_CHECKER_RULES_VERSION = "a5-rules-v1";
  *       RS106) after the listed courses, so deleting the seed courses while
  *       testing (their modules still in the modules collection) does not
  *       fail a correct route (Piazza CS4550-01 @160, Dec 6, 2026).
+ *   v4: the Vercel item accepts any working Vercel deployment URL; the
+ *       branch preview URL is an example, not a requirement (Jose,
+ *       Dec 7, 2026, as for A2).
  */
-export const A6_CHECKER_RULES_VERSION = "a6-rules-v3";
+export const A6_CHECKER_RULES_VERSION = "a6-rules-v4";
 
 /** Short commit of the running deployment, when Vercel provides it. */
 export function deployedCommit(env: Record<string, string | undefined> = process.env): string {

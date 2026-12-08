@@ -80,6 +80,7 @@ export const A6_CHECKER: AssignmentChecker = {
   delivery: {
     vercelCriterionId: "a6-delivery-vercel",
     previewBranch: "a6",
+    previewOptional: true,
     previewHostMessage:
       "Submit the Vercel address made for your ch6 branch, for example https://webdev-client-git-ch6-yourname.vercel.app. Any branch name works (ch6, a6, …) as long as it is a branch preview: the part before .vercel.app contains -git-. Find it in Vercel under Deployments, on the deployment for the ch6 branch. Staff can override this at grading.",
     labsNav: {

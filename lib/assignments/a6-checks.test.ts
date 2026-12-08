@@ -112,6 +112,36 @@ const pointsOf = (ids: string[]) => CRITERIA.filter((row) => ids.includes(row.id
 const ordered = (ids: string[]) => CRITERIA.map((row) => row.id).filter((id) => ids.includes(id));
 
 describe("A6 checker (Lab 6 + Mongo routes)", () => {
+  it("accepts a non-preview Vercel URL: the branch preview is an example, never a requirement", async () => {
+    const PROD_HOST = "quentin-webdev-client.vercel.app";
+    const server = createA6BookServer();
+    const pages = a6Pages();
+    const results = await runConfiguredChecks("a6", {
+      githubUrl: TREE,
+      vercelUrl: `https://${PROD_HOST}`,
+      nameQuery: resolveNameQuery({ firstName: "Quentin", lastName: "Student" }),
+      probes: {
+        getHtml: async (raw) => {
+          const url = new URL(raw);
+          if (url.hostname !== PROD_HOST) return { ok: false, code: "network", message: "not the client" };
+          const html = pages[url.pathname];
+          if (html == null) return { ok: false, status: 404, finalUrl: raw, html: NOT_FOUND.html, code: "http_error", message: "HTTP 404" };
+          return { ok: true, status: 200, finalUrl: raw, html };
+        },
+        request: async (raw, init) => {
+          const url = new URL(raw);
+          const res = server.handle(init?.method ?? "GET", url.pathname + url.search, init?.json);
+          if (res.status >= 200 && res.status < 300) return { ok: true, status: res.status, finalUrl: raw, html: res.body };
+          return { ok: false, status: res.status, finalUrl: raw, html: res.body, code: "http_error", message: `HTTP ${res.status}` };
+        },
+        probeUrl: async () => ({ ok: true, status: 200 }),
+      },
+    });
+    const vercel = latestResultByCriterion(results).get("a6-delivery-vercel");
+    assert.equal(vercel?.passed, true);
+    assert.deepEqual(server.residue(), []);
+  });
+
   it("scores the book build 100 / 100 and deletes every probe record", async () => {
     const graded = await grade();
     assert.deepEqual(graded.failed, []);
