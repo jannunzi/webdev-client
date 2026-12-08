@@ -218,7 +218,7 @@ export default function A1SubmissionForm({
           : assignmentId === "a3"
           ? "Paste the Vercel address for your ch3 branch — the one Vercel made when you pushed ch3 (§3.11), which looks like https://webdev-client-git-ch3-yourname.vercel.app — and your repository’s GitHub URL (the repository page or any branch page works). Checks open that address, then Labs, Lab 3 (and two /labs/lab3/add pages), the Dashboard, and the Kambaz course screens."
           : assignmentId === "a2"
-          ? "Paste the ch2 branch preview URL (the hostname contains -git-ch2-) and your repository’s GitHub URL (the root or …/tree/ch2 both work). Checks open the preview, then fetch Labs, Lab 2, the Tailwind page, and Kambaz screens."
+          ? "Paste your Vercel deployment URL, for example the ch2 branch preview (the hostname contains -git-ch2-); the branch preview is an example, not a requirement. Also paste your repository’s GitHub URL (the root or …/tree/ch2 both work). Checks open the deployment, then fetch Labs, Lab 2, the Tailwind page, and Kambaz screens."
           : ASSIGNMENT_STUDENT_COPY.checkInstructions}
       </p>
 

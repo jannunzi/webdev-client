@@ -258,7 +258,7 @@ describe("runA2Checks", () => {
     assert.equal(graded.points, 80);
   });
 
-  it("rejects an A1 main deployment even when the site loads", async () => {
+  it("accepts an A1 main (production) deployment when the site shows A2 work: the branch preview is an example", async () => {
     const graded = await grade({
       githubUrl: TREE,
       vercelUrl: MAIN_ORIGIN,
@@ -269,14 +269,12 @@ describe("runA2Checks", () => {
         return bookHtml(url);
       },
     });
-    assert.equal(graded.by.get("a2-delivery-vercel")?.passed, false);
-    assert.match(graded.by.get("a2-delivery-vercel")?.message ?? "", /-git-/);
-    assert.match(graded.by.get("a2-delivery-vercel")?.message ?? "", /override/i);
+    assert.equal(graded.by.get("a2-delivery-vercel")?.passed, true);
     assert.equal(graded.by.get("a2-lab-page")?.passed, true);
-    assert.equal(graded.points, 80);
+    assert.equal(graded.points, 83);
   });
 
-  it("accepts a truncated -git-a2 Vercel label and rejects a non-Vercel host", async () => {
+  it("accepts a truncated -git-a2 Vercel label and a non-preview Vercel host", async () => {
     const label = `${"n".repeat(63 - "-git-a2".length)}-git-a2`;
     const truncated = await grade({
       githubUrl: TREE,
@@ -285,31 +283,33 @@ describe("runA2Checks", () => {
     });
     assert.equal(truncated.by.get("a2-delivery-vercel")?.passed, true);
 
-    const otherHost = await grade({
+    const production = await grade({
       githubUrl: TREE,
-      vercelUrl: "https://webdev-client-git-a2-jane.example.com",
+      vercelUrl: "https://jane-webdev-client.vercel.app",
       html: bookHtml,
     });
-    assert.equal(otherHost.by.get("a2-delivery-vercel")?.passed, false);
-    assert.match(otherHost.by.get("a2-delivery-vercel")?.message ?? "", /\.vercel\.app/);
-    assert.match(otherHost.by.get("a2-delivery-vercel")?.message ?? "", /override/i);
+    assert.equal(production.by.get("a2-delivery-vercel")?.passed, true);
   });
 
-  it("scores a blank site 0 on the auto rows", async () => {
+  it("scores a blank site 3 on the auto rows: the Vercel URL opens, so only that item counts", async () => {
     const graded = await grade({
       githubUrl: "",
       vercelUrl: "https://blank.vercel.app",
       name: false,
       html: () => "<main></main>",
     });
-    assert.equal(graded.points, 0);
+    assert.equal(graded.points, 3);
     for (const row of listRubricCriteria(A2_RUBRIC)) {
       if (a2CriterionCoverage(row.id) !== "auto") continue;
-      assert.equal(graded.by.get(row.id)?.passed, false, row.id);
+      assert.equal(
+        graded.by.get(row.id)?.passed,
+        row.id === "a2-delivery-vercel",
+        row.id,
+      );
     }
   });
 
-  it("scores an A1-only site 9 when Labs already links Lab 2 (repo-root GitHub URL counts)", async () => {
+  it("scores an A1-only site 12 when Labs already links Lab 2 (repo-root GitHub URL and any Vercel URL count)", async () => {
     const graded = await grade({
       githubUrl: REPO,
       vercelUrl: MAIN_ORIGIN,
@@ -348,12 +348,12 @@ describe("runA2Checks", () => {
     });
     assert.equal(graded.by.get("a2-delivery-name-github")?.passed, true);
     assert.equal(graded.by.get("a2-delivery-labs-nav")?.passed, true);
-    assert.equal(graded.by.get("a2-delivery-vercel")?.passed, false);
+    assert.equal(graded.by.get("a2-delivery-vercel")?.passed, true);
     assert.equal(graded.by.get("a2-delivery-branch")?.passed, true);
     assert.equal(graded.by.get("a2-lab-page")?.passed, false);
     assert.equal(graded.by.get("a2-lab-tailwind")?.passed, false);
     assert.equal(graded.by.get("a2-lab-icons")?.passed, false);
-    assert.equal(graded.points, 9);
+    assert.equal(graded.points, 12);
   });
 
   it("ignores a Lab 2 link that points at another site", async () => {

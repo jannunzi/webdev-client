@@ -610,6 +610,7 @@ export async function runChecker(
   if (
     vercel.ok &&
     delivery.previewBranch &&
+    !delivery.previewOptional &&
     !isAnyVercelBranchPreviewHost(siteHost)
   ) {
     results.push(

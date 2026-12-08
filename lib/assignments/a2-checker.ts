@@ -207,8 +207,9 @@ export const A2_CHECKER: AssignmentChecker = {
   delivery: {
     vercelCriterionId: "a2-delivery-vercel",
     previewBranch: "a2",
+    previewOptional: true,
     previewHostMessage:
-      "Submit a branch preview on Vercel, for example https://webdev-client-git-ch2-yourname.vercel.app. Any branch name works (ch2, a2, …): the first hostname label must contain -git-, and the host must end in .vercel.app. Staff can override this at grading.",
+      "Submit your Vercel deployment URL, for example the ch2 branch preview https://webdev-client-git-ch2-yourname.vercel.app. The branch preview is an example, not a requirement: any working Vercel deployment URL counts.",
     labsContent: {
       label: "Deployment shows your Labs",
       passMessage: "The deployment shows your own Labs pages.",

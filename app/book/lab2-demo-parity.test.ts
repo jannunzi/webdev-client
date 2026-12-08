@@ -499,7 +499,7 @@ describe("A2 book clarity (Quentin's student walkthrough)", () => {
     }
   });
 
-  it("says exactly which Vercel URL to submit for A2 (the -git-ch2- branch URL)", () => {
+  it("shows the -git-ch2- branch URL as an example Vercel URL for A2, not a requirement", () => {
     const delivery = read("app/book/ch2/sections/Delivery.tsx");
     assert.match(delivery, /webdev-client-git-ch2-/);
     assert.match(delivery, /branch URL/);
