@@ -110,3 +110,14 @@ describe("instructor and TA email allowlists", () => {
     assert.equal(isTa(["jannunzi@gmail.com"], tas), false);
   });
 });
+
+describe("allowlist alias matching", () => {
+  it("treats Northeastern domain aliases and plus tags as one mailbox", () => {
+    const tas = ["kotadia.t@northeastern.edu"];
+    assert.equal(isTa(["kotadia.t@husky.neu.edu"], tas), true);
+    assert.equal(isTa(["KOTADIA.T@NEU.EDU"], tas), true);
+    assert.equal(isTa(["kotadia.t+demo@northeastern.edu"], tas), true);
+    assert.equal(isTa(["other.t@northeastern.edu"], tas), false);
+    assert.equal(isTa(["kotadia.t@gmail.com"], tas), false);
+  });
+});

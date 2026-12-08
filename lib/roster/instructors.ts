@@ -1,4 +1,5 @@
-import { normalizeEmail, parseRosterEmailsEnv } from "./emails";
+import { emailMatchKeys, normalizeEmail, parseRosterEmailsEnv } from "./emails";
+import type { StaffEmailLists } from "./staff-list";
 
 /** Jose’s instructor Gmail. Used when `INSTRUCTOR_EMAILS` is unset or empty. */
 export const DEFAULT_INSTRUCTOR_EMAIL = "jannunzi@gmail.com";
@@ -17,11 +18,18 @@ export function taEmailsFromEnv(
   return parseRosterEmailsEnv(value);
 }
 
+/**
+ * Case-insensitive, and Northeastern aliases (northeastern.edu, husky.neu.edu,
+ * neu.edu) and +tags count as the same mailbox, like the roster lookup.
+ */
 function anyEmailOnAllowlist(emails: string[], allowlist: string[]): boolean {
-  const allowed = new Set(allowlist.map(normalizeEmail));
-  return emails
-    .map(normalizeEmail)
-    .some((email) => Boolean(email) && allowed.has(email));
+  const allowed = new Set<string>();
+  for (const entry of allowlist) {
+    for (const key of emailMatchKeys(entry)) allowed.add(key);
+  }
+  return emails.some((email) =>
+    emailMatchKeys(normalizeEmail(email)).some((key) => allowed.has(key)),
+  );
 }
 
 /**
@@ -65,9 +73,18 @@ export function staffAccessFromUser(
   clerkConfigured: boolean,
   signedIn: boolean,
   emails: string[],
+  /** Private DB allowlist (`staff_emails`), merged with the env lists. */
+  extra?: StaffEmailLists,
 ): StaffAccessStatus {
   if (!clerkConfigured) return "not_configured";
   if (!signedIn) return "signed_out";
-  if (!isStaff(emails)) return "forbidden";
+  const staff = extra
+    ? isStaff(
+        emails,
+        [...instructorEmailsFromEnv(), ...extra.instructors],
+        [...taEmailsFromEnv(), ...extra.tas],
+      )
+    : isStaff(emails);
+  if (!staff) return "forbidden";
   return "ok";
 }
